@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="de";var TARGETS={"en":"../../../teaching/embedded-software-engineering/lecture-18.html","uk":"../../../uk/teaching/embedded-software-engineering/lecture-18.html","de":"lecture-18.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Ingenieure für ein Projekt einstellen: vom Proposal zum Angebot — Væringjar II</title><meta content="Billable und non-billable Einstellung, Ressourcenteam und Recruiting, Rate Card und Marge, Aufbau einer Stellenanzeige, zehn Fragen für ein „Einhorn“, Auffälligkeiten im Lebenslauf, Interviewstufen und was in ein Angebot gehört." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-18.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-18.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-18.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Ingenieure für ein Projekt einstellen: vom Proposal zum Angebot" property="og:title"/><meta content="Billable und non-billable Einstellung, Ressourcenteam und Recruiting, Rate Card und Marge, Aufbau einer Stellenanzeige, zehn Fragen für ein „Einhorn“, Auffälligkeiten im Lebenslauf, Interviewstufen und was in ein Angebot gehört." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-18.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Ingenieure für ein Projekt einstellen: vom Proposal zum Angebot" name="twitter:title"/><meta content="Billable und non-billable Einstellung, Ressourcenteam und Recruiting, Rate Card und Marge, Aufbau einer Stellenanzeige, zehn Fragen für ein „Einhorn“, Auffälligkeiten im Lebenslauf, Interviewstufen und was in ein Angebot gehört." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261111-vj1" rel="stylesheet"/>
+</head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../programme.html">Modell</a><a href="../../research.html">Evidenz</a><a href="../../implementation.html">Implementierung</a><a class="active" href="../../teaching.html">Lehre</a><a href="../../collaboration.html">Mitwirken</a></div>
+<div aria-label="Language" class="lang-switch"><a data-lang="en" href="../../../teaching/embedded-software-engineering/lecture-18.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../../../uk/teaching/embedded-software-engineering/lecture-18.html?lang=uk" hreflang="uk" lang="uk">UA</a><a aria-current="page" class="active" data-lang="de" href="lecture-18.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Lehre / Einheit 18 · 01.12.2026</div><h1>Ingenieure für ein Projekt einstellen: vom Proposal zum Angebot</h1><p class="lead reader-lead">Billable und non-billable Einstellung, Ressourcenteam und Recruiting, Rate Card und Marge, Aufbau einer Stellenanzeige, zehn Fragen für ein „Einhorn“, Auffälligkeiten im Lebenslauf, Interviewstufen und was in ein Angebot gehört.</p><div class="reader-badges"><span>01.12.2026</span><span>Einheit 18 / 18</span><span>01:02:46</span><span>Vorlesung</span></div><div class="hero-actions"><a class="btn btn-ghost" href="index.html">Kursübersicht →</a><a class="btn btn-ghost" href="#vacancy">Vorlage für eine Stellenanzeige ↓</a><a class="btn btn-primary" href="#full-notes">Vollständige Notizen ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / MODUL 05 · REQUIREMENTS &amp; ARCHITECTURE / 18 · 01.12.2026</div><div class="course-context-nav"><a class="previous" href="lecture-17.html">Vorherige · 17</a><span class="current">18</span><span class="next">Non-billable Einstellung (angekündigt)</span></div></div></section><section class="reader-section"><div class="container"><div class="eyebrow">Kurschronologie</div><h2>Ingenieurnotizen</h2><p class="reader-intro">Billable und non-billable Einstellung, Ressourcenteam und Recruiting, Rate Card und Marge, Aufbau einer Stellenanzeige, zehn Fragen für ein „Einhorn“, Auffälligkeiten im Lebenslauf, Interviewstufen und was in ein Angebot gehört.</p><div class="reader-grid"><article class="reader-card"><span class="reader-num">01</span><h3>Warum einstellen</h3></article><article class="reader-card"><span class="reader-num">02</span><h3>Geld und Stellenanzeige</h3></article><article class="reader-card"><span class="reader-num">03</span><h3>Suche und Vorauswahl</h3></article><article class="reader-card"><span class="reader-num">04</span><h3>Interviews und Angebot</h3></article></div></div></section><section class="full-lecture-notes" id="full-notes"><div class="container lecture-notes-shell"><div class="eyebrow">Vollständige Unterrichtsnotizen</div><h2>Vollständige Unterrichtsnotizen</h2><p class="lecture-notes-intro">Vollständige deutschsprachige Fachmitschrift auf Grundlage des ukrainischen Transkripts und der Videoaufzeichnung vom 1. Dezember. Diagramme, Vorlage für die Stellenanzeige, Beispielfragen und Rechner stammen von der Redaktion nach den Erklärungen des Dozenten; Namen von Studierenden werden nicht veröffentlicht.</p><div class="lecture-notes-source"><a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-notes/R18-2026-12-01.md">Ukrainische Originalnotizen →</a> <a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-transcripts/2026-12-01.md">Ukrainisches Rohtranskript →</a></div><article class="lecture-article lecture-notes-content" lang="de"><h1>Einheit 18. Ingenieure für ein Projekt einstellen: billable und non-billable, Stellenanzeige, Recruiting, Interviews und Angebot</h1>
+<blockquote>
+<p><strong>1. Dezember 2026 · Vorlesung · 1 Std.</strong> Erstellt aus dem automatischen Transkript und der Videoaufzeichnung <code>IgorSikorskyKPI_L13_01122026.mp4</code>. Fast die ganze Einheit ist ein Vortrag ohne Bildschirmfreigabe; Diagramme und Beispiele sind daher <strong>redaktionell</strong>: Sie ordnen das Gesagte, geben aber keine Folien wieder. Dies ist eine redigierte Fachmitschrift, kein wörtliches Protokoll: offensichtliche Erkennungsfehler wurden korrigiert (z. B. „Proc und Save“ → PMBOK und SAFe, „auf dem Crunch“ → auf der Bench, „ROE“ → ROI, „Dach“ → DACH), Begriffe sind an frühere Einheiten angeglichen. Namen von Studierenden und individuelle Prüfungsergebnisse werden nicht veröffentlicht. Erfahrungen aus Unternehmen sind die <strong>persönliche Praxis des Dozenten</strong>. Redaktionelle Hinweise, Beispiele und Zahlen sind gesondert gekennzeichnet.</p>
+</blockquote>
+<h2>0. Organisatorisches</h2>
+<ul>
+<li>Die Einheit begann während eines Luftalarms der <strong>roten Stufe</strong> in Kyjiw (wahrscheinlicher Raketenangriff). Der Dozent hielt sie vom Lehrstuhl aus und zeichnete sie auf. Den Studierenden riet er, kein Risiko einzugehen: bei Gefahr im Schutzraum bleiben und Aufzeichnung und Notizen später ansehen.</li>
+<li><strong>Rückblick.</strong> In den vorigen Einheiten ging es um Jira, Repositories und Planung; den Unterschied zwischen Management und adaptivem Management; PMBOK und SAFe als zwei Quellen bewährter Praktiken; Agile, Scrum, Waterfall, Kanban; Epics, Stories unter Epics und Tasks unter Stories; den Workflow. Alles steht in den Notizen zu <a href="lecture-17.html">Einheit 17</a>.</li>
+<li><strong>Überprüfung.</strong> Der Dozent ging die Liste der Kalenderkontrolle für die drei Gruppen durch. Insgesamt lief die Überprüfung gut: nur vereinzelt fehlt eine Bewertung. In zwei Gruppen gibt es kein Risiko; in einer hat eine Person keine der beiden Überprüfungen bestanden. Wer Fragen zu den eigenen Ergebnissen hat, wendet sich an die Gruppensprecher oder direkt an den Dozenten.</li>
+<li>Das Thema war am 17. November angekündigt worden: <strong>der Einstellungsprozess für Ingenieure</strong>, Rollen und Architektur für verschiedene Stellen und Kooperationsmodelle (Outsourcing, Festanstellung, Auftragnehmer usw.).</li>
+</ul>
+<h2>1. Woher der Bedarf an einer Person kommt</h2>
+<p>Jedes Unternehmen, jedes Team und jedes Geschäft beginnt mit Menschen, die die Arbeit erledigen und Geldfluss erzeugen. Menschen sind das größte Kapital eines Unternehmens; wer das nicht anerkennt, wird sich am Markt wahrscheinlich nicht lange halten.</p>
+<p>Aber <strong>womit beginnt eine Einstellung?</strong> Niemand stellt einfach so jemanden ein: Geld ohne Grund zu zahlen widerspricht dem gesunden Menschenverstand – es ist verlorenes Geld. Eine Einstellung beginnt, wenn es eine <strong>Anforderung nach einer bestimmten Person</strong> gibt. Quellen dafür gibt es nur wenige.</p>
+<p><strong>1. Einstellung „nach innen“ – um Kompetenz aufzubauen.</strong> Ein Unternehmen, das gerade startet, wächst oder schon etabliert ist, aber ein neues Segment oder einen neuen Markt erschließen will, muss die Kompetenz intern aufbauen. Ein echtes Projekt und direkte Einnahmen gibt es noch nicht: Die Person wird eingestellt und geht sofort auf die Kosten des Unternehmens, um neue Expertise aufzubauen.</p>
+<blockquote>
+<p><strong>Beispiel aus der Praxis des Dozenten.</strong> Ein Unternehmen, das nie im Automotive-Segment gearbeitet hatte, wollte Automotive-Expertise aufbauen: Vor zehn und dann vor fünf Jahren war der europäische Automobilmarkt sehr lukrativ. Der Einstieg ist aber schwer: Man braucht Kompetenzen, Kenntnis von Normen und Richtlinien, Werkzeugen, Ansätzen und Praktiken – ein geschlossenes Feld, das „Fremde nicht mag“. Deshalb holte das Unternehmen den Dozenten genau dafür, diese Kompetenz aufzubauen. Eine solche Person kommt „von der Straße“ und muss über einen eigenen Workflow bewertet und interviewt werden.</p>
+</blockquote>
+<p>Zum selben Typ gehört der Aufbau eines <strong>völlig neuen Geschäfts</strong>, bei dem <strong>Management-Nischen</strong> besetzt werden müssen. Stellen Sie sich vor: Als Inhaber haben Sie Geld und eine Idee, wissen aber nicht, wie man ein Geschäftsmodell aufbaut, ein Team führt oder mit Kunden arbeitet. Dann holen Sie Leute von außen: jemanden, der ein Ingenieurteam führen kann, jemanden, der Dienstleistungen an andere Unternehmen verkaufen kann, jemanden, der einstellen kann. Sie wissen, dass es viele Bereiche gibt, in denen Sie nicht kompetent sind, die das Geschäft aber eindeutig braucht.</p>
+<p>Personen, die operative Nischen besetzen, und Experten, die ein neues Geschäftssegment schaffen, werden aus Sicht der Einstellung sehr ähnlich gewonnen.</p>
+<p><strong>2. Einstellung für einen Kunden.</strong> Eine ganz andere Geschichte ist es, wenn der Kunde schon da ist: Wir haben ihn gewonnen, einen Vertrag unterschrieben und wissen, dass er zahlen kann. Wir haben das <strong>Proposal</strong> geschrieben und darin die <strong>Rollen</strong>, den <strong>Kalenderplan</strong> und die <strong>Anforderungen</strong> festgelegt; der Kunde hat alles genehmigt und unterschrieben. Genau für diese Rollen, diesen Plan und diese Anforderungen wird das Ingenieurpersonal eingestellt. Das ist das klassische Modell: Es ist klar, wofür die Person eingestellt wird, was sie tun wird und wie lange sie bleibt.</p>
+<p><strong>3. Ersatz und Teamerweiterung.</strong> Das Projekt läuft bereits, aber:</p>
+<ul>
+<li>ein Ingenieur muss ersetzt werden – entlassen und durch jemand anderen ersetzt (<strong>Replacement</strong>);</li>
+<li>das Team schafft es nicht oder der Kunde will schneller werden – die <strong>Kapazität</strong> muss erhöht werden.</li>
+</ul>
+<p>Auch das sind Auslöser für Einstellungen. <strong>Ersatz, Erweiterung und der Aufbau eines Teams von null laufen über ein und denselben Workflow.</strong></p>
+<h2>2. Billable und non-billable: Taktik und Strategie</h2>
+<p>Es gibt also zwei Modelle:</p>
+<ul>
+<li><strong>funktional</strong> – eine Person für eine Funktion einstellen, die es im Unternehmen schon gibt oder die das Unternehmen schaffen will;</li>
+<li><strong>projektbezogen</strong> – es gibt Geschäft, es gibt Kundengeld, die Arbeit muss erledigt werden; wir wissen, wen wir suchen, und suchen genau diese Person.</li>
+</ul>
+<p>Der grundlegende Unterschied liegt in den <strong>Anforderungen</strong>. Im Projektmodell gibt es ein bestehendes Team und klare Anforderungen, aus denen die Stellenbeschreibung entsteht. Im funktionalen Modell gibt es keine Anforderungen als solche – nur einen groben Wunsch des Unternehmens: wen wir finden wollen und welche Funktionen die Person als Teil des Organismus Unternehmen übernehmen soll.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Billable</strong></th>
+<th><strong>Non-billable</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wer zahlt</td>
+<td>Der Kunde: Die Leistungen werden in Rechnung gestellt</td>
+<td>Das Unternehmen: Die Kosten gehen auf sein Budget</td>
+</tr>
+<tr>
+<td>Woher die Anforderungen kommen</td>
+<td>Aus dem Proposal: Rollen, Plan, Anforderungen</td>
+<td>Aus einer groben Vision des Unternehmens; keine klaren Anforderungen</td>
+</tr>
+<tr>
+<td>Art der Entscheidung</td>
+<td><strong>Taktisch</strong>: Projekt, Geld und Kunde sind da – Person einbinden und sofort Einnahmen erzielen</td>
+<td><strong>Strategisch</strong>: Investition in eine neue Stelle oder Richtung, erwartet wird <strong>ROI</strong></td>
+</tr>
+<tr>
+<td>Horizont</td>
+<td>Dauer des Projekts</td>
+<td>Begrenztes <strong>Investitionsfenster</strong>: bis wann das Unternehmen investiert und ab wann die Person Geld bringen muss</td>
+</tr>
+<tr>
+<td>Wenn es scheitert</td>
+<td>Der Ingenieur wird ersetzt</td>
+<td>Die Investition gilt als gescheitert, die Stelle wird gestrichen, der Fehler eingestanden</td>
+</tr>
+<tr>
+<td>Ideales Ergebnis</td>
+<td>Projekt geliefert, Kunde zufrieden</td>
+<td>Ein neues Geschäft – Geld wird <strong>vervielfacht</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ein Unternehmen rutscht nie ins Minus – es streckt seine Kosten.</strong> Non-billable ist kein Verlust, sondern ein kurzfristiger Aufwand, der sich in einem festgelegten Zeitraum amortisieren und neue Einnahmen bringen muss. Deshalb hat eine non-billable Stelle <strong>immer einen Zeitrahmen</strong>.</p>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg" alt="Zwei Einstellungszweige. Non-billable, strategisch: neue Expertise oder neuer Markt, neue Management-Nischen → Person auf Unternehmenskosten → Investitionsfenster → entweder Amortisation und neues Geschäft oder Stelle gestrichen. Billable, taktisch: unterschriebenes Proposal mit Rollen, Plan und Anforderungen; Ersatz; Erweiterung; neues Team → ein Einstellungs-Workflow → Ingenieur wird dem Kunden berechnet" loading="lazy"/></a><figcaption class="diagram-note">Abb. 18.1. Zwei Auslöser für Einstellungen: strategisch non-billable und taktisch billable. Redaktionelles Diagramm nach den Erklärungen des Dozenten (Beschriftung auf Englisch).</figcaption></figure>
+
+<blockquote>
+<p><strong>Redaktioneller Hinweis.</strong> Im Transkript steht „ROE“, gemeint ist aber <strong>ROI</strong> (Return on Investment). Die <strong>Bench</strong> (im Transkript „auf dem Crunch“) ist der Zustand eines angestellten Ingenieurs, der gerade keinem bezahlten Projekt zugeordnet ist. Den Anteil abrechenbarer Stunden an der Arbeitszeit nennt man <strong>Utilization</strong> (Auslastung); sie ist eine der wichtigsten Kennzahlen eines Dienstleistungsunternehmens.</p>
+</blockquote>
+<h2>3. Wer Leute sucht: Recruiting, Ressourcenteam und Bench</h2>
+<p>So oder so: Billable und non-billable Personen werden sehr ähnlich gesucht. Ein gut entwickeltes Unternehmen hat für jeden Teil seiner Kerntätigkeit eigene Regeln, Ansätze, Workflows, Werkzeuge und Teams. Eines davon ist das <strong>Recruiting</strong>: das Instrument, das Menschen ins Unternehmen bringt und die Anforderung des Managements nach neuen Leuten – billable oder non-billable – „verarbeitet“.</p>
+<p>Ein Unternehmen hat <strong>zwei „Beine“, um Menschen zu gewinnen</strong>:</p>
+<ul>
+<li><strong>Recruiting</strong> – <strong>externe</strong> Personen gewinnen;</li>
+<li><strong>Ressourcenmanagement</strong> (Ressourcenteam) – <strong>interne</strong> Personen einbinden, die bereits im Unternehmen arbeiten.</li>
+</ul>
+<p>Manche Unternehmen bilden zusätzlich eine dritte Einheit – eine eigene Expertengruppe (in der Aufzeichnung „SDO, Development Offices“). Das ist eine Art „Container“ erfahrener Leute, die lange auf der <strong>Bench</strong> sind, also non-billable. Von Zeit zu Zeit wird jemand in ein konkretes Projekt geholt, um schnell eine Aufgabe zu lösen oder einen Blocker des Unternehmens zu beseitigen, und kehrt dann in diese Reserve zurück. Der Dozent will auf dieses Modell später zurückkommen.</p>
+<p><strong>Zuerst intern suchen.</strong> Wenn Leute für ein Projekt gebraucht werden, versucht man nach den Regeln fast jedes Unternehmens zuerst, bereits Beschäftigte einzubinden. Die Erklärung ist einfach: <strong>Eine externe Person zu gewinnen kostet immer Geld, und zwar viel.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Was das Unternehmen bei einer externen Person bezahlt</th>
+<th>Interne Person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arbeit von HR und Recruitern</td>
+<td>Bereits ausgegeben</td>
+</tr>
+<tr>
+<td>Post- und Kurierdienste</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Anlegen von Konten</td>
+<td>Bereits vorhanden</td>
+</tr>
+<tr>
+<td>Technik (Computer usw.)</td>
+<td>Bereits ausgegeben</td>
+</tr>
+<tr>
+<td>Einbindung der Rechtsabteilung</td>
+<td>Vertrag existiert</td>
+</tr>
+<tr>
+<td>Steuern</td>
+<td>Bereits berücksichtigt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dieses Geld holt man also besser wieder herein, indem man vorhandene Leute einsetzt – oder senkt die Ausgaben einfach. In einem Unternehmen mit zwanzig Personen spürt man das kaum. In einem Unternehmen mit mehreren Tausend, Zehn- oder Hunderttausend Beschäftigten werden die operativen Einstellungskosten zur echten Last – warum sie also nicht senken und das Geld anderswo einsetzen. Deshalb haben <strong>interne Kandidaten immer Vorrang</strong>: zuerst das Ressourcenteam, dann das Recruiting.</p>
+<p>Der Rest der Einheit widmet sich dem spannendsten Teil – dem <strong>Recruiting</strong>.</p>
+<h2>4. Geld: Rate Card, Standort und Marge</h2>
+<p>Angenommen, wir haben auf einer Konferenz einen Lead gewonnen, ihn zum Kunden gemacht, ein Angebot geschrieben, präsentiert, dem Kunden hat alles gefallen, der Vertrag ist unterschrieben – die Arbeit beginnt. Im Proposal haben wir bereits die wichtigsten <strong>Rollen</strong> festgelegt (Manager, Architekt, Ingenieure, Techniker) und Projekt, Werkzeuge, Ansätze und Mittel beschrieben.</p>
+<p><strong>Diese Dinge werden buchstäblich aus dem Proposal in eine Stellenbeschreibung überführt.</strong></p>
+<p><strong>Wer die Stellenbeschreibung schreibt.</strong> Meist der <strong>Manager</strong>, der das Projekt treiben wird: Er hat sich schon beim Proposal eingearbeitet und verstanden, wen wir suchen und warum. Manchmal ein Engineering Manager, sehr selten ein Architekt.</p>
+<p><strong>Standort.</strong> Der Ingenieur kann aus der Ukraine kommen; aus Osteuropa insgesamt, einschließlich der Ukraine; aus Osteuropa ohne die Ukraine; aus den USA, Indien, Skandinavien oder nur aus der DACH-Region. Wo gesucht wird, ist <strong>ein Spiel zwischen zwei Personen</strong>:</p>
+<ul>
+<li>der <strong>Kunde</strong> sagt etwa: „Ich will ein Team in der Ukraine“ – sehr gut; oder: „Nicht in der Ukraine, ich will Polen“ – in Ordnung;</li>
+<li>der <strong>Manager</strong> weiß genau, dass eine Ingenieurstunde in Polen deutlich teurer ist als in der Ukraine. Also nennt er sofort die <strong>Rate Card</strong> (den Stundenpreis eines Ingenieurs in Polen). Sieht er, dass das für den Kunden zu teuer ist, bietet er eine andere Rate Card an – die ukrainische.</li>
+</ul>
+<p>Manchmal versucht der Kunde zu manövrieren: „Nehmen wir Polen, aber zu ukrainischen Sätzen.“ Hier kommt die Marge ins Spiel.</p>
+<p><strong>Marge.</strong> Jedes Dienstleistungsunternehmen lebt von der <strong>Marge</strong> – der Differenz zwischen dem, was wir vom Kunden nehmen, und dem, was wir dem Ingenieur zahlen. Das ist noch kein Gewinn: Aus der Marge werden Manager und viele Stabsstellen bezahlt, erst der Rest ist Einkommen des Unternehmens.</p>
+<p><strong>Untergrenze der Marge.</strong> Laut Unternehmenspolitik muss die Marge in einem bestimmten Bereich liegen. Zum Beispiel: <strong>Wir binden keinen Ingenieur ein, wenn wir nicht mindestens 4.000 Euro im Monat an ihm verdienen.</strong> Das Unternehmen kann dem Kunden etwas entgegenkommen und eine andere Rate Card anbieten, wenn er darauf besteht, aber die Marge darf nicht unter z. B. 4K fallen – sonst wird das Geschäft unrentabel. Das funktioniert <strong>fast</strong> immer.</p>
+<p><strong>Wenn das Unternehmen bewusst ins Minus geht.</strong> Ist der Kunde sehr interessant, kann das Unternehmen eine <strong>strategische Entscheidung</strong> treffen: aus eigener Tasche draufzahlen, damit dieser Kunde bleibt. Warum? Das C-Level (CEO, CTO und andere) sieht einen Nutzen:</p>
+<ul>
+<li>strategisch – dem Markt sagen zu können, dass das unser Kunde ist;</li>
+<li>der Kunde gewöhnt sich an uns, bringt weitere Projekte, und am Ende erreichen wir doch den richtigen Preis.</li>
+</ul>
+<p>Die häufigste Variante ist ein <strong>Rabatt auf einzelne Rollen</strong>: Ingenieure zur normalen Rate Card, der Manager dagegen kostenlos oder rabattiert – seine Kosten trägt vollständig das Unternehmen.</p>
+<p><strong>Wer solche Entscheidungen trifft.</strong> Die <strong>Direktorenebene</strong> – allein oder nach Rücksprache mit jemandem aus dem C-Level. Die Hierarchie, wie der Dozent sie beschrieb:</p>
+<ol>
+<li>Eigentümer des Unternehmens;</li>
+<li>Präsidenten, Vizepräsidenten;</li>
+<li>Officers (C-Level: CEO, CTO, …);</li>
+<li>Direktoren;</li>
+<li>Manager verschiedener Ebenen;</li>
+<li>Ingenieure.</li>
+</ol>
+<p>Ein Direktor wird einfach gemessen: Er muss dem Unternehmen pro Jahr eine bestimmte Summe einbringen. Rechnet er aus, dass er sie erreicht, selbst wenn dieser Ingenieur den Kunden nichts und das Unternehmen 10–20 Tausend kostet, wird er es so machen.</p>
+<p><strong>Der umgekehrte Fall: Der Markt ist teurer als unser Plan.</strong> Wir hatten angenommen, dass ein Architekt den Kunden 10K kostet, aber der Markt sagt, dass wir uns geirrt haben: Solche Ingenieure wollen selbst 12K. Optionen:</p>
+<ul>
+<li>einen sehr starken (und teuren) Spezialisten für 12K nehmen und 2K im Minus sein – weil wir wissen, dass er das Projekt stemmt, es richtig macht und das Geschäft entwickelt; eine gute Investition in die nächsten Schritte;</li>
+<li>ihn für kurze Zeit zum „Anschieben“ einbinden und danach durch jemand Günstigeren ersetzen.</li>
+</ul>
+<p><strong>Eine unredliche Praxis.</strong> Der Dozent hat Unternehmen gesehen, die einen Ingenieur, der immer Senior war, als Architekten in ein Projekt verkaufen. Er selbst hat solche Ansätze nie geteilt: Das Reputationsrisiko ist es nicht wert.</p>
+<p><strong>Zusammenfassung.</strong> Aus dem Proposal entnehmen wir <strong>Preis</strong>, <strong>Stellenbeschreibung</strong> und <strong>Zeitplan</strong> und übertragen sie in die Stellenanzeige: Titel, Standort und Gehaltsvorstellungen. Letztere werden <strong>fast nie veröffentlicht</strong>, sind aber vor Eröffnung der Stelle klar festgelegt.</p>
+<p><strong>Beispiel mit fiktiven Zahlen (Redaktion).</strong> Die Zahlen sind für die Lehre erfunden; echte Sätze sind Geschäftsinformationen der Unternehmen.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Szenario</th>
+<th>Kundensatz</th>
+<th>Umsatz pro Monat (160 Std.)</th>
+<th>Kosten des Ingenieurs für das Unternehmen</th>
+<th>Marge pro Monat</th>
+<th>Politik „≥ 4K“</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basis</td>
+<td>45 €/Std.</td>
+<td>7.200 €</td>
+<td>3.000 €</td>
+<td>4.200 €</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Kunde drückt den Satz</td>
+<td>40 €/Std.</td>
+<td>6.400 €</td>
+<td>3.000 €</td>
+<td>3.400 €</td>
+<td>nein – Entscheidung des Direktors</td>
+</tr>
+<tr>
+<td>Manager kostenlos</td>
+<td>0 €/Std.</td>
+<td>0 €</td>
+<td>4.000 €</td>
+<td>−4.000 €</td>
+<td>nein – strategischer Rabatt, gedeckt durch die Marge anderer Rollen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="margin-calc" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Mini-Margenrechner</strong> (fiktive Zahlen; Berechnung im Browser, es wird nichts gesendet)</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label style="display:flex;flex-direction:column;justify-content:space-between">Kundensatz, €/h<input id="mc-rate" type="number" min="0" step="1" value="45" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Abrechenbare Stunden pro Monat<input id="mc-hours" type="number" min="0" step="1" value="160" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Kosten des Ingenieurs für das Unternehmen, €/Monat<input id="mc-cost" type="number" min="0" step="1" value="3000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Margen-Untergrenze, €/Monat<input id="mc-floor" type="number" min="0" step="1" value="4000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label></div><p id="mc-out" aria-live="polite" style="margin-bottom:0"></p></div><script>(function(){var f=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)?x:0;}function u(){var r=v('mc-rate')*v('mc-hours'),m=r-v('mc-cost'),p=r>0?Math.round(m/r*100):0;document.getElementById('mc-out').innerHTML='Umsatz: <strong>'+f.format(r)+' €</strong> · Marge: <strong>'+f.format(m)+' €</strong> ('+p+' %) — '+(m>=v('mc-floor')?'erfüllt die Untergrenze des Unternehmens':'unter der Untergrenze — Entscheidung der Direktorin bzw. des Direktors nötig');}['mc-rate','mc-hours','mc-cost','mc-floor'].forEach(function(i){document.getElementById(i).addEventListener('input',u);});u();})();</script>
+
+<blockquote>
+<p><strong>Redaktioneller Hinweis.</strong> Dienstleistungsunternehmen geben die Marge sowohl in Geld an (wie im Beispiel des Dozenten: „mindestens 4K im Monat“) als auch in Prozent des Umsatzes: (Preis − Kosten) / Preis. „Kosten des Ingenieurs für das Unternehmen“ umfassen nicht nur die Vergütung, sondern auch Steuern, Ausstattung, Lizenzen, Büro und einen Anteil an HR und Buchhaltung. <strong>DACH</strong> steht für Deutschland (D), Österreich (A) und die Schweiz (CH).</p>
+</blockquote>
+<h2 id="vacancy">5. Aufbau einer Stellenanzeige</h2>
+<p>Der Manager überträgt alles aus dem Proposal in die Stellenanzeige. Ihre wichtigsten Teile:</p>
+<p><strong>1. Titel.</strong> Kurz, prägnant, treffend – er erscheint in allen Jobsuchmaschinen und muss auf lokalen Märkten leicht zu finden sein.</p>
+<p><strong>2. Standort</strong> (siehe Abschnitt 4).</p>
+<p><strong>3. Gehaltsvorstellungen</strong> – vor Eröffnung festgelegt, aber fast nie veröffentlicht.</p>
+<p><strong>4. Anforderungen (Must-have).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Anforderung</th>
+<th>Formulierung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erfahrung</td>
+<td>Mindestens N Jahre</td>
+</tr>
+<tr>
+<td>Technologien</td>
+<td>Kennt dies, dies und dies</td>
+</tr>
+<tr>
+<td>Rolle</td>
+<td>Senior, Lead usw. – und wie viele Jahre in dieser Rolle</td>
+</tr>
+<tr>
+<td>Ingenieurbereich</td>
+<td>Automotive, Aerospace, Militär, andere Branche – und wie viele Jahre darin</td>
+</tr>
+<tr>
+<td>Ausbildung</td>
+<td>Nur technisch; Abschluss – Bachelor, Master, PhD. Der Dozent nimmt die Ausbildung immer in seine Anforderungen auf: Die Person soll ein „Techniker“ einer bestimmten Klasse sein</td>
+</tr>
+<tr>
+<td>Zusätzliche Bedingungen</td>
+<td>In der Ukraine z. B.: Die Person kann zu Dienstreisen ins Ausland fahren – ist also wehrdienstuntauglich, zurückgestellt (auch wegen Studium) oder vom Wehrdienst freigestellt</td>
+</tr>
+<tr>
+<td>Sprachen</td>
+<td>Englisch – Intermediate, Upper-Intermediate, Fluent; Ukrainisch – Muttersprache oder fließend</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Anforderung <strong>Ukrainisch</strong> spielt tatsächlich eine Rolle: Baut ein ukrainisches Unternehmen ein Team in der Ukraine auf und läuft die gesamte interne Kommunikation auf Ukrainisch, ist „fließend Ukrainisch“ eine berechtigte Anforderung.</p>
+<p><strong>5. Stellenbeschreibung – was die Person tun wird.</strong> Zum Beispiel: Das Unternehmen hat einen Kunden in Ost-, West- oder einem anderen Teil Europas; der Kunde macht dies und das und ist seit so vielen Jahren am Markt; wir suchen jemanden, der das Team leitet, die Einstellung weiterer Mitglieder übernimmt, Projektdokumentation, Anlage und Pflege von Repositories (Git, GitHub), Architektur usw. Die Person soll sofort verstehen, was sie tun wird.</p>
+<p><strong>6. Probezeit.</strong> Unternehmen haben Regeln zur Probezeit: ein, zwei, drei Monate. Der Ingenieur weiß sofort, wie viel Zeit er hat, um anzukommen und sich zu beweisen.</p>
+<p><strong>7. Nice-to-have</strong> – was der Ingenieur zusätzlich können sollte. Für einen <strong>Embedded-Architekten</strong> etwa:</p>
+<ul>
+<li>Platinen tracen, Schaltpläne erstellen;</li>
+<li>die Grundidee von CAD-Dokumentation für den Maschinenbau verstehen;</li>
+<li>sich mit der Entwicklung elektrischer Kabelbäume auskennen;</li>
+<li>neben C/C++ (der Basis) mit Python, Rust vertraut sein;</li>
+<li>verschiedene Repositories und Linux-Varianten kennen.</li>
+</ul>
+<p><strong>Anti-Pattern: der Anforderungs-„Zoo“.</strong> Vor etwa fünf Jahren haben Unternehmen alles Mögliche ins Must-have geworfen: Man las die Beschreibung und dachte, man müsse Experte für alles sein. Zum Glück ist das größtenteils vorbei. Aber auch heute gibt es Anzeigen, in denen man alles über alles wissen, enorme Erfahrung haben und zugleich unter 20 sein soll – „40 Jahre Erfahrung mit 20“. Man sollte solche Unternehmen nicht abschreiben: Es sagt eher etwas darüber aus, <strong>wer die Beschreibung verfasst hat</strong> – jemand in Eile oder ohne echten Einblick.</p>
+<p><strong>Vorlage für eine Stellenanzeige (Redaktion, nach den vom Dozenten genannten Feldern).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Beispiel: Embedded Software Architect (Automotive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titel</td>
+<td>Embedded Software Architect (Automotive)</td>
+</tr>
+<tr>
+<td>Standort</td>
+<td>Ukraine (remote oder Kyjiw); ggf. Osteuropa</td>
+</tr>
+<tr>
+<td>Must-have</td>
+<td>7+ Jahre Embedded C/C++; 3+ Jahre als Architekt oder Lead; 3+ Jahre Automotive; Erfahrung mit ISO 26262 / ASPICE; technisches Studium (Master); Englisch Upper-Intermediate+; Ukrainisch fließend; reisebereit</td>
+</tr>
+<tr>
+<td>Aufgaben</td>
+<td>Leitung eines Teams für einen europäischen Kunden; Mitwirkung bei Einstellungen; Architektur und Projektdokumentation; Aufbau und Pflege von Repositories</td>
+</tr>
+<tr>
+<td>Nice-to-have</td>
+<td>Schaltpläne und Platinen-Tracing; CAD-Dokumentation für Mechanik; Kabelbäume; Python, Rust; Linux</td>
+</tr>
+<tr>
+<td>Probezeit</td>
+<td>3 Monate</td>
+</tr>
+<tr>
+<td>Gehalt</td>
+<td>Nicht veröffentlicht; Spanne vor Eröffnung abgestimmt</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Der Weg der Stellenanzeige: vom Manager zu den Recruitern</h2>
+<ol>
+<li><strong>Vorbereitung.</strong> Der Manager füllt ein Formular, eine Excel-Tabelle oder einfach ein Word-Dokument aus und übergibt es der <strong>HR-Leitung</strong> – einer eigenen Rolle, die den HR-Prozess des Unternehmens führt.</li>
+<li><strong>Realitätscheck.</strong> Die HR-Leitung prüft, wie realistisch die Anforderung ist, und gibt Feedback. Etwa: „So jemanden finden wir nicht“ – ein sehr berechtigtes Feedback. Und dann: „Wenn wir ihn finden sollen, erhöhe den Preis, erweitere die Geografie oder streiche einige Anforderungen.“ Diese Person weiß, welche Fachkräfte es am Markt gibt und was sie kosten.</li>
+<li><strong>Entwurf.</strong> Nach Abstimmung geht die Stelle in die HR-Abteilung: Sie wird aufbereitet, geglättet, mit Begleitbildern versehen usw. – und für die Veröffentlichung vorbereitet.</li>
+<li><strong>Veröffentlichung</strong> – auf der Unternehmenswebsite und auf externen Plattformen (Jobbörsen).</li>
+<li><strong>Zuteilung von Recruitern.</strong> Der Stelle werden ein, zwei, drei – N HR-Fachleute zugewiesen, die sich genau um sie kümmern. Die Stelle „hängt“ nicht einfach im Netz. Wie viele Personen mit welcher Kompetenz, hängt von der <strong>Kritikalität</strong> der Stelle ab, die der <strong>Manager</strong> festlegt. Für eine hochkritische Stelle werden möglichst viele freie Leute aus dem Recruiting eingesetzt.</li>
+<li><strong>Aktive Suche.</strong> Recruiter rufen an, schreiben auf LinkedIn und per E-Mail – wo immer möglich; sie suchen ähnliche Profile und versuchen, die Leute zum Interview zu bewegen.</li>
+<li><strong>Intake-Meeting.</strong> Aktive Suche allein bringt anfangs meist keinen Erfolg. Deshalb organisieren die Recruiter sehr schnell – buchstäblich in wenigen Tagen – ein Treffen mit dem Manager (besser noch mit dem Architekten oder technischen Manager): „Erzähl, wen genau du suchst, wie man ihn am besten findet, vielleicht weißt du, wo?“ <strong>Das ist ein sehr wichtiges Treffen</strong> – zwischen der Person, die die Stelle eröffnet hat und weiß, wen sie braucht, und denen, die suchen werden. Meist leitet es die <strong>Recruiting-Leitung</strong>.</li>
+</ol>
+<p>Das Intake-Meeting folgt einem von zwei Szenarien:</p>
+<ul>
+<li><strong>per Fragebogen</strong> – das Unternehmen hat einen eigenen Workflow, die Recruiter gehen Fragen durch: wo suchen, welche besonderen Anforderungen usw. Der Dozent hat nicht gesehen, dass das gut funktioniert;</li>
+<li><strong>Freestyle</strong> – der Manager beschreibt den Ingenieur, den er sich „vorstellt“. <strong>Das funktioniert.</strong> Die Recruiter notieren zügig und wissen danach genau, wen sie suchen.</li>
+</ul>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg" alt="Einstellungsprozess: Proposal → Entwurf der Stellenanzeige durch den Manager → Prüfung durch die HR-Leitung (Preis, Geografie, Anforderungen) → Entwurf und Veröffentlichung → Recruiter nach Kritikalität → Intake-Meeting → aktive Suche und 10 Fragen → Paket des Recruiters (Feedback, Antworten, Lebenslauf) → Filter des Managers → bis zu drei Interviewstufen → Angebot oder Absage mit Begründung. Interne Kandidaten aus dem Ressourcenteam zuerst" loading="lazy"/></a><figcaption class="diagram-note">Abb. 18.2. Der Weg vom Proposal zum Angebot, wie der Dozent ihn beschrieb. Redaktionelles Diagramm (Beschriftung auf Englisch).</figcaption></figure>
+
+<h2>7. Zehn Fragen für ein „Einhorn“</h2>
+<p>In der Praxis des Dozenten gibt es oft sehr spezielle Stellen – „wir suchen Einhörner“. Recruiter wissen nicht, wie man solche Leute findet: Sie sind selten und wirklich schwer zu finden.</p>
+<p>Deshalb bereitet der Dozent für die Recruiter immer <strong>bis zu 10 kurze Fragen mit sehr knappen Antworten</strong> vor (im Stil von Ja/Nein). Der Recruiter stellt sie <strong>beim ersten Kontakt</strong>. Die Fragen sollen so sein, dass die Person bereit ist, Zeit dafür aufzuwenden: <strong>Belasten Sie niemanden, den Sie noch nicht bezahlen, mit wahnwitzigen Aufgaben.</strong></p>
+<p>Nach der ausführlichen Beschreibung des Managers und mit den 10 Fragen sucht der Recruiter, spricht mit Leuten und stellt die Fragen. Dann stellt er ein <strong>Paket</strong> zusammen:</p>
+<ol>
+<li><strong>eigenes Feedback</strong> – ob er die Person als „unsere“ sieht: „Hier ist Iwan, ich halte ihn für vernünftig, Englisch super, in der Kommunikation unkompliziert“;</li>
+<li>die <strong>Antworten</strong> auf die 10 Fragen;</li>
+<li>den <strong>Lebenslauf</strong> (CV).</li>
+</ol>
+<p>Diese drei Artefakte übergibt der Recruiter dem Manager.</p>
+<p><strong>Beispiel für 10 Fragen (Redaktion)</strong> – für denselben Embedded-Architekten im Automotive-Bereich. Der Dozent hat seinen eigenen Satz nicht gezeigt; dies illustriert das Format.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Frage</th>
+<th>Antwortformat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Wie viele Jahre schreiben Sie Embedded-Software in C/C++ für Serienprodukte?</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Waren Sie Autor der Architekturbeschreibung eines Systems, das in Serie ging?</td>
+<td>Ja / nein</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mit welchen Normen haben Sie gearbeitet: ISO 26262, ASPICE, ISO 21434?</td>
+<td>Liste</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Höchster ASIL, mit dem Sie gearbeitet haben?</td>
+<td>QM / A / B / C / D</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AUTOSAR: Classic, Adaptive oder keins?</td>
+<td>Eines von dreien</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lesen Sie Schaltpläne und haben Sie selbst Platinen getract?</td>
+<td>Ja / nein</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Haben Sie ein Team geleitet? Wie groß?</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Haben Sie Kundengespräche auf Englisch selbstständig geführt?</td>
+<td>Ja / nein</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Können Sie zu Dienstreisen ins Ausland fahren?</td>
+<td>Ja / nein</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Wann können Sie anfangen?</td>
+<td>Datum oder Kündigungsfrist</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prüfen Sie: Jede Frage ist in wenigen Sekunden beantwortbar, und jede Antwort filtert etwas aus.</p>
+<h2>8. Der erste Filter des Managers</h2>
+<p>Ein Manager hat nie genug Zeit, also geht er nicht „ins Dickicht“, sondern arbeitet das Paket des Recruiters in fester Reihenfolge durch:</p>
+<ol>
+<li><strong>Feedback des Recruiters.</strong> Ist die Person vernünftig? Schreibt der Recruiter, dass nicht, gibt es kein Gespräch: Die Zusammenarbeit wäre unangenehm. <strong>Absage.</strong></li>
+<li><strong>Antworten auf die 10 Fragen.</strong> Sind sie falsch, verwendet der Dozent keine Zeit auf den Lebenslauf. <strong>Absage.</strong></li>
+<li><strong>Lebenslauf.</strong> Erst jetzt. Zuerst – nach <strong>Auffälligkeiten</strong> suchen.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Auffälligkeit im Lebenslauf</th>
+<th>Warum sie stutzig macht</th>
+<th>Was fragen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Häufige Jobwechsel: z. B. 4 Stellen, jeweils unter einem Jahr</td>
+<td>Die Person kommt, lernt unsere Technologien und Arbeitsweise – und geht; Zeit und Ressourcen sind verloren</td>
+<td>Warum sind Sie jeweils gegangen?</td>
+</tr>
+<tr>
+<td>Kurze Zeit im letzten Projekt</td>
+<td>Etwas lief schief – bei ihr oder mit ihr</td>
+<td>Warum gehen Sie so schnell?</td>
+</tr>
+<tr>
+<td>Fachfremde Ausbildung: ein Historiker wechselt in die Technik</td>
+<td>Interessant zu verstehen, was im Leben dazu geführt hat</td>
+<td>Wie sind Sie zur Technik gekommen?</td>
+</tr>
+<tr>
+<td>Erfahrung an einer Stelle passt nicht zu einer anderen</td>
+<td>Widerspruch</td>
+<td>Zeitlinie und Rollen klären</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gibt es keine Auffälligkeiten, prüft der Manager, <strong>wie gut der Lebenslauf die Anforderungen abdeckt</strong>. Sind sie erfüllt, geht es zum Interview.</p>
+<h2>9. Interviewstufen</h2>
+<p><strong>Der Kandidaten-Workflow ist konfigurierbar.</strong> Wer die Stelle eröffnet, legt fest, welche Interviews der Kandidat durchläuft. Zum Beispiel: zuerst HR; dann der Manager oder ein technischer Interviewer (etwa für C++).</p>
+<p><strong>Wie viele Stufen.</strong> Eine Stufe ist z. B. das Gespräch mit HR, mit dem Manager, mit einem technischen Experten: Das sind schon drei. Der Kunde kann eine vierte hinzufügen – das ist schon schwer. <strong>Bis zu drei Stufen</strong> sind normal; mehr ist zu viel. Man sollte sich fragen, ob jemand bereit ist, vor der Einstellung so viel „zu leiden“. Ein vernünftiger Mensch mit Selbstachtung und ordentlichem Einkommen tut das nicht. Der Workflow soll angemessen sein, nicht aufgebläht.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Wer führt sie</th>
+<th>Was geprüft wird</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HR</td>
+<td>Ob die Person überhaupt passt: formale Merkmale</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Manager</td>
+<td>Ob die Person im Team arbeiten kann: Vernunft aus Geschäftssicht, Teamerfahrung – ein „Teamplayer“</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Technischer Experte (falls der Manager das nicht selbst abdeckt)</td>
+<td>Fachwissen: Kennt die Person die Technologie wirklich, hat sie mit den Methoden und Werkzeugen gearbeitet, solche Projekte entwickelt</td>
+</tr>
+<tr>
+<td>4 (selten)</td>
+<td>Kunde</td>
+<td>Erfahrung, persönliche Werte und Ziele, Soft Skills: Wird die Person ihre Ziele im Projekt erreichen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keine Angst vor dem Kundeninterview.</strong> Es ist heute selten. Europäische Kunden gehen mit der Einstellung von Ingenieuren speziell um: Technische Fähigkeiten prüfen sie nicht, denn das haben wir schon getan. Außerdem sind sie zu uns gekommen und haben unser Proposal angenommen, gerade weil sie es selbst nicht können – also können sie einen Ingenieur meist auch nicht technisch interviewen.</p>
+<p><strong>Ein KI-Agent statt HR.</strong> Ein Student berichtete von seiner Erfahrung: Manche Unternehmen führen das erste Gespräch nicht mit HR, sondern mit einem KI-Agenten, der Augen, Bildschirm usw. des Kandidaten beobachtet. Sein Eindruck war sehr zwiespältig. Der Dozent stimmte zu: Würde man ihn so interviewen, wäre das Gespräch damit beendet – man hat das Gefühl, das Unternehmen hat einen noch nicht eingestellt und misstraut einem schon. Der Dozent führt selbst sehr oft Interviews (am Tag der Einheit zwei, am nächsten Tag ein weiteres): Er pflegt bewusst einen großen Kontaktpool, um bei Bedarf an speziellem Wissen schnell zu wissen, wo er einen solchen Ingenieur findet. Auf diese Weise hat er Menschen nie geprüft.</p>
+<p>Der Dozent kündigte <strong>eine eigene Einheit über das „Innenleben“ eines Interviews</strong> an – möglicherweise mit einer Simulation.</p>
+<blockquote>
+<p><strong>Redaktioneller Hinweis.</strong> Die KI-Verordnung der EU (AI Act) stuft KI-Systeme für die Personalauswahl (einschließlich Filtern von Bewerbungen und Bewerten von Kandidaten) als <strong>Hochrisiko</strong> ein (Anhang III), mit zusätzlichen Anforderungen an Transparenz und menschliche Aufsicht. Für europäische Kunden und Unternehmen ist das ein weiteres Argument für die Sicht des Dozenten.</p>
+</blockquote>
+<h2>10. Angebot oder Absage</h2>
+<p>Am Ende steht eine interviewte Person, mit der man nun über ihre Erwartungen sprechen kann. Dann folgt eines von zwei Dingen.</p>
+<p><strong>Absage – immer mit Begründung.</strong> Und die Begründung darf keine Formalität sein: Die Person hat Zeit und Nerven investiert und war in einer unangenehmen Lage – sie verdient es zu verstehen, was sie aus Sicht des Unternehmens verbessern sollte, damit es beim nächsten Mal, bei uns oder anderswo, leichter wird. <strong>So verhält sich ein anständiges Unternehmen.</strong></p>
+<p><strong>Das Angebot</strong> wird meist per E-Mail verschickt. Es enthält:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Punkt des Angebots</th>
+<th>Was angegeben wird</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Betrag</td>
+<td>Wie viel das Unternehmen zahlen will – brutto oder netto</td>
+</tr>
+<tr>
+<td>Laufzeit</td>
+<td>Für welchen Zeitraum die Person eingestellt wird – oder unbefristet</td>
+</tr>
+<tr>
+<td>Probezeit</td>
+<td>Probezeit seitens des Unternehmens (und der Person)</td>
+</tr>
+<tr>
+<td>Kündigungsfrist</td>
+<td>Garantien: Will das Unternehmen sich trennen, kündigt es z. B. <strong>zwei Monate</strong> vorher – die Person steht nicht von heute auf morgen ohne Arbeit da, wird bezahlt und hat Zeit, eine neue Stelle zu finden. Umgekehrt soll die Person ein bis zwei Monate vorher Bescheid geben, wenn sie gehen will</td>
+</tr>
+<tr>
+<td>Ausstattung</td>
+<td>Arbeitscomputer und zusätzliche Ausrüstung für die Arbeit</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Warum das Unternehmen seinen eigenen Computer schickt.</strong> Das ist gute Praxis im Sinne der <strong>Cybersicherheit</strong>: Solche Rechner sind mit Mitteln zum Schutz vertraulicher Daten des Unternehmens und der Kunden ausgestattet.</p>
+<blockquote>
+<p><strong>Redaktioneller Hinweis.</strong> <strong>Brutto</strong> ist der Betrag vor Steuerabzug; <strong>netto</strong> der ausgezahlte Betrag. (In der Aufzeichnung hat der Dozent die beiden Wörter kurz verwechselt.) Bei einem ukrainischen Arbeitsvertrag werden 2026 vom Gehalt 18 % Einkommensteuer und 5 % Militärabgabe einbehalten, netto ≈ 77 % des Bruttos: Aus 30.000 UAH brutto werden 23.100 UAH netto. Den einheitlichen Sozialbeitrag von 22 % zahlt der Arbeitgeber <strong>zusätzlich</strong> zum Brutto. Viele IT-Ingenieure in der Ukraine arbeiten als Einzelunternehmer (FOP) mit Dienstleistungsvertrag – dann zahlt der Ingenieur die Steuern selbst (Einheitssteuer, Militärabgabe – in Gruppe 3 1 % des Einkommens, Sozialbeitrag), und die Kündigungsfrist regelt der Vertrag. Nach dem ukrainischen <strong>Arbeitsgesetzbuch</strong> darf die Probezeit 3 Monate (für Arbeiter 1 Monat) nicht überschreiten, wer selbst kündigt, hält 2 Wochen Frist ein (Art. 38), und bei betriebsbedingter Kündigung muss der Arbeitgeber mindestens 2 Monate vorher informieren (Art. 49-2). Zwei Monate Kündigungsfrist auf beiden Seiten, wie im Beispiel des Dozenten, sind eine typische Vertragsklausel in der IT.</p>
+</blockquote>
+<h2>11. Noch nicht behandelt</h2>
+<ul>
+<li><strong>Der Interviewprozess selbst</strong> – wie er intern abläuft; möglicherweise mit einer Simulation („Interview-Simulator“).</li>
+<li><strong>Non-billable Einstellung</strong> – einer Person direkt auf Unternehmenskosten, die nicht in ein Projekt, sondern ins Unternehmen kommt, um Kompetenz aufzubauen oder das Geschäft zu entwickeln. Das ist das Thema der nächsten Einheit.</li>
+</ul>
+<h2>Praktische Aufgabe (Redaktion)</h2>
+<p>Im Kursweg „Unternehmen → Kunde → Proposal → Aufgaben“ (Einheit 17) folgt die Aufgabe „Teambildung“ (SCRUM-16) direkt auf die Architektur. Versuchen Sie es:</p>
+<ol>
+<li>Nehmen Sie <strong>eine Rolle</strong> aus der Architektur Ihres Proposals (z. B. Firmware-, Hardware-Ingenieur, Architekt).</li>
+<li>Schreiben Sie dafür eine <strong>Stellenanzeige</strong> nach der Vorlage in Abschnitt 5: Titel, Standort, Must-have, Aufgaben, Nice-to-have, Probezeit. Legen Sie eine Gehaltsspanne fest, veröffentlichen Sie sie aber nicht.</li>
+<li>Prüfen Sie das Must-have auf einen „Zoo“: Lassen sich mindestens zwei Anforderungen streichen, ohne dem Projekt zu schaden?</li>
+<li>Formulieren Sie <strong>10 Fragen</strong> für den Recruiter mit Ja/Nein-, Zahlen- oder Kurzlisten-Antworten.</li>
+<li>Berechnen Sie die Marge für diese Rolle mit Ihrer eigenen Rate Card: Erreicht sie die Untergrenze, die Sie für Ihr Unternehmen festgelegt haben?</li>
+</ol>
+<h2>Wichtigste Erkenntnisse</h2>
+<ul>
+<li>Eine Einstellung beginnt mit der Anforderung einer Person. Es gibt drei Quellen: Kompetenz nach innen (non-billable), ein Kundenprojekt (billable), Ersatz oder Teamerweiterung.</li>
+<li>Ersatz, Erweiterung und ein neues Team laufen über einen Workflow.</li>
+<li>Billable ist Taktik: Der Kunde zahlt, die Anforderungen kommen aus dem Proposal. Non-billable ist Strategie: eine Investition mit klarem Amortisationsfenster; zahlt sie sich nicht aus, wird die Stelle gestrichen.</li>
+<li>Zuerst intern suchen (Ressourcenteam), dann extern (Recruiting): Externe Einstellungen kosten immer Geld.</li>
+<li>Die Rate Card hängt vom Standort ab; die Marge – die Differenz zwischen Kundenpreis und Kosten des Ingenieurs – hat eine Untergrenze. Sie zu unterschreiten, entscheidet ein Direktor.</li>
+<li>Die Stellenanzeige entsteht aus dem Proposal: Titel, Standort, Gehaltsvorstellungen (nicht veröffentlicht), Anforderungen, Stellenbeschreibung, Probezeit, Nice-to-have. Machen Sie das Must-have nicht zum „Zoo“.</li>
+<li>Die HR-Leitung prüft den Realismus: Preis, Geografie, Anforderungen. Die Zahl der Recruiter folgt der Kritikalität der Stelle.</li>
+<li>Das Intake-Meeting des Managers mit den Recruitern ist der Schlüssel zum Erfolg; Freestyle funktioniert besser als ein Fragebogen.</li>
+<li>Für seltene Stellen – 10 kurze Fragen für den ersten Kontakt.</li>
+<li>Der Filter des Managers: Feedback → Antworten → Lebenslauf mit Prüfung auf Auffälligkeiten.</li>
+<li>Bis zu drei Interviewstufen; jede prüft etwas anderes; keine Angst vor dem Kundeninterview.</li>
+<li>Absage – mit nicht formaler Begründung; Angebot – Betrag (brutto/netto), Laufzeit, Probezeit, Kündigungsfrist, Ausstattung.</li>
+</ul>
+<h2>Fragen zur Selbstkontrolle</h2>
+<ol>
+<li>Wie unterscheidet sich ein non-billable Auslöser von einem billable? Nennen Sie je ein Beispiel.</li>
+<li>Warum „rutscht“ ein Unternehmen mit einer non-billable Stelle nicht ins Minus? Was passiert, wenn das Investitionsfenster endet?</li>
+<li>Welche drei Situationen laufen über denselben Einstellungs-Workflow?</li>
+<li>Worin unterscheiden sich Recruiting und Ressourcenteam? Warum zuerst intern suchen?</li>
+<li>Was sind Bench und Utilization?</li>
+<li>Wer schreibt die Stellenbeschreibung, und aus welchem Dokument stammen Preis, Beschreibung und Zeitplan?</li>
+<li>Wie beeinflusst der Standort die Rate Card? Was antworten Sie einem Kunden, der „ein polnisches Team zu ukrainischen Sätzen“ will?</li>
+<li>Was ist die Marge und warum gibt es eine Untergrenze? Wann geht ein Unternehmen bewusst ins Minus, und wer entscheidet?</li>
+<li>Welche Felder hat eine Stellenanzeige? Was davon wird fast nie veröffentlicht?</li>
+<li>Was ist ein Must-have-„Zoo“ und was sagt er über den Autor der Anzeige?</li>
+<li>Welche drei Arten von Feedback kann die HR-Leitung zu einer unrealistischen Stelle geben?</li>
+<li>Wovon hängt die Zahl der Recruiter auf einer Stelle ab, und wer legt die Kritikalität fest?</li>
+<li>Wozu dient das Intake-Meeting, und warum funktioniert Freestyle besser als ein Fragebogen?</li>
+<li>Welche Anforderungen gelten für die „10 Fragen“? Formulieren Sie drei solche Fragen für Ihre Rolle.</li>
+<li>In welcher Reihenfolge geht der Manager das Paket des Recruiters durch, und warum?</li>
+<li>Nennen Sie vier Auffälligkeiten im Lebenslauf und was man dazu fragt.</li>
+<li>Wie viele Interviewstufen sind normal? Was prüft jede?</li>
+<li>Warum prüfen europäische Kunden selten technische Fähigkeiten?</li>
+<li>Was muss ein Angebot enthalten? Worin unterscheiden sich brutto und netto?</li>
+<li>Warum muss eine Absage begründet sein?</li>
+</ol>
+<h2>Wie es weitergeht</h2>
+<p><strong>Vom Dozenten angekündigt:</strong> Die nächste Einheit – <strong>non-billable</strong> Einstellung: eine Person auf Unternehmenskosten, um Kompetenz aufzubauen oder das Geschäft zu entwickeln; außerdem das „Innenleben“ eines Interviews, möglicherweise als Simulation. <strong>Prognose der Redaktion</strong>, keine Ankündigung: wahrscheinliche Themen – wie man Kandidaten ohne klare Anforderungen bewertet, Investitionsfenster und Amortisationskriterien für eine non-billable Stelle, der Aufbau eines technischen Interviews und ein Rollenspiel „Kandidat – Interviewer“.</p>
+<h2>Geprüfte Links</h2>
+<ul>
+<li>Arbeitsgesetzbuch der Ukraine (Art. 27 – Probezeit, Art. 38 – Kündigung durch den Beschäftigten, Art. 49-2 – betriebsbedingte Kündigung), auf Ukrainisch: <a href="https://zakon.rada.gov.ua/laws/show/322-08" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/322-08</a></li>
+<li>Lohnsteuern in der Ukraine 2026 – Einkommensteuer 18 %, Militärabgabe 5 %, Sozialbeitrag 22 % (Debet-Kredyt, auf Ukrainisch): <a href="https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi" rel="noopener" target="_blank">https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi</a></li>
+<li>Verordnung (EU) 2024/1689 (KI-Verordnung), Anhang III – Hochrisiko-Systeme im Bereich Beschäftigung: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+</ul></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Lehre</b><p style="margin-top:8px">Lehrmaterialien von Dmytro Humennyi.</p><a class="footer-about" href="../../about.html">Über den Autor →</a></div>
+<div class="footer-links"><b>Kurs</b><a href="index.html">Kursübersicht</a><a href="lecture-16.html">Einheit 16</a><a href="lecture-17.html">Einheit 17</a><a href="lecture-18.html">Einheit 18</a></div>
+<div class="footer-links"><b>Kontext</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">KPI · Software Engineering in der Energietechnik</a><a href="../../teaching.html">Alle Lehrmaterialien</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Datenschutz</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../../assets/js/locale.js"></script><script defer src="../../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../../assets/js/site-nav.js?v=20261028-nav3"></script></body></html>

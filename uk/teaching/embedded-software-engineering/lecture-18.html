@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="uk";var TARGETS={"en":"../../../teaching/embedded-software-engineering/lecture-18.html","uk":"lecture-18.html","de":"../../../de/teaching/embedded-software-engineering/lecture-18.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Найм інженерів під проєкт: від proposal до оферу — Væringjar II</title><meta content="Billable і non-billable найм, ресурсна команда й рекрутинг, рейт-карта й маржа, анатомія вакансії, десять питань для «єдинорога», аномалії в CV, етапи співбесід і що має бути в офері." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-18.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-18.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-18.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Найм інженерів під проєкт: від proposal до оферу" property="og:title"/><meta content="Billable і non-billable найм, ресурсна команда й рекрутинг, рейт-карта й маржа, анатомія вакансії, десять питань для «єдинорога», аномалії в CV, етапи співбесід і що має бути в офері." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-18.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Найм інженерів під проєкт: від proposal до оферу" name="twitter:title"/><meta content="Billable і non-billable найм, ресурсна команда й рекрутинг, рейт-карта й маржа, анатомія вакансії, десять питань для «єдинорога», аномалії в CV, етапи співбесід і що має бути в офері." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261111-vj1" rel="stylesheet"/>
+</head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../programme.html">Модель</a><a href="../../research.html">Докази</a><a href="../../implementation.html">Реалізація</a><a class="active" href="../../teaching.html">Навчання</a><a href="../../collaboration.html">Співпраця</a></div>
+<div aria-label="Language" class="lang-switch"><a data-lang="en" href="../../../teaching/embedded-software-engineering/lecture-18.html?lang=en" hreflang="en" lang="en">EN</a><a aria-current="page" class="active" data-lang="uk" href="lecture-18.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../../../de/teaching/embedded-software-engineering/lecture-18.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Навчання / Заняття 18 · 01.12.2026</div><h1>Найм інженерів під проєкт: від proposal до оферу</h1><p class="lead reader-lead">Billable і non-billable найм, ресурсна команда й рекрутинг, рейт-карта й маржа, анатомія вакансії, десять питань для «єдинорога», аномалії в CV, етапи співбесід і що має бути в офері.</p><div class="reader-badges"><span>01.12.2026</span><span>Заняття 18 / 18</span><span>01:02:46</span><span>Лекція</span></div><div class="hero-actions"><a class="btn btn-ghost" href="index.html">Огляд курсу →</a><a class="btn btn-ghost" href="#vacancy">Шаблон вакансії ↓</a><a class="btn btn-primary" href="#full-notes">Читати повний конспект ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / МОДУЛЬ 05 · REQUIREMENTS &amp; ARCHITECTURE / 18 · 01.12.2026</div><div class="course-context-nav"><a class="previous" href="lecture-17.html">Попереднє · 17</a><span class="current">18</span><span class="next">Найм non-billable (оголошено)</span></div></div></section><section class="reader-section"><div class="container"><div class="eyebrow">Хронологія курсу</div><h2>Інженерний конспект</h2><p class="reader-intro">Billable і non-billable найм, ресурсна команда й рекрутинг, рейт-карта й маржа, анатомія вакансії, десять питань для «єдинорога», аномалії в CV, етапи співбесід і що має бути в офері.</p><div class="reader-grid"><article class="reader-card"><span class="reader-num">01</span><h3>Навіщо наймати</h3></article><article class="reader-card"><span class="reader-num">02</span><h3>Гроші й вакансія</h3></article><article class="reader-card"><span class="reader-num">03</span><h3>Пошук і відбір</h3></article><article class="reader-card"><span class="reader-num">04</span><h3>Співбесіди й офер</h3></article></div></div></section><section class="full-lecture-notes" id="full-notes"><div class="container lecture-notes-shell"><div class="eyebrow">Повний конспект заняття</div><h2>Повний конспект заняття</h2><p class="lecture-notes-intro">Повний авторський конспект за транскриптом і відеозаписом від 1 грудня. Схеми, шаблон вакансії, приклад питань і калькулятор — редакторські, за поясненнями викладача; імена студентів не публікуються.</p><div class="lecture-notes-source"><a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-notes/R18-2026-12-01.md">Повний конспект Markdown →</a> <a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-transcripts/2026-12-01.md">Оригінальний транскрипт →</a></div><article class="lecture-article lecture-notes-content" lang="uk"><h1>Заняття 18. Найм інженерів під проєкт: billable і non-billable, вакансія, рекрутинг, співбесіди й офер</h1>
+<blockquote>
+<p><strong>1 грудня 2026 · лекція · 1 год.</strong> Матеріал підготовлено за автоматичним транскриптом і відеозаписом заняття <code>IgorSikorskyKPI_L13_01122026.mp4</code>. Майже все заняття — розповідь без демонстрації екрана, тому схеми й приклади тут <strong>редакторські</strong>: вони впорядковують сказане викладачем, але не відтворюють його слайдів. Це відредагований навчальний конспект, а не дослівна стенограма: очевидні помилки розпізнавання виправлено (наприклад, «Proc і Save» → PMBOK і SAFe, «на кранчу» → на бенчі, «ROE» → ROI, «Дах» → DACH), терміни уніфіковано з попередніми заняттями. Імена студентів і результати атестації окремих студентів не публікуються. Досвід роботи в компаніях — <strong>особиста практика викладача</strong>. Редакторські уточнення, приклади й числа позначено окремо.</p>
+</blockquote>
+<h2>0. Організаційне</h2>
+<ul>
+<li>Заняття почалося під час <strong>червоного рівня</strong> повітряної тривоги в Києві (ймовірний ракетний удар). Викладач провів його з кафедри й записав. Студентам він порадив не ризикувати: за небезпеки — перебувати в укритті, а матеріал переглянути пізніше в записі й конспекті.</li>
+<li><strong>Нагадування.</strong> На попередніх заняттях розібрали Jira, репозиторії й планування; різницю між менеджментом і адаптивним менеджментом; PMBOK і SAFe як два джерела найкращих практик; Agile, Scrum, Waterfall, Kanban; створили епіки, історії під епіками й задачі під історіями; розібрали workflow. Усе це є в конспекті <a href="lecture-17.html">заняття 17</a>.</li>
+<li><strong>Атестація.</strong> Викладач переглянув відомість календарного контролю по трьох групах. Загалом атестацію пройдено добре: неатестацій — одиничні випадки. У двох групах ризиків немає; в одній є студент без обох атестацій. Хто має питання щодо своїх результатів — комунікуйте через старост або напряму з викладачем.</li>
+<li>Тема заняття була оголошена ще 17 листопада: <strong>процес найму інженерів</strong>, ролі й архітектура під різні вакансії, моделі співпраці (аутсорс, штатний працівник, підрядник тощо).</li>
+</ul>
+<h2>1. Звідки береться потреба в людині</h2>
+<p>Будь-яка компанія, робочий колектив чи бізнес починається з людей, які виконують роботу й генерують фінансовий потік. Кадри — найбільший капітал компанії; компанія, яка цього не визнає, найімовірніше, проіснує на ринку недовго.</p>
+<p>Але <strong>з чого починається найм?</strong> Просто так людину ніхто не наймає: платити гроші без причини — проти здорового глузду, це втрата грошей на рівному місці. Найм починається, коли є <strong>запит на певну людину</strong>. Джерел такого запиту небагато.</p>
+<p><strong>1. Найм «всередину» — щоб виростити компетенцію.</strong> Компанія, яка тільки стартує, розвивається або вже розвинута, але хоче зайти в новий сегмент чи новий ринок, мусить виростити компетенцію в себе. Реального проєкту й прямого заробітку ще немає: людину наймають, і вона одразу лягає на кости (бюджет) компанії, щоб вибудовувати нову експертизу.</p>
+<blockquote>
+<p><strong>Приклад із практики викладача.</strong> Компанія, яка ніколи не працювала в автомобільному сегменті, вирішила виростити в себе automotive-експертизу: автомобільний ринок Європи років десять тому, а потім і п’ять тому, був дуже «грошовитим». Але вхід на нього непростий: потрібні компетенції, знання стандартів і настанов, інструментів, підходів і практик — це закрита сфера, яка «не любить чужих». Тому компанія запросила викладача саме для того, щоб він вибудував цю компетенцію. Така людина заходить у компанію «з вулиці», і її треба оцінити й проспівбесідувати за окремим workflow.</p>
+</blockquote>
+<p>До цього ж типу належить ситуація, коли створюють <strong>геть новий бізнес</strong> і треба закрити <strong>ніші менеджменту</strong>. Уявіть: у вас як у власника є кошти й ідея, але ви не вмієте будувати бізнес-модель, керувати командою, взаємодіяти з клієнтами. Тоді ви берете людей ззовні: компетентного в управлінні інженерною командою, компетентного в продажу сервісів іншим компаніям, компетентного в наймі. Ви розумієте, що є багато сегментів, у яких ви некомпетентні, але які явно потрібні для розвитку бізнесу.</p>
+<p>Залучення людей, які закривають операційні ніші, і експертів, які створюють для компанії новий сегмент бізнесу, з погляду найму дуже схожі.</p>
+<p><strong>2. Найм під клієнта.</strong> Зовсім інша історія — коли клієнт уже є: ми його здобули, підписали договір, розуміємо, що він здатен платити. Ми вже написали <strong>proposal</strong>, визначили в ньому <strong>ролі</strong>, які треба залучити, <strong>календарний план</strong> і <strong>вимоги</strong>; клієнт усе погодив і підписав. Саме під ці ролі, план і вимоги беруть інженерний штат. Це класична модель: зрозуміло, під що взято людину, що вона робитиме й наскільки довго буде з нами.</p>
+<p><strong>3. Заміна й розширення команди.</strong> Проєкт уже рухається, але:</p>
+<ul>
+<li>інженера треба замінити — звільнити й узяти на його місце іншого (<strong>replacement</strong>);</li>
+<li>команда не встигає («не вигрібає») або клієнт хоче прискорення — треба збільшити <strong>capacity</strong>, узяти ще когось.</li>
+</ul>
+<p>Це теж тригери найму. <strong>Заміна, розширення й створення команди з нуля проходять за одним і тим самим workflow.</strong></p>
+<h2>2. Billable і non-billable: тактика й стратегія</h2>
+<p>Отже, моделей дві:</p>
+<ul>
+<li><strong>функціональна</strong> — узяти людину на функцію, яка вже існує в компанії або яку компанія хоче створити;</li>
+<li><strong>проєктна</strong> — є бізнес, є кошти клієнта, треба робити роботу; ми розуміємо, кого шукаємо, і під це шукаємо людину.</li>
+</ul>
+<p>Кардинальна різниця — у <strong>вимогах</strong>. У проєктній моделі є сформований колектив і зрозумілі вимоги: на їх основі пишуть опис позиції й шукають людину. У функціональній моделі вимог як таких немає — є лише high-level «хотілка» компанії: кого ми хотіли б знайти і які функції він має перейняти як частина організму компанії.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Billable</strong></th>
+<th><strong>Non-billable</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хто платить</td>
+<td>Клієнт: послуги інженера виставляють у рахунку</td>
+<td>Компанія: витрати лягають на її кости</td>
+</tr>
+<tr>
+<td>Звідки вимоги</td>
+<td>З proposal: ролі, план, вимоги</td>
+<td>High-level бачення компанії; чітких вимог немає</td>
+</tr>
+<tr>
+<td>Характер рішення</td>
+<td><strong>Тактичне</strong>: є проєкт, кошти, клієнт — залучили людину й одразу генеруємо кошти</td>
+<td><strong>Стратегічне</strong>: інвестиція в нову позицію чи новий напрям, очікуємо <strong>ROI</strong></td>
+</tr>
+<tr>
+<td>Горизонт</td>
+<td>Тривалість проєкту</td>
+<td>Обмежене <strong>вікно інвестиції</strong>: до якого часу компанія готова вкладати, з якого людина має почати приносити гроші</td>
+</tr>
+<tr>
+<td>Якщо не спрацювало</td>
+<td>Заміна інженера</td>
+<td>Інвестицію визнають невдалою, позицію ліквідують, помилку визнають</td>
+</tr>
+<tr>
+<td>Ідеальний результат</td>
+<td>Проєкт виконано, клієнт задоволений</td>
+<td>Новий бізнес — тобто <strong>множення</strong> коштів</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Компанія ніколи не йде в мінус — вона розтягує витрати.</strong> Non-billable — це не збиток, а витрати на короткий час, які за визначений інтервал мають окупитися й почати генерувати нові доходи. Тому non-billable позиція <strong>завжди має часовий фрейм</strong>.</p>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg" alt="Дві гілки найму. Non-billable, стратегічна: нова експертиза або новий ринок, нові ніші менеджменту → людина на костах компанії → вікно інвестиції → або окупність і новий бізнес, або позицію закрито. Billable, тактична: підписаний proposal із ролями, планом і вимогами; заміна; розширення; нова команда → один workflow найму → інженер виставляється клієнту" loading="lazy"/></a><figcaption class="diagram-note">Рис. 18.1. Два тригери найму: стратегічний non-billable і тактичний billable. Схема редакції за поясненнями викладача (написи англійською).</figcaption></figure>
+
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> У транскрипті — «ROE», але за змістом ідеться про <strong>ROI</strong> (return on investment, віддача від інвестиції). <strong>Bench</strong> («лава», у транскрипті — «на кранчу») — стан інженера, який працює в компанії, але зараз не залучений до оплачуваного проєкту. Частку оплачуваних годин у робочому часі інженера чи команди зазвичай називають <strong>utilization</strong> (завантаженість); це один із головних показників сервісної компанії.</p>
+</blockquote>
+<h2>3. Хто шукає людей: рекрутинг, ресурсна команда й «лава»</h2>
+<p>Як би там не було, і billable, і non-billable людину шукають дуже подібно. У нормально розвинутій компанії чи корпорації є свої правила, підходи, workflow, інструменти й команди для кожної частини базової діяльності. Одна з них — <strong>рекрутинг</strong>: інструмент, який залучає людей у компанію і «процесить» запит менеджменту на нових людей, billable чи non-billable.</p>
+<p>У компанії є <strong>дві «ноги» залучення людей</strong>:</p>
+<ul>
+<li><strong>рекрутинг</strong> — залучення <strong>зовнішніх</strong> людей;</li>
+<li><strong>ресурсна команда</strong> (resource management) — залучення <strong>внутрішніх</strong> людей, які вже працюють у компанії.</li>
+</ul>
+<p>Інколи компанія виділяє ще третій напрям — окремий підрозділ експертів (у записі — «SDO, Development Offices»). Це своєрідний «контейнер» досвідчених людей, які довго перебувають на <strong>бенчі</strong>, тобто non-billable. Час від часу когось із них «висмикують» у конкретний проєкт, щоб швидко «прокопати» одну задачу чи зняти блокер компанії, після чого людина повертається в цей резерв. Викладач обіцяв повернутися до цієї моделі пізніше.</p>
+<p><strong>Спершу шукають усередині.</strong> Коли йдеться про людей на проєкт, за правилами майже будь-якої компанії спершу пробують залучити тих, хто вже працює. Пояснення просте: <strong>залучення зовнішньої людини завжди коштує грошей, і чималих.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Що оплачує компанія, залучаючи зовнішню людину</th>
+<th>Внутрішня людина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Роботу HR і рекрутерів</td>
+<td>Ці кошти вже витрачено</td>
+</tr>
+<tr>
+<td>Поштові й кур’єрські служби</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Створення облікових записів</td>
+<td>Уже є</td>
+</tr>
+<tr>
+<td>Техніку (комп’ютер тощо)</td>
+<td>Уже видано</td>
+</tr>
+<tr>
+<td>Залучення юридичного департаменту</td>
+<td>Договір уже є</td>
+</tr>
+<tr>
+<td>Податки</td>
+<td>Уже враховано</td>
+</tr>
+</tbody>
+</table></div>
+<p>Тож ці кошти краще «відбити», використавши вже наявних людей, а ще краще — просто зменшити видатки. У компанії з двадцяти людей різниця майже не відчувається. У компанії на кілька тисяч, десятки чи сотні тисяч людей операційні видатки на найм стають справжньою ношею — і чому б не зменшити їх і не використати ці кошти деінде. Тому <strong>перевагу завжди віддають внутрішнім кандидатам</strong>: спершу ресурсна команда, потім рекрутинг.</p>
+<p>Далі заняття зосереджене на найцікавішому — <strong>рекрутингу</strong>.</p>
+<h2>4. Гроші: рейт-карта, локація й маржа</h2>
+<p>Припустімо: ми взяли лід на конференції, повернули його в клієнта, написали пропозицію, провели презентацію, клієнтові все сподобалося, підписали угоду — починаємо роботу. У proposal ми вже сформували основні <strong>ролі</strong> (менеджер, архітект, інженери, техніки), описали проєкт, інструменти, підходи й засоби.</p>
+<p><strong>Ці речі буквально конвертуються з proposal в опис позиції.</strong></p>
+<p><strong>Хто пише опис позиції.</strong> Здебільшого — <strong>менеджер</strong>, який драйвитиме проєкт: він уже на рівні proposal «нашарився», зрозумів, кого шукаємо і навіщо. Інколи — інженерний менеджер, дуже рідко — архітект.</p>
+<p><strong>Локація.</strong> Інженер може бути з України; зі Східної Європи загалом, включно з Україною; зі Східної Європи без України; зі США, Індії, Скандинавії або лише з регіону DACH. Де шукати — це <strong>гра двох людей</strong>:</p>
+<ul>
+<li><strong>клієнт</strong> каже, наприклад: «Хочу команду в Україні» — чудово; або: «Не хочу в Україні, хочу в Польщі» — добре;</li>
+<li><strong>менеджер</strong> чудово розуміє, що година інженера в Польщі відчутно дорожча, ніж в Україні. Тож він одразу озвучує <strong>рейт-карту</strong> (ціну години інженера в Польщі). Якщо бачить, що для клієнта це надто дорого, пропонує іншу рейт-карту — українську.</li>
+</ul>
+<p>Подекуди клієнт пробує маневрувати: «Давайте з Польщі, але за українськими рейтами». Тут вступає в силу маржа.</p>
+<p><strong>Маржа.</strong> Будь-яка сервісна компанія живе з <strong>маржинальності</strong> — дельти між тим, що ми беремо з клієнта, і тим, що віддаємо інженерові. Це ще не дохід: з маржі оплачують менеджерів і купу штатних позицій, і тільки залишок стає доходом компанії.</p>
+<p><strong>Нижня межа маржі.</strong> Маржа за політикою компанії має бути в певному діапазоні. Наприклад: <strong>ми не залучаємо інженера, якщо не отримуємо з нього щонайменше 4 тис. євро на місяць</strong>. Компанія може трохи поступитися клієнтові й дати йому іншу рейт-карту, якщо він наполягає, але маржа не повинна опуститися нижче, наприклад, 4K — інакше цей бізнес стає нерентабельним. Це працює <strong>майже</strong> завжди.</p>
+<p><strong>Коли компанія свідомо йде в мінус.</strong> Якщо клієнт дуже цікавий, компанія може ухвалити <strong>стратегічне рішення</strong>: доплатити з власної кишені, щоб цей клієнт був з нами. Чому? C-level (CEO, CTO та інші) бачить вигоду:</p>
+<ul>
+<li>стратегічно — сказати ринку, що це наш клієнт;</li>
+<li>клієнт звикне до нас, підкидатиме інші проєкти, і зрештою ми все одно вийдемо на потрібну ціну.</li>
+</ul>
+<p>Найпоширеніший варіант — <strong>знижка на окремі ролі</strong>: інженери за звичайною рейт-картою, а менеджер для клієнта безкоштовний або зі знижкою — його вартість повністю лягає на кости компанії.</p>
+<p><strong>Хто ухвалює такі рішення.</strong> Рівень <strong>директора</strong> — самостійно або після комунікації з кимось із C-level. Ієрархія, як її описав викладач:</p>
+<ol>
+<li>власник компанії;</li>
+<li>президенти, віцепрезиденти;</li>
+<li>офіцери (C-level: CEO, CTO, …);</li>
+<li>директори;</li>
+<li>менеджери різних рівнів;</li>
+<li>інженери.</li>
+</ol>
+<p>З директора простий спрос: він має принести «в казну» компанії певну суму за рік. Якщо він порахував, що принесе її, навіть коли цей інженер коштуватиме клієнтові нуль, а компанії — якісь 10–20 тисяч, він так і зробить.</p>
+<p><strong>Зворотний випадок: ринок дорожчий за наш план.</strong> Ми закладали, що архітект коштуватиме клієнтові 10K, а ринок каже, що ми помилилися: такі інженери самі хочуть 12K. Варіанти:</p>
+<ul>
+<li>узяти дуже сильного (і дорогого) фахівця за 12K і бути в мінусі на 2K — бо ми знаємо, що він «витягне» проєкт, зробить як треба, розвине бізнес; це вдала інвестиція в наступні кроки;</li>
+<li>залучити його на короткий час для «розгону», а потім замінити на когось дешевшого.</li>
+</ul>
+<p><strong>Нечесна практика.</strong> Викладач бачив компанії, які беруть інженера, що завжди був сеньйором, і продають його на проєкт як архітекта. Сам він таких підходів ніколи не поділяв: це репутаційні ризики, які того не варті.</p>
+<p><strong>Підсумок.</strong> З proposal ми витягуємо <strong>ціну</strong>, <strong>опис позиції</strong> й <strong>таймлайн</strong> — і переносимо їх в опис вакансії: назву, локацію, зарплатні очікування. Останні <strong>майже ніколи не публікують</strong> у самій вакансії, але вони чітко визначені ще до її відкриття.</p>
+<p><strong>Приклад з умовними числами (від редакції).</strong> Числа вигадані для навчання; реальні рейти — комерційна інформація компаній.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Сценарій</th>
+<th>Ставка клієнтові</th>
+<th>Виручка на місяць (160 год)</th>
+<th>Вартість інженера для компанії</th>
+<th>Маржа на місяць</th>
+<th>Політика «≥ 4K»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Базовий</td>
+<td>45 €/год</td>
+<td>7 200 €</td>
+<td>3 000 €</td>
+<td>4 200 €</td>
+<td>так</td>
+</tr>
+<tr>
+<td>Клієнт тисне на рейт</td>
+<td>40 €/год</td>
+<td>6 400 €</td>
+<td>3 000 €</td>
+<td>3 400 €</td>
+<td>ні — рішення директора</td>
+</tr>
+<tr>
+<td>Менеджер безкоштовно</td>
+<td>0 €/год</td>
+<td>0 €</td>
+<td>4 000 €</td>
+<td>−4 000 €</td>
+<td>ні — стратегічна знижка, покривається маржею інших ролей</td>
+</tr>
+</tbody>
+</table></div>
+<div class="margin-calc" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Міні-калькулятор маржі</strong> (умовні числа; рахує браузер, нічого не надсилається)</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label style="display:flex;flex-direction:column;justify-content:space-between">Ставка клієнтові, €/год<input id="mc-rate" type="number" min="0" step="1" value="45" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Оплачувані години на місяць<input id="mc-hours" type="number" min="0" step="1" value="160" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Вартість інженера для компанії, €/міс<input id="mc-cost" type="number" min="0" step="1" value="3000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Нижня межа маржі, €/міс<input id="mc-floor" type="number" min="0" step="1" value="4000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label></div><p id="mc-out" aria-live="polite" style="margin-bottom:0"></p></div><script>(function(){var f=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0});function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)?x:0;}function u(){var r=v('mc-rate')*v('mc-hours'),m=r-v('mc-cost'),p=r>0?Math.round(m/r*100):0;document.getElementById('mc-out').innerHTML='Виручка: <strong>'+f.format(r)+' €</strong> · Маржа: <strong>'+f.format(m)+' €</strong> ('+p+' %) — '+(m>=v('mc-floor')?'проходить межу компанії':'нижче межі — потрібне рішення директора');}['mc-rate','mc-hours','mc-cost','mc-floor'].forEach(function(i){document.getElementById(i).addEventListener('input',u);});u();})();</script>
+
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> У сервісних компаніях маржу рахують і в грошах (як у прикладі викладача — «не менше 4K на місяць»), і у відсотках від виручки: (ціна − собівартість) / ціна. «Вартість інженера для компанії» — це не лише його компенсація, а й податки, обладнання, ліцензії, офіс, частка HR і бухгалтерії. <strong>DACH</strong> — Німеччина (D), Австрія (A) і Швейцарія (CH).</p>
+</blockquote>
+<h2 id="vacancy">5. Анатомія вакансії</h2>
+<p>Менеджер переносить усе з proposal в опис вакансії. Основні частини:</p>
+<p><strong>1. Назва.</strong> Коротка, лаконічна, влучна — вона висвітлюватиметься в усіх пошуковиках роботи й має легко знаходитися на локальних ринках.</p>
+<p><strong>2. Локація</strong> (див. розділ 4).</p>
+<p><strong>3. Зарплатні очікування</strong> — визначені до відкриття, але майже ніколи не публікуються.</p>
+<p><strong>4. Вимоги (requirements, must have).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Вимога</th>
+<th>Як формулюють</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Досвід</td>
+<td>Не менше N років</td>
+</tr>
+<tr>
+<td>Технології</td>
+<td>Знає це, це й це</td>
+</tr>
+<tr>
+<td>Роль</td>
+<td>Senior, lead тощо — і скільки років у цій ролі</td>
+</tr>
+<tr>
+<td>Вид інжинірингу</td>
+<td>Automotive, aerospace, military, інша галузь — і скільки років у ній</td>
+</tr>
+<tr>
+<td>Освіта</td>
+<td>Лише технічна; рівень — бакалавр, магістр, PhD. Викладач сам завжди вкладає освіту у вимоги: людина має бути «технарем» певного класу</td>
+</tr>
+<tr>
+<td>Додаткові умови</td>
+<td>В Україні, наприклад: людина може виїжджати за кордон у відрядження — тобто є військово непридатною, має відстрочку (зокрема за навчанням) або бронювання</td>
+</tr>
+<tr>
+<td>Мови</td>
+<td>Англійська — Intermediate, Upper-Intermediate, Fluent; українська — рідна або Fluent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вимога щодо <strong>української мови</strong> реально важить: якщо українська компанія збирає команду з України і вся комунікація всередині йде українською, вимога «Fluent Ukrainian» цілком обґрунтована.</p>
+<p><strong>5. Опис позиції — що людина робитиме.</strong> Наприклад: компанія має клієнта у Східній, Західній чи іншій частині Європи; клієнт займається тим-то, стільки-то років на ринку; ми шукаємо людину, яка очолить команду, візьме на себе набір інших членів команди, проєктну документацію, створення й ведення репозиторіїв (Git, GitHub), архітектуру тощо. Людина має одразу зрозуміти, що робитиме.</p>
+<p><strong>6. Випробувальний термін.</strong> У компаніях є політики щодо trial: місяць, два, три. Інженер одразу розуміє, скільки часу має на «розгін», щоб себе показати.</p>
+<p><strong>7. Nice to have</strong> — що було б добре, якби інженер теж умів. Для <strong>embedded-архітекта</strong>, наприклад:</p>
+<ul>
+<li>трасувати плати, робити схематик;</li>
+<li>розуміти загальну ідею CAD-документації для mechanical engineering;</li>
+<li>розумітися на розробці електричних джгутів;</li>
+<li>крім C/C++ (це база), бути ознайомленим із Python, Rust;</li>
+<li>знати різні репозиторії й варіанти Linux.</li>
+</ul>
+<p><strong>Антипатерн: «зоопарк» вимог.</strong> Років п’ять тому компанії страшенно грішили тим, що кидали в must have усе підряд: дивишся на опис і думаєш, що треба бути експертом на всі руки. На щастя, здебільшого це минуло. Але й зараз трапляються вакансії, де людина має знати все про все, мати шалений досвід і водночас бути до 20 років — «досвід 40 років, а вік 20». Від таких описів не варто відмовлятися як від компаній: це більше говорить про те, <strong>хто їх створював</strong> — поспішав або не дуже вникав у ситуацію.</p>
+<p><strong>Шаблон вакансії (від редакції, на основі полів, які назвав викладач).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Приклад: Embedded Software Architect (Automotive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Назва</td>
+<td>Embedded Software Architect (Automotive)</td>
+</tr>
+<tr>
+<td>Локація</td>
+<td>Україна (віддалено або Київ); можливо — Східна Європа</td>
+</tr>
+<tr>
+<td>Must have</td>
+<td>7+ років embedded C/C++; 3+ роки як архітект або лід; 3+ роки в automotive; досвід з ISO 26262 / ASPICE; технічна вища освіта (магістр); English Upper-Intermediate+; українська — Fluent; можливість відряджень</td>
+</tr>
+<tr>
+<td>Що робитиме</td>
+<td>Очолить команду для клієнта з Європи; участь у наймі; архітектура й проєктна документація; налаштування й ведення репозиторіїв</td>
+</tr>
+<tr>
+<td>Nice to have</td>
+<td>Схематик і трасування плат; CAD-документація для механіки; джгути; Python, Rust; Linux</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>3 місяці</td>
+</tr>
+<tr>
+<td>Зарплата</td>
+<td>Не публікується; діапазон погоджено до відкриття вакансії</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Шлях вакансії: від менеджера до рекрутерів</h2>
+<ol>
+<li><strong>Підготовка.</strong> Менеджер заповнює форму, таблицю Excel або просто документ Word і передає <strong>HR-ліду</strong> — окремій ролі, яка веде HR-процес компанії.</li>
+<li><strong>Перевірка реалістичності.</strong> HR-лід аналізує, наскільки запит менеджера реалістичний, і дає фідбек. Наприклад: «Ми не знайдемо таку людину» — дуже валідний фідбек. І далі: «Хочеш, щоб ми її знайшли, — збільш ціну, або розшир географію, або зніми кілька вимог». Ця людина експертна в тому, які людські ресурси є на ринку і скільки вони коштують.</li>
+<li><strong>Драфт.</strong> Після погодження вакансія йде в HR-департамент: її «загортають», «розчісують», генерують супровідні картинки тощо — готують до публікації.</li>
+<li><strong>Публікація</strong> — на сайті компанії й у зовнішніх ресурсах (сайти пошуку роботи).</li>
+<li><strong>Алокація рекрутерів.</strong> На позицію призначають одного, двох, трьох — N HR-спеціалістів, які займаються саме нею. Вакансія не просто «висить в ефірі». Скільки людей і якого рівня компетенції — залежить від <strong>критичності</strong> позиції, яку визначає <strong>менеджер</strong>. Для висококритичної позиції залучають якомога більше вільних людей із рекрут-команди.</li>
+<li><strong>Активний пошук.</strong> Рекрутери дзвонять, пишуть у LinkedIn, на пошту — куди тільки можна; шукають подібних людей і пробують залучити їх на співбесіду.</li>
+<li><strong>Intake-зустріч.</strong> Здебільшого активний пошук спершу не дає успіху, тому дуже швидко — буквально за кілька днів — рекрутери організовують зустріч із менеджером (а краще — з архітектом або технічним менеджером): «Розкажи, кого саме ти шукаєш, як його краще шукати, може, знаєш де?» <strong>Це дуже важлива зустріч</strong> — між тим, хто відкрив вакансію й розуміє, хто йому потрібен, і тими, хто шукатиме. Драйвить її здебільшого <strong>рекрутинговий лід</strong>.</li>
+</ol>
+<p>Intake-зустріч іде за одним із двох сценаріїв:</p>
+<ul>
+<li><strong>за анкетою</strong> — у компанії є свій workflow, і рекрутери йдуть по питаннях: де шукати, які специфічні вимоги тощо. Викладач не бачив, щоб це добре працювало;</li>
+<li><strong>фристайл</strong> — менеджер сам розповідає, як «малює в уяві» образ інженера, якого шукає. <strong>Це працює.</strong> Рекрутери в темпі занотовують і після зустрічі чітко розуміють, кого шукати.</li>
+</ul>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg" alt="Конвеєр найму: proposal → вакансія від менеджера → перевірка HR-лідом (ціна, географія, вимоги) → драфт і публікація → алокація рекрутерів за критичністю → intake-зустріч → активний пошук і 10 питань → пакет рекрутера (фідбек, відповіді, CV) → фільтр менеджера → до трьох етапів співбесіди → офер або відмова з поясненням. Спершу — внутрішні кандидати від ресурсної команди" loading="lazy"/></a><figcaption class="diagram-note">Рис. 18.2. Шлях від proposal до оферу — послідовність, яку описав викладач. Схема редакції (написи англійською).</figcaption></figure>
+
+<h2>7. Десять питань для «єдинорога»</h2>
+<p>У практиці викладача часто бувають дуже специфічні позиції — «шукаємо єдинорогів». Рекрутери не знають, як таких шукати: це рідкісні люди, їх справді важко знайти.</p>
+<p>Тому викладач завжди готує для рекрутерів <strong>до 10 коротких запитань із дуже лаконічними відповідями</strong> (на кшталт «так/ні»). Рекрутер ставить їх кандидатові <strong>на першому знайомстві</strong>. Питання мають бути такими, щоб людина захотіла витратити на них свій час: <strong>не треба вантажити людину, якій ми ще нічого не платимо, шаленими тасками.</strong></p>
+<p>Рекрутер, почувши від менеджера детальний опис і отримавши 10 питань, шукає людей, комунікує з ними, ставить питання. Далі він збирає <strong>пакет</strong>:</p>
+<ol>
+<li><strong>власний фідбек</strong> — як він бачить, чи це наша людина: «Ось Іван, я думаю, що він адекватний, англійська класна, у комунікації легкий»;</li>
+<li><strong>відповіді</strong> кандидата на 10 питань;</li>
+<li><strong>CV</strong> (резюме) кандидата.</li>
+</ol>
+<p>Ці три артефакти рекрутер передає менеджерові.</p>
+<p><strong>Приклад набору з 10 питань (від редакції)</strong> — для того самого embedded-архітекта в automotive. Викладач свого набору не показував; це ілюстрація формату.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Питання</th>
+<th>Формат відповіді</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Скільки років ви пишете вбудоване ПЗ на C/C++ для серійних виробів?</td>
+<td>Число</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Чи були ви автором architecture description системи, що дійшла до виробництва?</td>
+<td>Так / ні</td>
+</tr>
+<tr>
+<td>3</td>
+<td>З якими стандартами працювали: ISO 26262, ASPICE, ISO 21434?</td>
+<td>Перелік</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Найвищий ASIL, з яким працювали?</td>
+<td>QM / A / B / C / D</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AUTOSAR: Classic, Adaptive чи ні?</td>
+<td>Одне з трьох</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Чи читаєте схеми й чи трасували плати самі?</td>
+<td>Так / ні</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Чи керували командою? Якого розміру?</td>
+<td>Число</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Чи вели самостійно дзвінки з клієнтом англійською?</td>
+<td>Так / ні</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Чи можете виїжджати у відрядження за кордон?</td>
+<td>Так / ні</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Коли можете почати?</td>
+<td>Дата або строк повідомлення</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перевірте себе: на кожне питання можна відповісти за кілька секунд, і кожна відповідь щось відсікає.</p>
+<h2>8. Перший фільтр менеджера</h2>
+<p>Часу в менеджера завжди мало, тож він не «йде в дебрі», а проходить пакет рекрутера в чіткому порядку:</p>
+<ol>
+<li><strong>Фідбек рекрутера.</strong> Чи адекватна людина? Якщо рекрутер пише, що кандидат неадекватний, — розмови не буде: з ним буде некомфортно працювати. <strong>Reject.</strong></li>
+<li><strong>Відповіді на 10 питань.</strong> Якщо вони некоректні — викладач не витрачатиме часу на CV. <strong>Reject.</strong></li>
+<li><strong>CV.</strong> Тільки тепер. Спершу — пошук <strong>аномалій</strong>.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Аномалія в CV</th>
+<th>Чому насторожує</th>
+<th>Що запитати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Часта зміна роботи: наприклад, 4 роботи, на кожній менше року</td>
+<td>Людина тільки заходить, отримує наші технології, розбирається, як ми працюємо, — і йде; ми вклали час і ресурси даремно</td>
+<td>Чому ви йшли з кожного місця?</td>
+</tr>
+<tr>
+<td>Короткий час на останньому проєкті</td>
+<td>Щось пішло не так — у нього чи з ним</td>
+<td>Чому ви йдете так швидко?</td>
+</tr>
+<tr>
+<td>Освіта не за профілем: історик іде в техніку</td>
+<td>Цікаво, що в житті змусило піти в історію чи в техніку</td>
+<td>Як ви прийшли в інженерію?</td>
+</tr>
+<tr>
+<td>Досвід, описаний в одному місці, не збігається з описаним в іншому</td>
+<td>Неузгодженість</td>
+<td>Уточнити хронологію й ролі</td>
+</tr>
+</tbody>
+</table></div>
+<p>Якщо аномалій немає, менеджер дивиться <strong>відповідність CV вимогам</strong>. Якщо вони покриті — кандидат іде на співбесіду.</p>
+<h2>9. Етапи співбесід</h2>
+<p><strong>Workflow кандидата конфігурується.</strong> Той, хто відкриває вакансію, визначає, яку послідовність співбесід пройде кандидат. Наприклад: співбесіда з HR — перша; далі — з менеджером, або з технічним інтерв’юером (скажімо, з C++).</p>
+<p><strong>Скільки етапів.</strong> Етап — це, наприклад, співбесіда з HR, з менеджером, з технічним експертом: уже три. Може додатися клієнт — чотири, це вже важко. <strong>До трьох етапів</strong> — норма; більше — перебір. Варто замислитися, чи людина взагалі готова стільки «страждати» до найму. Адекватна людина з почуттям власної гідності й нормальним заробітком на це не піде. Workflow має бути адекватним, а не роздутим.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Етап</th>
+<th>Хто проводить</th>
+<th>Що перевіряє</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HR</td>
+<td>Чи це взагалі наша людина: відповідність формальним ознакам</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Менеджер</td>
+<td>Чи зможе людина працювати в колективі: адекватність з погляду бізнесу, досвід командної роботи — «командний гравець»</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Технічний експерт (якщо менеджер не закриває це сам)</td>
+<td>Профільні знання: чи справді людина знає технологію, працювала з методами й інструментами, розробляла відповідні проєкти</td>
+</tr>
+<tr>
+<td>4 (рідко)</td>
+<td>Клієнт</td>
+<td>Досвід, особисті цінності й цілі, soft skills: чи досягне людина своїх цілей у межах проєкту</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Клієнтського інтерв’ю боятися не треба.</strong> Зараз це рідкість. Європейські клієнти специфічно ставляться до найму інженерів: технічних навичок вони не перевіряють, бо це вже зробили ми. Крім того, вони свого часу прийшли до нас і прийняли наш proposal саме тому, що самі не можуть цього зробити, — тож і проспівбесідувати інженера технічно здебільшого не можуть.</p>
+<p><strong>AI-агент замість HR.</strong> Студент поділився досвідом: деякі компанії на першому етапі проводять співбесіду не з HR, а з AI-агентом, який стежить за очима кандидата, екраном тощо. Враження в нього були дуже сумнівні. Викладач погодився: якби його так співбесідували, на цьому співбесіда б і закінчилася — відчуття, що компанія тебе ще не найняла, а вже тобі не вірить. Сам викладач співбесідує дуже часто (у день заняття — дві співбесіди, наступного дня — ще одна): він свідомо тримає великий пул контактів, щоб за потреби в специфічному знанні швидко знати, де взяти такого інженера. І ніколи не перевіряв людей подібним чином.</p>
+<p>Викладач оголосив <strong>окреме заняття про «внутрішню кухню» співбесіди</strong> — можливо, з симуляцією.</p>
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> Регламент ЄС про штучний інтелект (AI Act) відносить системи ШІ, призначені для добору персоналу (зокрема для фільтрування заявок і оцінювання кандидатів), до <strong>високоризикових</strong> (додаток III); для них діють додаткові вимоги щодо прозорості й людського нагляду. Для європейських клієнтів і компаній це ще один аргумент на користь думки викладача.</p>
+</blockquote>
+<h2>10. Офер або відмова</h2>
+<p>На виході — проспівбесідувана людина, з якою вже можна обговорити її очікування. Далі одне з двох.</p>
+<p><strong>Відмова (reject) — обов’язково з поясненням.</strong> І пояснення не має бути формальним: людина витратила час і нерви, перебувала в некомфортній ситуації — і точно заслужила на розуміння, що, на думку компанії, їй варто покращити, щоб наступного разу з нами чи з іншими було легше. <strong>Це адекватна поведінка компанії.</strong></p>
+<p><strong>Офер</strong> здебільшого надсилають імейлом. У ньому:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Пункт оферу</th>
+<th>Що вказують</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сума</td>
+<td>Скільки компанія готова платити — gross або net</td>
+</tr>
+<tr>
+<td>Строк</td>
+<td>На який термін беремо людину — або безстроково</td>
+</tr>
+<tr>
+<td>Випробувальний термін</td>
+<td>Trial із боку компанії (і з боку людини)</td>
+</tr>
+<tr>
+<td>Повідомлення про розірвання (notice)</td>
+<td>Гарантії: наприклад, якщо компанія захоче звільнити людину, попередить за <strong>два місяці</strong> — людина не залишиться без роботи за один день, отримуватиме компенсацію, матиме час знайти іншу роботу. І навпаки: компанія хоче, щоб людина попередила її за місяць-два, якщо вирішить піти</td>
+</tr>
+<tr>
+<td>Обладнання</td>
+<td>Робочий комп’ютер і додаткове оснащення, потрібне для роботи</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Чому компанія надсилає свій комп’ютер.</strong> Це добра практика, пов’язана з <strong>кібербезпекою</strong>: такі машини оснащені засобами для збереження конфіденційних даних компанії й клієнтів.</p>
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> <strong>Gross</strong> — сума, нарахована до утримання податків; <strong>net</strong> — сума «на руки». (У записі викладач на мить переплутав ці слова.) Для трудового договору в Україні у 2026 році із зарплати утримують ПДФО 18 % і військовий збір 5 %, тож net ≈ 77 % від gross: з 30 000 грн gross на руки — 23 100 грн. ЄСВ 22 % роботодавець сплачує <strong>понад</strong> gross. Багато IT-інженерів в Україні працюють як ФОП за договором про надання послуг — тоді податки (єдиний податок, військовий збір — для 3-ї групи 1 % доходу, ЄСВ) сплачує сам інженер, а строки повідомлення про розірвання задає договір. За <strong>КЗпП</strong> випробування не може перевищувати 3 місяців (для робітників — 1 місяця), працівник, звільняючись за власним бажанням, попереджає за 2 тижні (ст. 38), а роботодавець при скороченні — не пізніше ніж за 2 місяці (ст. 49-2). Двомісячний notice з обох боків, як у прикладі викладача, — типова договірна умова в IT.</p>
+</blockquote>
+<h2>11. Що ще не розібрано</h2>
+<ul>
+<li><strong>Процес самої співбесіди</strong> — як вона відбувається всередині; можливо, з симуляцією («імітатором співбесіди»).</li>
+<li><strong>Найм non-billable</strong> — людини безпосередньо на кости компанії, яка йде не на проєкт, а в компанію: створювати компетенцію або розвивати бізнес. Це тема наступного заняття.</li>
+</ul>
+<h2>Практичне завдання (від редакції)</h2>
+<p>Для курсового шляху «компанія → клієнт → proposal → задачі» (заняття 17) задача «Формування команди» (SCRUM-16) стоїть одразу після архітектури. Спробуйте її виконати:</p>
+<ol>
+<li>Візьміть <strong>одну роль</strong> з архітектури вашого proposal (наприклад, firmware-інженер, hardware-інженер, архітект).</li>
+<li>Напишіть на неї <strong>вакансію</strong> за шаблоном із розділу 5: назва, локація, must have, що робитиме, nice to have, trial. Зарплатний діапазон визначте, але не публікуйте.</li>
+<li>Перевірте must have на «зоопарк»: чи можна викреслити бодай дві вимоги без шкоди для проєкту?</li>
+<li>Складіть <strong>10 питань</strong> для рекрутера з відповідями «так/ні», числом або коротким переліком.</li>
+<li>Порахуйте маржу для цієї ролі за власною рейт-картою: чи проходить вона нижню межу компанії, яку ви самі встановили?</li>
+</ol>
+<h2>Практичні висновки</h2>
+<ul>
+<li>Найм починається із запиту на людину. Джерел три: компетенція «всередину» (non-billable), проєкт клієнта (billable), заміна або розширення команди.</li>
+<li>Заміна, розширення й нова команда йдуть за одним workflow.</li>
+<li>Billable — тактика: клієнт платить, вимоги — з proposal. Non-billable — стратегія: інвестиція з чітким вікном окупності; не окупилася — позицію закривають.</li>
+<li>Спершу шукають усередині (ресурсна команда), потім ззовні (рекрутинг): зовнішній найм завжди коштує грошей.</li>
+<li>Рейт-карта залежить від локації; маржа — дельта між ціною для клієнта й вартістю інженера — має нижню межу. Відступ від неї — рішення директора.</li>
+<li>Вакансія збирається з proposal: назва, локація, зарплатні очікування (не публікуються), вимоги, опис позиції, trial, nice to have. Не перетворюйте must have на «зоопарк».</li>
+<li>HR-лід перевіряє реалістичність: ціна, географія, вимоги. Кількість рекрутерів — за критичністю позиції.</li>
+<li>Intake-зустріч менеджера з рекрутерами — ключ до успіху; фристайл працює краще за анкету.</li>
+<li>Для рідкісних позицій — 10 коротких питань для першого контакту.</li>
+<li>Фільтр менеджера: фідбек → відповіді → CV з пошуком аномалій.</li>
+<li>До трьох етапів співбесіди; кожен перевіряє своє; клієнтського інтерв’ю не бійтеся.</li>
+<li>Відмова — з неформальним поясненням; офер — сума (gross/net), строк, trial, notice, обладнання.</li>
+</ul>
+<h2>Питання для самоперевірки</h2>
+<ol>
+<li>Чим тригер non-billable найму відрізняється від billable? Наведіть приклад кожного.</li>
+<li>Чому компанія з non-billable позицією «не йде в мінус»? Що відбувається, коли вікно інвестиції закінчилося?</li>
+<li>Які три ситуації проходять за одним workflow найму?</li>
+<li>Чим відрізняються рекрутинг і ресурсна команда? Чому спершу шукають усередині?</li>
+<li>Що таке bench і utilization?</li>
+<li>Хто пише опис вакансії і з якого документа беруть ціну, опис позиції й таймлайн?</li>
+<li>Як локація впливає на рейт-карту? Що відповісти клієнтові, який хоче «польську команду за українськими рейтами»?</li>
+<li>Що таке маржа і чому в компанії є її нижня межа? Коли компанія свідомо йде в мінус і хто це вирішує?</li>
+<li>Які поля має вакансія? Що з цього майже ніколи не публікують?</li>
+<li>Що таке «зоопарк» must have і що він говорить про автора вакансії?</li>
+<li>Які три варіанти фідбеку може дати HR-лід на нереалістичну вакансію?</li>
+<li>Від чого залежить кількість рекрутерів на позиції і хто визначає критичність?</li>
+<li>Навіщо intake-зустріч і чому фристайл працює краще за анкету?</li>
+<li>Які вимоги до «10 питань» для рекрутера? Складіть три такі питання для своєї ролі.</li>
+<li>У якому порядку менеджер переглядає пакет рекрутера і чому?</li>
+<li>Назвіть чотири аномалії в CV і що про них запитати.</li>
+<li>Скільки етапів співбесіди — норма? Що перевіряє кожен?</li>
+<li>Чому європейські клієнти рідко перевіряють технічні навички?</li>
+<li>Що має бути в офері? Чим gross відрізняється від net?</li>
+<li>Чому відмова має бути з поясненням?</li>
+</ol>
+<h2>Що далі</h2>
+<p><strong>Оголошено викладачем:</strong> наступне заняття — найм <strong>non-billable</strong>: людини на кости компанії для створення компетенції або розвитку бізнесу; окремо — «внутрішня кухня» співбесіди, можливо, у формі симуляції. <strong>Прогноз редакції</strong>, а не анонс: ймовірні теми — як оцінити кандидата без чітких вимог, вікно інвестиції й критерії окупності для non-billable позиції, структура технічної співбесіди й рольова гра «кандидат — інтерв’юер».</p>
+<h2>Перевірені посилання</h2>
+<ul>
+<li>Кодекс законів про працю України (ст. 27 — випробування, ст. 38 — розірвання за ініціативою працівника, ст. 49-2 — вивільнення): <a href="https://zakon.rada.gov.ua/laws/show/322-08" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/322-08</a></li>
+<li>Податки на зарплату у 2026 році — ПДФО 18 %, військовий збір 5 %, ЄСВ 22 % (Дебет-Кредит): <a href="https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi" rel="noopener" target="_blank">https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi</a></li>
+<li>Регламент ЄС 2024/1689 (AI Act), додаток III — високоризикові системи у сфері зайнятості: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+</ul></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Викладання</b><p style="margin-top:8px">Авторські навчальні матеріали Дмитра Гуменного.</p><a class="footer-about" href="../../about.html">Про автора →</a></div>
+<div class="footer-links"><b>Курс</b><a href="index.html">Огляд курсу</a><a href="lecture-16.html">Заняття 16</a><a href="lecture-17.html">Заняття 17</a><a href="lecture-18.html">Заняття 18</a></div>
+<div class="footer-links"><b>Контекст</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">КПІ · кафедра ІПЗЕ</a><a href="../../teaching.html">Усі навчальні матеріали</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Конфіденційність</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../../assets/js/locale.js"></script><script defer src="../../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../../assets/js/site-nav.js?v=20261028-nav3"></script></body></html>

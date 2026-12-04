@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="en";var TARGETS={"en":"lecture-18.html","uk":"../../uk/teaching/embedded-software-engineering/lecture-18.html","de":"../../de/teaching/embedded-software-engineering/lecture-18.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Hiring Engineers for a Project: From Proposal to Offer — Væringjar II</title><meta content="Billable and non-billable hiring, resource team and recruiting, rate cards and margin, anatomy of a vacancy, ten questions for a “unicorn”, CV anomalies, interview stages and what an offer must contain." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-18.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-18.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Hiring Engineers for a Project: From Proposal to Offer" property="og:title"/><meta content="Billable and non-billable hiring, resource team and recruiting, rate cards and margin, anatomy of a vacancy, ten questions for a “unicorn”, CV anomalies, interview stages and what an offer must contain." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/teaching/embedded-software-engineering/lecture-18.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Hiring Engineers for a Project: From Proposal to Offer" name="twitter:title"/><meta content="Billable and non-billable hiring, resource team and recruiting, rate cards and margin, anatomy of a vacancy, ten questions for a “unicorn”, CV anomalies, interview stages and what an offer must contain." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261111-vj1" rel="stylesheet"/>
+</head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../programme.html">Framework</a><a href="../../research.html">Evidence</a><a href="../../implementation.html">Build</a><a class="active" href="../../teaching.html">Teaching</a><a href="../../collaboration.html">Collaborate</a></div>
+<div aria-label="Language" class="lang-switch"><a aria-current="page" class="active" data-lang="en" href="lecture-18.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../../uk/teaching/embedded-software-engineering/lecture-18.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../../de/teaching/embedded-software-engineering/lecture-18.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Teaching / Session 18 · 1 Dec 2026</div><h1>Hiring Engineers for a Project: From Proposal to Offer</h1><p class="lead reader-lead">Billable and non-billable hiring, resource team and recruiting, rate cards and margin, anatomy of a vacancy, ten questions for a “unicorn”, CV anomalies, interview stages and what an offer must contain.</p><div class="reader-badges"><span>01.12.2026</span><span>Session 18 / 18</span><span>01:02:46</span><span>Lecture</span></div><div class="hero-actions"><a class="btn btn-ghost" href="index.html">Course overview →</a><a class="btn btn-ghost" href="#vacancy">Vacancy template ↓</a><a class="btn btn-primary" href="#full-notes">Read full notes ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / MODULE 05 · REQUIREMENTS &amp; ARCHITECTURE / 18 · 01.12.2026</div><div class="course-context-nav"><a class="previous" href="lecture-17.html">Previous · 17</a><span class="current">18</span><span class="next">Non-billable hiring (announced)</span></div></div></section><section class="reader-section"><div class="container"><div class="eyebrow">Course chronology</div><h2>Engineering notes</h2><p class="reader-intro">Billable and non-billable hiring, resource team and recruiting, rate cards and margin, anatomy of a vacancy, ten questions for a “unicorn”, CV anomalies, interview stages and what an offer must contain.</p><div class="reader-grid"><article class="reader-card"><span class="reader-num">01</span><h3>Why hire</h3></article><article class="reader-card"><span class="reader-num">02</span><h3>Money and the vacancy</h3></article><article class="reader-card"><span class="reader-num">03</span><h3>Search and screening</h3></article><article class="reader-card"><span class="reader-num">04</span><h3>Interviews and offer</h3></article></div></div></section><section class="full-lecture-notes" id="full-notes"><div class="container lecture-notes-shell"><div class="eyebrow">Full session notes</div><h2>Full session notes</h2><p class="lecture-notes-intro">Complete English teaching notes derived from the Ukrainian transcript and video of 1 December. Diagrams, the vacancy template, the sample questions and the calculator are editorial, based on the lecturer’s explanations; student names are not published.</p><div class="lecture-notes-source"><a class="btn btn-ghost" href="source-notes/R18-2026-12-01.md">Ukrainian source notes →</a> <a class="btn btn-ghost" href="source-transcripts/2026-12-01.md">Original transcript →</a></div><article class="lecture-article lecture-notes-content" lang="en"><h1>Session 18. Hiring engineers for a project: billable and non-billable, the vacancy, recruiting, interviews and the offer</h1>
+<blockquote>
+<p><strong>1 December 2026 · lecture · 1 h.</strong> Prepared from the automatic transcript and the video recording <code>IgorSikorskyKPI_L13_01122026.mp4</code>. Almost the whole session is spoken without screen sharing, so the diagrams and examples here are <strong>editorial</strong>: they structure what the lecturer said but do not reproduce slides. These are edited teaching notes, not a verbatim transcript: obvious recognition errors have been corrected (for example “Proc and Save” → PMBOK and SAFe, “on the crunch” → on the bench, “ROE” → ROI, “Dakh” → DACH) and terminology is aligned with earlier sessions. Student names and individual assessment results are not published. Experience from companies is the <strong>lecturer’s own practice</strong>. Editorial notes, examples and numbers are marked separately.</p>
+</blockquote>
+<h2>0. Organisational</h2>
+<ul>
+<li>The session began during a <strong>red-level</strong> air-raid alert in Kyiv (a probable missile strike). The lecturer taught from the department and recorded the session. He advised students not to take risks: if in danger, stay in a shelter and watch the recording and read the notes later.</li>
+<li><strong>Recap.</strong> Earlier sessions covered Jira, repositories and planning; the difference between management and adaptive management; PMBOK and SAFe as two sources of best practice; Agile, Scrum, Waterfall, Kanban; creating epics, stories under epics and tasks under stories; the workflow. All of this is in the notes of <a href="lecture-17.html">session 17</a>.</li>
+<li><strong>Assessment.</strong> The lecturer went through the calendar-control sheet for the three groups. Overall the assessment went well: only isolated students were not assessed. Two groups show no risk; in one, a student has neither assessment. Anyone with questions about their results should talk to their group representative or directly to the lecturer.</li>
+<li>The topic had been announced on 17 November: <strong>the hiring process for engineers</strong>, roles and architecture for different vacancies, and engagement models (outsourcing, employee, contractor, etc.).</li>
+</ul>
+<h2>1. Where the need for a person comes from</h2>
+<p>Every company, team or business starts with people who do the work and generate cash flow. People are a company’s greatest capital; a company that does not recognise this will most likely not last long on the market.</p>
+<p>But <strong>where does hiring start?</strong> Nobody hires a person just like that: paying money for no reason goes against common sense — it is money lost for nothing. Hiring starts when there is a <strong>request for a specific person</strong>. There are only a few sources of such a request.</p>
+<p><strong>1. Hiring “inward” — to grow a competence.</strong> A company that is just starting, growing, or already mature but wants to enter a new segment or market has to grow the competence in-house. There is no real project and no direct income yet: the person is hired and immediately becomes a cost to the company’s budget, in order to build new expertise.</p>
+<blockquote>
+<p><strong>Example from the lecturer’s practice.</strong> A company that had never worked in the automotive segment decided to grow automotive expertise: ten and then five years ago, the European automotive market was very lucrative. But entering it is hard: you need competences, knowledge of standards and guidelines, tools, approaches and practices — a closed field that “does not like strangers”. So the company invited the lecturer specifically to build this competence. Such a person enters the company “from the street” and has to be assessed and interviewed through a separate workflow.</p>
+</blockquote>
+<p>The same type includes creating <strong>an entirely new business</strong> and filling <strong>management niches</strong>. Imagine you, as the owner, have money and an idea but do not know how to build a business model, lead a team or work with clients. Then you bring in people from outside: someone competent in leading an engineering team, someone competent in selling services to other companies, someone competent in hiring. You understand there are many segments where you are not competent but which are clearly needed for the business to grow.</p>
+<p>Bringing in people who fill operational niches and experts who create a new business segment is very similar from a hiring point of view.</p>
+<p><strong>2. Hiring for a client.</strong> A completely different story is when a client already exists: we won it, signed a contract and know it can pay. We have already written the <strong>proposal</strong> and defined in it the <strong>roles</strong> to be engaged, the <strong>calendar plan</strong> and the <strong>requirements</strong>; the client approved and signed everything. The engineering staff is hired for exactly these roles, this plan and these requirements. This is the classic model: it is clear what the person is hired for, what they will do and how long they will stay with us.</p>
+<p><strong>3. Replacement and team extension.</strong> The project is already moving, but:</p>
+<ul>
+<li>an engineer has to be replaced — let go and someone else hired in their place (<strong>replacement</strong>);</li>
+<li>the team cannot keep up, or the client wants to go faster — <strong>capacity</strong> has to be increased by adding someone.</li>
+</ul>
+<p>These are hiring triggers too. <strong>Replacement, extension and building a team from scratch all follow one and the same workflow.</strong></p>
+<h2>2. Billable and non-billable: tactics and strategy</h2>
+<p>So there are two models:</p>
+<ul>
+<li><strong>functional</strong> — hiring a person for a function that already exists in the company or that the company wants to create;</li>
+<li><strong>project</strong> — there is business, there is client money, the work must be done; we know whom we are looking for and search for that person.</li>
+</ul>
+<p>The fundamental difference lies in the <strong>requirements</strong>. In the project model there is an established team and clear requirements, from which the position description is written. In the functional model there are no requirements as such — only a high-level wish of the company: whom we would like to find and which functions they should take over as part of the company’s organism.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Billable</strong></th>
+<th><strong>Non-billable</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who pays</td>
+<td>The client: the engineer’s services are invoiced</td>
+<td>The company: the costs are on its budget</td>
+</tr>
+<tr>
+<td>Where requirements come from</td>
+<td>The proposal: roles, plan, requirements</td>
+<td>A high-level company vision; no clear requirements</td>
+</tr>
+<tr>
+<td>Nature of the decision</td>
+<td><strong>Tactical</strong>: project, money and client exist — engage the person and start earning immediately</td>
+<td><strong>Strategic</strong>: an investment in a new position or direction, expecting <strong>ROI</strong></td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>The duration of the project</td>
+<td>A limited <strong>investment window</strong>: until when the company is willing to invest, and from when the person must start earning</td>
+</tr>
+<tr>
+<td>If it fails</td>
+<td>The engineer is replaced</td>
+<td>The investment is declared unsuccessful, the position is closed, the mistake is acknowledged</td>
+</tr>
+<tr>
+<td>Ideal outcome</td>
+<td>The project is delivered, the client is satisfied</td>
+<td>A new business — money <strong>multiplied</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A company never goes into the red — it stretches its costs.</strong> Non-billable is not a loss but a short-term cost that must pay back within a defined interval and start producing new income. That is why a non-billable position <strong>always has a time frame</strong>.</p>
+<figure class="diagram lecture-figure"><a href="../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg"><img src="../../assets/img/teaching/embedded-software-engineering/l18-hiring-triggers.svg" alt="Two hiring branches. Non-billable, strategic: new expertise or new market, new management niches → person on company cost → investment window → either payback and new business, or the position is closed. Billable, tactical: signed proposal with roles, plan and requirements; replacement; extension; new team → one hiring workflow → engineer billed to the client" loading="lazy"/></a><figcaption class="diagram-note">Fig. 18.1. Two hiring triggers: strategic non-billable and tactical billable. Editorial diagram based on the lecturer’s explanations.</figcaption></figure>
+
+<blockquote>
+<p><strong>Editorial note.</strong> The transcript says “ROE”, but the meaning is <strong>ROI</strong> (return on investment). The <strong>bench</strong> (in the transcript, “on the crunch”) is the state of an engineer who is employed but not currently on a paid project. The share of billable hours in an engineer’s or team’s working time is usually called <strong>utilization</strong>; it is one of the key metrics of a services company.</p>
+</blockquote>
+<h2>3. Who looks for people: recruiting, the resource team and the bench</h2>
+<p>Either way, billable and non-billable people are searched for in a very similar way. A properly developed company or corporation has its own rules, approaches, workflows, tools and teams for each part of its core activity. One of them is <strong>recruiting</strong>: the instrument that brings people into the company and “processes” management’s request for new people, billable or non-billable.</p>
+<p>A company has <strong>two “legs” for bringing in people</strong>:</p>
+<ul>
+<li><strong>recruiting</strong> — bringing in <strong>external</strong> people;</li>
+<li><strong>resource management</strong> (the resource team) — engaging <strong>internal</strong> people who already work for the company.</li>
+</ul>
+<p>Some companies add a third unit — a separate group of experts (in the recording, “SDO, Development Offices”). It is a kind of “container” of experienced people who spend a long time on the <strong>bench</strong>, i.e. non-billable. From time to time one of them is pulled into a specific project to dig through one task quickly or remove a company blocker, after which the person returns to this reserve. The lecturer promised to come back to this model later.</p>
+<p><strong>Look inside first.</strong> When people are needed for a project, almost every company’s rules say: first try to engage those who already work there. The explanation is simple: <strong>bringing in an external person always costs money, and a lot of it.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What the company pays for when engaging an external person</th>
+<th>Internal person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HR and recruiters’ work</td>
+<td>Already spent</td>
+</tr>
+<tr>
+<td>Postal and courier services</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Creating accounts</td>
+<td>Already exist</td>
+</tr>
+<tr>
+<td>Equipment (computer, etc.)</td>
+<td>Already issued</td>
+</tr>
+<tr>
+<td>Involving the legal department</td>
+<td>Contract already exists</td>
+</tr>
+<tr>
+<td>Taxes</td>
+<td>Already accounted for</td>
+</tr>
+</tbody>
+</table></div>
+<p>So it is better to recover this money by using people who are already there — or, better still, to simply reduce the expense. In a company of twenty people the difference is barely noticeable. In a company of several thousand, tens or hundreds of thousands of people, the operating cost of hiring becomes a real burden — so why not reduce it and use the money elsewhere. That is why <strong>internal candidates always take priority</strong>: first the resource team, then recruiting.</p>
+<p>The rest of the session focuses on the most interesting part — <strong>recruiting</strong>.</p>
+<h2>4. Money: rate card, location and margin</h2>
+<p>Suppose we picked up a lead at a conference, brought it back to the client, wrote a proposal, gave a presentation, the client liked everything, we signed the agreement — work begins. In the proposal we have already defined the main <strong>roles</strong> (manager, architect, engineers, technicians) and described the project, tools, approaches and means.</p>
+<p><strong>These things are literally converted from the proposal into a position description.</strong></p>
+<p><strong>Who writes the position description.</strong> Mostly the <strong>manager</strong> who will drive the project: at the proposal stage they already got up to speed and understood whom we need and why. Sometimes an engineering manager, very rarely an architect.</p>
+<p><strong>Location.</strong> The engineer can be from Ukraine; from Eastern Europe in general, including Ukraine; from Eastern Europe excluding Ukraine; from the USA, India, Scandinavia, or the DACH region only. Where to search is <strong>a game between two people</strong>:</p>
+<ul>
+<li>the <strong>client</strong> says, for example, “I want a team located in Ukraine” — great; or “I don’t want Ukraine, I want Poland” — fine;</li>
+<li>the <strong>manager</strong> knows perfectly well that an engineer’s hour in Poland is noticeably more expensive than in Ukraine. So they immediately name the <strong>rate card</strong> (the price of an engineer’s hour in Poland). If they see this is too expensive for the client, they offer another rate card — the Ukrainian one.</li>
+</ul>
+<p>Sometimes the client tries to manoeuvre: “Let’s take Poland, but at Ukrainian rates.” This is where margin comes in.</p>
+<p><strong>Margin.</strong> Every services company lives on <strong>margin</strong> — the delta between what we take from the client and what we pay the engineer. It is not yet profit: margin pays for managers and many staff positions, and only the remainder becomes the company’s income.</p>
+<p><strong>A margin floor.</strong> Company policy keeps margin within a range. For example: <strong>we do not engage an engineer unless we get at least €4,000 a month from them.</strong> The company may give in a little and offer the client a different rate card if they insist, but margin must not fall below, say, 4K — otherwise the business becomes unprofitable. This works <strong>almost</strong> always.</p>
+<p><strong>When the company deliberately goes into the red.</strong> If the client is very interesting, the company may take a <strong>strategic decision</strong>: pay out of its own pocket to keep this client. Why? The C-level (CEO, CTO and others) sees a benefit:</p>
+<ul>
+<li>strategically — being able to tell the market that this is our client;</li>
+<li>the client will get used to us, send other projects, and eventually we will reach the right price anyway.</li>
+</ul>
+<p>The most common option is a <strong>discount on certain roles</strong>: engineers at the normal rate card, while the manager is free or discounted for the client — their cost is carried entirely by the company.</p>
+<p><strong>Who makes such decisions.</strong> The <strong>director</strong> level — alone or after talking to someone from the C-level. The hierarchy as the lecturer described it:</p>
+<ol>
+<li>company owner;</li>
+<li>presidents, vice presidents;</li>
+<li>officers (C-level: CEO, CTO, …);</li>
+<li>directors;</li>
+<li>managers of various levels;</li>
+<li>engineers.</li>
+</ol>
+<p>A director’s accountability is simple: they must bring a certain amount into the company’s coffers per year. If they calculate they can deliver it even if this engineer costs the client zero and the company some 10–20 thousand, they will do so.</p>
+<p><strong>The reverse case: the market is more expensive than our plan.</strong> We assumed an architect would cost the client 10K, but the market says we were wrong: such engineers themselves want 12K. Options:</p>
+<ul>
+<li>take a very strong (and expensive) specialist at 12K and run 2K in the red — because we know they will pull the project through, do it right and grow the business; it is a good investment in the next steps;</li>
+<li>engage them for a short period to get things going, then replace them with someone cheaper.</li>
+</ul>
+<p><strong>A dishonest practice.</strong> The lecturer has seen companies take an engineer who has always been a senior and sell them to a project as an architect. He never shared such approaches: the reputational risk is not worth it.</p>
+<p><strong>Summary.</strong> From the proposal we extract the <strong>price</strong>, the <strong>position description</strong> and the <strong>timeline</strong>, and transfer them into the vacancy: title, location and salary expectations. The latter are <strong>almost never published</strong> in the vacancy itself, but they are clearly defined before it is opened.</p>
+<p><strong>Example with illustrative numbers (editorial).</strong> The numbers are invented for teaching; real rates are companies’ commercial information.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Client rate</th>
+<th>Revenue per month (160 h)</th>
+<th>Engineer cost to the company</th>
+<th>Margin per month</th>
+<th>“≥ 4K” policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>€45/h</td>
+<td>€7,200</td>
+<td>€3,000</td>
+<td>€4,200</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Client pushes the rate down</td>
+<td>€40/h</td>
+<td>€6,400</td>
+<td>€3,000</td>
+<td>€3,400</td>
+<td>no — director’s decision</td>
+</tr>
+<tr>
+<td>Manager for free</td>
+<td>€0/h</td>
+<td>€0</td>
+<td>€4,000</td>
+<td>−€4,000</td>
+<td>no — strategic discount covered by the margin of other roles</td>
+</tr>
+</tbody>
+</table></div>
+<div class="margin-calc" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Mini margin calculator</strong> (illustrative numbers; computed in your browser, nothing is sent)</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label style="display:flex;flex-direction:column;justify-content:space-between">Client rate, €/h<input id="mc-rate" type="number" min="0" step="1" value="45" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Billable hours per month<input id="mc-hours" type="number" min="0" step="1" value="160" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Engineer cost to the company, €/month<input id="mc-cost" type="number" min="0" step="1" value="3000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Margin floor, €/month<input id="mc-floor" type="number" min="0" step="1" value="4000" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label></div><p id="mc-out" aria-live="polite" style="margin-bottom:0"></p></div><script>(function(){var f=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)?x:0;}function u(){var r=v('mc-rate')*v('mc-hours'),m=r-v('mc-cost'),p=r>0?Math.round(m/r*100):0;document.getElementById('mc-out').innerHTML='Revenue: <strong>'+f.format(r)+' €</strong> · Margin: <strong>'+f.format(m)+' €</strong> ('+p+' %) — '+(m>=v('mc-floor')?'meets the company floor':'below the floor — a director’s decision is needed');}['mc-rate','mc-hours','mc-cost','mc-floor'].forEach(function(i){document.getElementById(i).addEventListener('input',u);});u();})();</script>
+
+<blockquote>
+<p><strong>Editorial note.</strong> Services companies express margin both in money (as in the lecturer’s example, “at least 4K a month”) and as a percentage of revenue: (price − cost) / price. “Engineer cost to the company” is not only their pay but also taxes, equipment, licences, office, and a share of HR and accounting. <strong>DACH</strong> stands for Germany (D), Austria (A) and Switzerland (CH).</p>
+</blockquote>
+<h2 id="vacancy">5. Anatomy of a vacancy</h2>
+<p>The manager transfers everything from the proposal into the vacancy description. Its main parts:</p>
+<p><strong>1. Title.</strong> Short, concise and to the point — it will appear in every job search engine and must be easy to find on local markets.</p>
+<p><strong>2. Location</strong> (see section 4).</p>
+<p><strong>3. Salary expectations</strong> — defined before opening, but almost never published.</p>
+<p><strong>4. Requirements (must have).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>How it is phrased</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experience</td>
+<td>At least N years</td>
+</tr>
+<tr>
+<td>Technologies</td>
+<td>Knows this, this and this</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Senior, lead, etc. — and how many years in that role</td>
+</tr>
+<tr>
+<td>Engineering domain</td>
+<td>Automotive, aerospace, military, another industry — and how many years in it</td>
+</tr>
+<tr>
+<td>Education</td>
+<td>Technical only; level — bachelor, master, PhD. The lecturer always includes education in his requirements: the person should be a “techie” of a certain class</td>
+</tr>
+<tr>
+<td>Additional conditions</td>
+<td>In Ukraine, for example: the person can travel abroad on business trips — i.e. is unfit for military service, has a deferment (including for studies) or a reservation</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>English — Intermediate, Upper-Intermediate, Fluent; Ukrainian — native or fluent</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Ukrainian language</strong> requirement really matters: if a Ukrainian company builds a team from Ukraine and all internal communication is in Ukrainian, “fluent Ukrainian” is a perfectly justified requirement.</p>
+<p><strong>5. Position description — what the person will do.</strong> For example: the company has a client in Eastern, Western or another part of Europe; the client does such-and-such and has been on the market for so many years; we are looking for a person who will lead the team, take on hiring the other members, project documentation, creating and maintaining repositories (Git, GitHub), architecture, etc. The person should immediately understand what they will do.</p>
+<p><strong>6. Probation.</strong> Companies have trial-period policies: one, two, three months. The engineer immediately understands how much time they have to ramp up and prove themselves.</p>
+<p><strong>7. Nice to have</strong> — what would be good for the engineer to know as well. For an <strong>embedded architect</strong>, for example:</p>
+<ul>
+<li>tracing boards, drawing schematics;</li>
+<li>understanding the general idea of CAD documentation for mechanical engineering;</li>
+<li>knowing about electrical wire-harness development;</li>
+<li>besides C/C++ (the basis), familiarity with Python, Rust;</li>
+<li>knowing various repositories and Linux variants.</li>
+</ul>
+<p><strong>Anti-pattern: the requirements “zoo”.</strong> About five years ago companies terribly overdid it by throwing everything into must have: you read the description and think you need to be an expert in everything. Fortunately, this is mostly over. But even now there are vacancies where the person must know everything about everything, have huge experience and at the same time be under 20 — “40 years of experience at age 20”. You should not write such companies off: it says more about <strong>who wrote the description</strong> — someone in a hurry or not really into the situation.</p>
+<p><strong>Vacancy template (editorial, based on the fields the lecturer named).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example: Embedded Software Architect (Automotive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Embedded Software Architect (Automotive)</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Ukraine (remote or Kyiv); possibly Eastern Europe</td>
+</tr>
+<tr>
+<td>Must have</td>
+<td>7+ years of embedded C/C++; 3+ years as architect or lead; 3+ years in automotive; experience with ISO 26262 / ASPICE; technical university degree (master); English Upper-Intermediate+; Ukrainian — fluent; able to travel on business trips</td>
+</tr>
+<tr>
+<td>What they will do</td>
+<td>Lead a team for a European client; take part in hiring; architecture and project documentation; set up and maintain repositories</td>
+</tr>
+<tr>
+<td>Nice to have</td>
+<td>Schematics and board tracing; CAD documentation for mechanics; wire harnesses; Python, Rust; Linux</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>3 months</td>
+</tr>
+<tr>
+<td>Salary</td>
+<td>Not published; range agreed before opening the vacancy</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. The vacancy’s path: from the manager to the recruiters</h2>
+<ol>
+<li><strong>Preparation.</strong> The manager fills in a form, an Excel sheet or simply a Word document and hands it to the <strong>HR lead</strong> — a separate role leading the company’s HR process.</li>
+<li><strong>Reality check.</strong> The HR lead analyses how realistic the manager’s request is and gives feedback. For example: “We won’t find such a person” — very valid feedback. And then: “If you want us to find them, raise the price, or widen the geography, or drop some requirements.” This person is the expert on what human resources exist on the market and what they cost.</li>
+<li><strong>Draft.</strong> Once agreed, the vacancy goes to the HR department: they wrap it up, polish it, generate accompanying images, etc. — and prepare it for publication.</li>
+<li><strong>Publication</strong> — on the company website and on external resources (job sites).</li>
+<li><strong>Recruiter allocation.</strong> One, two, three — N HR specialists are assigned to the position and work on it specifically. The vacancy does not just “hang on air”. How many people and of what competence depends on the <strong>criticality</strong> of the position, which the <strong>manager</strong> defines. For a highly critical position, as many free people from the recruiting team as possible are assigned.</li>
+<li><strong>Active search.</strong> Recruiters call, write on LinkedIn and by email — wherever possible; they look for similar people and try to get them to an interview.</li>
+<li><strong>Intake meeting.</strong> Active search alone usually does not succeed at first, so very quickly — literally within a few days — recruiters set up a meeting with the manager (or better, the architect or technical manager): “Tell us exactly whom you are looking for, how best to find them, maybe you know where?” <strong>This is a very important meeting</strong> — between the person who opened the vacancy and knows whom they need, and those who will search. It is usually driven by the <strong>recruiting lead</strong>.</li>
+</ol>
+<p>The intake meeting follows one of two scenarios:</p>
+<ul>
+<li><strong>by questionnaire</strong> — the company has its own workflow and recruiters go through questions: where to search, which specific requirements, etc. The lecturer has not seen this work well;</li>
+<li><strong>freestyle</strong> — the manager describes the engineer they “paint in their imagination”. <strong>This works.</strong> Recruiters take quick notes and after the meeting clearly understand whom to search for.</li>
+</ul>
+<figure class="diagram lecture-figure"><a href="../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg"><img src="../../assets/img/teaching/embedded-software-engineering/l18-hiring-pipeline.svg" alt="Hiring pipeline: proposal → vacancy draft by the manager → HR lead check (price, geography, requirements) → draft and publication → recruiters allocated by criticality → intake meeting → active search and 10 questions → recruiter package (feedback, answers, CV) → manager filter → up to three interview stages → offer or reject with an explanation. Internal candidates from the resource team come first" loading="lazy"/></a><figcaption class="diagram-note">Fig. 18.2. The path from proposal to offer as the lecturer described it. Editorial diagram.</figcaption></figure>
+
+<h2>7. Ten questions for a “unicorn”</h2>
+<p>In the lecturer’s practice there are often very specific positions — “we are looking for unicorns”. Recruiters do not know how to find such people: they are rare and genuinely hard to find.</p>
+<p>So the lecturer always prepares for the recruiters <strong>up to 10 short questions with very concise answers</strong> (yes/no style). The recruiter asks them <strong>at the first contact</strong> with a candidate. The questions should be such that the person is willing to spend time on them: <strong>do not load a person we are not paying yet with crazy tasks.</strong></p>
+<p>Having heard the manager’s detailed description and received the 10 questions, the recruiter searches, talks to people and asks the questions. Then they assemble a <strong>package</strong>:</p>
+<ol>
+<li><strong>their own feedback</strong> — whether they see the person as one of ours: “Here is Ivan, I think he is sound, great English, easy to communicate with”;</li>
+<li>the candidate’s <strong>answers</strong> to the 10 questions;</li>
+<li>the candidate’s <strong>CV</strong>.</li>
+</ol>
+<p>The recruiter hands these three artefacts to the manager.</p>
+<p><strong>Sample set of 10 questions (editorial)</strong> — for the same embedded architect in automotive. The lecturer did not show his own set; this illustrates the format.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How many years have you written embedded C/C++ software for series products?</td>
+<td>Number</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Have you authored the architecture description of a system that reached production?</td>
+<td>Yes / no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Which standards have you worked with: ISO 26262, ASPICE, ISO 21434?</td>
+<td>List</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Highest ASIL you have worked with?</td>
+<td>QM / A / B / C / D</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AUTOSAR: Classic, Adaptive or none?</td>
+<td>One of three</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Do you read schematics and have you traced boards yourself?</td>
+<td>Yes / no</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Have you led a team? Of what size?</td>
+<td>Number</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Have you led client calls in English on your own?</td>
+<td>Yes / no</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Can you travel abroad on business trips?</td>
+<td>Yes / no</td>
+</tr>
+<tr>
+<td>10</td>
+<td>When can you start?</td>
+<td>Date or notice period</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check yourself: each question can be answered in a few seconds, and each answer filters something out.</p>
+<h2>8. The manager’s first filter</h2>
+<p>A manager never has enough time, so they do not “go into the weeds” but go through the recruiter’s package in a strict order:</p>
+<ol>
+<li><strong>Recruiter feedback.</strong> Is the person sound? If the recruiter writes that the candidate is not, there will be no conversation: working with them would be uncomfortable. <strong>Reject.</strong></li>
+<li><strong>Answers to the 10 questions.</strong> If they are wrong, the lecturer will not spend time on the CV. <strong>Reject.</strong></li>
+<li><strong>CV.</strong> Only now. First — look for <strong>anomalies</strong>.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>CV anomaly</th>
+<th>Why it is a warning sign</th>
+<th>What to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequent job changes: e.g. 4 jobs, each under a year</td>
+<td>The person just joins, learns our technologies and how we work — and leaves; our time and resources are wasted</td>
+<td>Why did you leave each place?</td>
+</tr>
+<tr>
+<td>Short time on the last project</td>
+<td>Something went wrong — for them or with them</td>
+<td>Why are you leaving so quickly?</td>
+</tr>
+<tr>
+<td>Education outside the field: a historian moving into engineering</td>
+<td>Interesting to understand what in life led them to history or to engineering</td>
+<td>How did you come to engineering?</td>
+</tr>
+<tr>
+<td>Experience described in one place does not match another</td>
+<td>Inconsistency</td>
+<td>Clarify the timeline and roles</td>
+</tr>
+</tbody>
+</table></div>
+<p>If there are no anomalies, the manager checks <strong>how well the CV meets the requirements</strong>. If they are covered, the candidate goes to the interview.</p>
+<h2>9. Interview stages</h2>
+<p><strong>The candidate workflow is configurable.</strong> Whoever opens the vacancy defines the sequence of interviews the candidate goes through. For example: the HR interview first; then the manager, or a technical interviewer (say, for C++).</p>
+<p><strong>How many stages.</strong> A stage is, for example, an interview with HR, with the manager, with a technical expert: that is already three. The client may add a fourth — that is already hard. <strong>Up to three stages</strong> is normal; more is too much. It is worth asking whether a person is willing to “suffer” that much before being hired. A sensible person with self-respect and decent earnings will not do it. The workflow should be adequate, not bloated.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Who conducts it</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HR</td>
+<td>Whether this is “our” person at all: formal fit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Manager</td>
+<td>Whether the person can work in a team: soundness from a business point of view, experience of teamwork — a “team player”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Technical expert (unless the manager covers this)</td>
+<td>Domain knowledge: does the person really know the technology, have they worked with the methods and tools, developed such projects</td>
+</tr>
+<tr>
+<td>4 (rare)</td>
+<td>Client</td>
+<td>Experience, personal values and goals, soft skills: will the person reach their goals within the project</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Do not be afraid of the client interview.</strong> It is rare nowadays. European clients have a specific attitude to hiring engineers: they do not check technical skills because we have already done that. Moreover, they came to us and accepted our proposal precisely because they cannot do it themselves — so they usually cannot interview an engineer technically either.</p>
+<p><strong>An AI agent instead of HR.</strong> A student shared his experience: some companies run the first-stage interview not with HR but with an AI agent that watches the candidate’s eyes, screen and so on. His impressions were very doubtful. The lecturer agreed: if he were interviewed like that, the interview would end right there — it feels as if the company has not hired you yet but already does not trust you. The lecturer interviews very often himself (on the day of the session — two interviews, the next day another one): he deliberately keeps a large pool of contacts so that he quickly knows where to find an engineer when specific knowledge is needed. He has never checked people that way.</p>
+<p>The lecturer announced <strong>a separate session on the “inner workings” of an interview</strong> — possibly with a simulation.</p>
+<blockquote>
+<p><strong>Editorial note.</strong> The EU Artificial Intelligence Act classifies AI systems intended for recruitment and selection (including filtering applications and evaluating candidates) as <strong>high-risk</strong> (Annex III), with additional transparency and human-oversight requirements. For European clients and companies this is one more argument in favour of the lecturer’s view.</p>
+</blockquote>
+<h2>10. Offer or rejection</h2>
+<p>The result is an interviewed person with whom expectations can now be discussed. Then one of two things happens.</p>
+<p><strong>Rejection — always with an explanation.</strong> And the explanation must not be a formality: the person spent time and nerves and was in an uncomfortable situation — they certainly deserve to understand what, in the company’s view, they should improve so that it is easier next time, with us or with others. <strong>That is how a decent company behaves.</strong></p>
+<p><strong>The offer</strong> is usually sent by email. It contains:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Offer item</th>
+<th>What is stated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amount</td>
+<td>How much the company is willing to pay — gross or net</td>
+</tr>
+<tr>
+<td>Term</td>
+<td>For how long the person is hired — or indefinitely</td>
+</tr>
+<tr>
+<td>Probation</td>
+<td>The trial period on the company’s side (and on the person’s)</td>
+</tr>
+<tr>
+<td>Notice period</td>
+<td>Guarantees: e.g. if the company wants to let the person go, it gives <strong>two months’</strong> notice — the person will not be left without work overnight, will be paid, and has time to find another job. Conversely, the company wants the person to give one or two months’ notice if they decide to leave</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>The work computer and any additional equipment needed for the job</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the company sends its own computer.</strong> This is good practice tied to <strong>cybersecurity</strong>: such machines are equipped with tools that protect the confidential data of the company and its clients.</p>
+<blockquote>
+<p><strong>Editorial note.</strong> <strong>Gross</strong> is the amount before taxes are withheld; <strong>net</strong> is the take-home amount. (In the recording the lecturer briefly mixed the two words up.) Under a Ukrainian employment contract in 2026, personal income tax of 18 % and military levy of 5 % are withheld from salary, so net ≈ 77 % of gross: 30,000 UAH gross gives 23,100 UAH take-home. The 22 % unified social contribution is paid by the employer <strong>on top of</strong> gross. Many IT engineers in Ukraine work as sole proprietors (FOP) under a services contract — then the engineer pays the taxes (single tax, military levy — 1 % of income for group 3, social contribution) and the notice period is set by the contract. Under the <strong>Labour Code</strong> probation may not exceed 3 months (1 month for blue-collar workers), an employee resigning gives 2 weeks’ notice (Art. 38), and an employer making staff redundant gives at least 2 months’ notice (Art. 49-2). A two-month notice on both sides, as in the lecturer’s example, is a typical contractual term in IT.</p>
+</blockquote>
+<h2>11. Not yet covered</h2>
+<ul>
+<li><strong>The interview process itself</strong> — how it works inside; possibly with a simulation (an “interview simulator”).</li>
+<li><strong>Non-billable hiring</strong> — of a person directly on the company’s budget, who joins the company rather than a project to build competence or develop the business. This is the topic of the next session.</li>
+</ul>
+<h2>Practical assignment (editorial)</h2>
+<p>In the course path “company → client → proposal → tasks” (session 17), the “Team formation” task (SCRUM-16) comes right after the architecture. Try doing it:</p>
+<ol>
+<li>Take <strong>one role</strong> from your proposal’s architecture (e.g. firmware engineer, hardware engineer, architect).</li>
+<li>Write a <strong>vacancy</strong> for it using the template in section 5: title, location, must have, what they will do, nice to have, trial. Define a salary range but do not publish it.</li>
+<li>Check the must have for a “zoo”: can you remove at least two requirements without harming the project?</li>
+<li>Write <strong>10 questions</strong> for the recruiter with yes/no, number or short-list answers.</li>
+<li>Calculate the margin for this role using your own rate card: does it meet the floor you set for your company?</li>
+</ol>
+<h2>Key takeaways</h2>
+<ul>
+<li>Hiring starts with a request for a person. There are three sources: inward competence (non-billable), a client project (billable), replacement or team extension.</li>
+<li>Replacement, extension and a new team follow one workflow.</li>
+<li>Billable is tactics: the client pays, requirements come from the proposal. Non-billable is strategy: an investment with a clear payback window; if it does not pay back, the position is closed.</li>
+<li>Look inside first (resource team), then outside (recruiting): external hiring always costs money.</li>
+<li>The rate card depends on location; margin — the delta between the client price and the engineer’s cost — has a floor. Going below it is a director’s decision.</li>
+<li>The vacancy is assembled from the proposal: title, location, salary expectations (not published), requirements, position description, trial, nice to have. Do not turn must have into a “zoo”.</li>
+<li>The HR lead checks realism: price, geography, requirements. The number of recruiters follows the criticality of the position.</li>
+<li>The manager’s intake meeting with the recruiters is the key to success; freestyle works better than a questionnaire.</li>
+<li>For rare positions — 10 short questions for the first contact.</li>
+<li>The manager’s filter: feedback → answers → CV with an anomaly check.</li>
+<li>Up to three interview stages; each checks its own thing; do not fear the client interview.</li>
+<li>Rejection — with a non-formal explanation; offer — amount (gross/net), term, trial, notice, equipment.</li>
+</ul>
+<h2>Self-check questions</h2>
+<ol>
+<li>How does a non-billable hiring trigger differ from a billable one? Give an example of each.</li>
+<li>Why does a company with a non-billable position “not go into the red”? What happens when the investment window ends?</li>
+<li>Which three situations follow the same hiring workflow?</li>
+<li>How do recruiting and the resource team differ? Why look inside first?</li>
+<li>What are the bench and utilization?</li>
+<li>Who writes the vacancy description, and from which document are the price, position description and timeline taken?</li>
+<li>How does location affect the rate card? What do you answer a client who wants “a Polish team at Ukrainian rates”?</li>
+<li>What is margin and why does a company have a margin floor? When does a company deliberately go into the red, and who decides?</li>
+<li>Which fields does a vacancy have? Which of them is almost never published?</li>
+<li>What is a must-have “zoo” and what does it say about the author of the vacancy?</li>
+<li>Which three kinds of feedback can the HR lead give on an unrealistic vacancy?</li>
+<li>What determines the number of recruiters on a position, and who defines criticality?</li>
+<li>Why hold an intake meeting, and why does freestyle work better than a questionnaire?</li>
+<li>What are the requirements for the “10 questions” for a recruiter? Write three such questions for your role.</li>
+<li>In what order does the manager go through the recruiter’s package, and why?</li>
+<li>Name four CV anomalies and what to ask about them.</li>
+<li>How many interview stages is normal? What does each check?</li>
+<li>Why do European clients rarely check technical skills?</li>
+<li>What must an offer contain? How does gross differ from net?</li>
+<li>Why must a rejection come with an explanation?</li>
+</ol>
+<h2>What’s next</h2>
+<p><strong>Announced by the lecturer:</strong> the next session — <strong>non-billable</strong> hiring: a person on the company’s budget to build competence or develop the business; separately — the “inner workings” of an interview, possibly as a simulation. <strong>Editorial forecast</strong>, not an announcement: likely topics — how to assess a candidate without clear requirements, the investment window and payback criteria for a non-billable position, the structure of a technical interview, and a “candidate — interviewer” role-play.</p>
+<h2>Verified links</h2>
+<ul>
+<li>Labour Code of Ukraine (Art. 27 — probation, Art. 38 — termination at the employee’s initiative, Art. 49-2 — redundancy), in Ukrainian: <a href="https://zakon.rada.gov.ua/laws/show/322-08" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/322-08</a></li>
+<li>Salary taxes in Ukraine in 2026 — PIT 18 %, military levy 5 %, unified social contribution 22 % (Debet-Kredyt, in Ukrainian): <a href="https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi" rel="noopener" target="_blank">https://news.dtkt.ua/labor/compensation/106132-usi-podatki-na-zarplatu-u-2026-roci-pravila-rozraxunku-pdfo-vz-ta-jesv-na-praktichnix-prikladax-vid-redakciyi</a></li>
+<li>Regulation (EU) 2024/1689 (AI Act), Annex III — high-risk systems in employment: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+</ul></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Teaching</b><p style="margin-top:8px">Author teaching materials by Dmytro Humennyi.</p><a class="footer-about" href="../../about.html">About the author →</a></div>
+<div class="footer-links"><b>Course</b><a href="index.html">Course overview</a><a href="lecture-16.html">Session 16</a><a href="lecture-17.html">Session 17</a><a href="lecture-18.html">Session 18</a></div>
+<div class="footer-links"><b>Context</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">KPI · Software Engineering in Power Engineering</a><a href="../../teaching.html">All teaching materials</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Privacy</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../assets/js/locale.js"></script><script defer src="../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../assets/js/site-nav.js?v=20261028-nav3"></script></body></html>

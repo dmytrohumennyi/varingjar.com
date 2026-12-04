@@ -1,9 +1,9 @@
 {
   "id": "embedded-software-engineering",
-  "version": "2026-11-18",
+  "version": "2026-12-04",
   "structure": "module-grouped",
-  "publishedLectures": 17,
-  "nextLecture": 18,
+  "publishedLectures": 18,
+  "nextLecture": 19,
   "modules": [
     {
       "id": "01",
