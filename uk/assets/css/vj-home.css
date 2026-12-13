@@ -159,3 +159,14 @@ html:is(:root,#vj) body.vj-cinema-page .vjc-telemetry text.l3{fill:var(--vj-acce
 html:is(:root,#vj) body.vj-cinema-page .vjc-telemetry :is(.vjc-grid line,.vjc-tf,.vjc-ghost){stroke:#fff!important}
 html:is(:root,#vj) body.vj-cinema-page .vjc-telemetry .vjc-surv{stroke:var(--vj-accent)!important}
 html:is(:root,#vj) body.vj-cinema-page .vjc-telemetry .vjc-stars{fill:#fff!important}
+
+/* epigraph (2026-12-13): Clarke, Maelstrom II — between the hero and the mission cases */
+.vjc-epigraph{min-height:70vh;min-height:70svh;align-items:center}
+html:is(:root,#vj) body.vj-cinema-page .vjc-epigraph .vjc-copy{margin:0 auto!important;padding:14vh max(24px,4vw)!important;gap:28px}
+html:is(:root,#vj) body.vj-cinema-page .vjc-quote{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;display:grid;gap:22px;max-width:40ch!important}
+html:is(:root,#vj) body.vj-cinema-page .vjc-quote p{margin:0;font-family:var(--vj-sans);font-style:italic;font-weight:400;color:#fff!important;max-width:none}
+html:is(:root,#vj) body.vj-cinema-page .vjc-quote .vjc-q1{font-size:clamp(1.3rem,.9rem + 1.3vw,2rem)!important;line-height:1.4!important}
+html:is(:root,#vj) body.vj-cinema-page .vjc-quote .vjc-q2{font-size:clamp(1.05rem,.85rem + .6vw,1.35rem)!important;line-height:1.55!important;color:var(--vj-text)!important}
+html:is(:root,#vj) body.vj-cinema-page .vjc-attr{margin:0;font-family:var(--vj-mono);font-size:.8rem;letter-spacing:.06em;color:var(--vj-muted)!important;line-height:1.8}
+.vjc-attr cite{font-style:italic}
+.vjc-attr span{display:inline-block;margin-left:16px;text-transform:uppercase;letter-spacing:.2em;font-family:var(--vj-sans);font-size:.7rem}
