@@ -15,23 +15,23 @@ UI = {
                short="Search", here="You are here", none="Nothing found. Try another word, or open a section below.",
                results="results", close="Close", general="General", home="Home", about="About the author",
                privacy="Privacy", contents="Section contents", hint="Tip: press / on any page to search.",
-               sections={"model": "Framework", "evidence": "Evidence", "build": "Build", "teaching": "Teaching", "collab": "Collaborate"}),
+               sections={"model": "Idea", "evidence": "Results", "teaching": "Teaching", "collab": "Collaborate"}),
     "uk": dict(title="Навігатор сайту", search="Пошук по сайту — сторінки, статті, лекції…", open="Пошук і мапа сайту",
                short="Пошук", here="Ви тут", none="Нічого не знайдено. Спробуйте інше слово або відкрийте розділ нижче.",
                results="результатів", close="Закрити", general="Загальне", home="Головна", about="Про автора",
                privacy="Конфіденційність", contents="Зміст розділу", hint="Порада: натисніть / на будь-якій сторінці, щоб шукати.",
-               sections={"model": "Модель", "evidence": "Докази", "build": "Реалізація", "teaching": "Навчання", "collab": "Співпраця"}),
+               sections={"model": "Ідея", "evidence": "Результати", "teaching": "Навчання", "collab": "Співпраця"}),
     "de": dict(title="Website-Navigator", search="Website durchsuchen — Seiten, Artikel, Vorlesungen…", open="Suche und Seitenübersicht",
                short="Suche", here="Sie sind hier", none="Nichts gefunden. Versuchen Sie ein anderes Wort oder öffnen Sie unten einen Bereich.",
                results="Ergebnisse", close="Schließen", general="Allgemein", home="Startseite", about="Über den Autor",
                privacy="Datenschutz", contents="Inhalt des Bereichs", hint="Tipp: Drücken Sie auf jeder Seite /, um zu suchen.",
-               sections={"model": "Modell", "evidence": "Evidenz", "build": "Implementierung", "teaching": "Lehre", "collab": "Mitwirken"}),
+               sections={"model": "Idee", "evidence": "Ergebnisse", "teaching": "Lehre", "collab": "Mitwirken"}),
 }
 
 # short labels already used in the sidebars (kept identical for consistency)
 SHORT = {
-    "en": {"programme.html": "Framework overview", "architecture.html": "Architecture", "evolution.html": "Model evolution",
-           "research.html": "Evidence overview", "research/experiments/index.html": "Experiments",
+    "en": {"idea.html": "The idea on one page", "programme.html": "Framework overview", "architecture.html": "Architecture", "evolution.html": "Model evolution",
+           "research.html": "Results overview", "research/experiments/index.html": "Experiments",
            "research/publications.html": "Publications and talks", "research/roadmap.html": "Evidence roadmap",
            "research/cases/index.html": "Mission cases", "research/bibliography.html": "Full publication catalogue",
            "research/monograph.html": "Monograph", "research/projects.html": "Projects and dissertation",
@@ -42,10 +42,10 @@ SHORT = {
            "applications/robotics.html": "Robotics", "applications/aerospace.html": "Aerospace",
            "applications/case-criteria.html": "Case criteria", "teaching.html": "Teaching overview",
            "teaching/embedded-software-engineering/index.html": "Course map: Embedded Software Engineering",
-           "collaboration.html": "Collaboration overview", "collaboration/partners.html": "People and partners",
+           "collaboration.html": "Research and deployment", "collaboration/partners.html": "People and partners",
            "contact.html": "Contact"},
-    "uk": {"programme.html": "Огляд моделі", "architecture.html": "Архітектура", "evolution.html": "Еволюція моделі",
-           "research.html": "Огляд доказів", "research/experiments/index.html": "Експерименти",
+    "uk": {"idea.html": "Ідея на одній сторінці", "programme.html": "Огляд моделі", "architecture.html": "Архітектура", "evolution.html": "Еволюція моделі",
+           "research.html": "Огляд результатів", "research/experiments/index.html": "Експерименти",
            "research/publications.html": "Публікації й доповіді", "research/roadmap.html": "Карта доказів",
            "research/cases/index.html": "Кейси місій", "research/bibliography.html": "Повний каталог публікацій",
            "research/monograph.html": "Монографія", "research/projects.html": "Проєкти й дисертація",
@@ -56,10 +56,10 @@ SHORT = {
            "applications/robotics.html": "Робототехніка", "applications/aerospace.html": "Аерокосмічна галузь",
            "applications/case-criteria.html": "Критерії кейсу", "teaching.html": "Огляд навчання",
            "teaching/embedded-software-engineering/index.html": "Мапа курсу",
-           "collaboration.html": "Огляд співпраці", "collaboration/partners.html": "Люди й партнери",
+           "collaboration.html": "Наука і впровадження", "collaboration/partners.html": "Люди й партнери",
            "contact.html": "Контакт"},
-    "de": {"programme.html": "Modellübersicht", "architecture.html": "Architektur", "evolution.html": "Modellentwicklung",
-           "research.html": "Evidenz-Übersicht", "research/experiments/index.html": "Experimente",
+    "de": {"idea.html": "Die Idee auf einer Seite", "programme.html": "Modellübersicht", "architecture.html": "Architektur", "evolution.html": "Modellentwicklung",
+           "research.html": "Ergebnisübersicht", "research/experiments/index.html": "Experimente",
            "research/publications.html": "Publikationen und Vorträge", "research/roadmap.html": "Evidenz-Roadmap",
            "research/cases/index.html": "Missionsfälle", "research/bibliography.html": "Vollständiger Publikationskatalog",
            "research/monograph.html": "Monografie", "research/projects.html": "Projekte und Dissertation",
@@ -70,50 +70,34 @@ SHORT = {
            "applications/robotics.html": "Robotik", "applications/aerospace.html": "Luft- und Raumfahrt",
            "applications/case-criteria.html": "Fallkriterien", "teaching.html": "Lehre: Übersicht",
            "teaching/embedded-software-engineering/index.html": "Kursübersicht",
-           "collaboration.html": "Übersicht", "collaboration/partners.html": "Personen und Partner",
+           "collaboration.html": "Forschung und Umsetzung", "collaboration/partners.html": "Personen und Partner",
            "contact.html": "Kontakt"},
 }
 
 # every published session is picked up automatically (lecture-NN.html in the course folder)
 LECTURES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "teaching/embedded-software-engineering").glob("lecture-[0-9][0-9].html"))
 STRUCT = [
-    ("model", [
-        ("programme.html", []),
-        ("knowledge/start-here.html", []), ("knowledge/survivability-metric.html", []), ("knowledge/model-validity.html", []),
-        ("framework/failure-resources.html", []), ("framework/abstraction-hierarchy.html", []),
-        ("framework/capability-admissibility.html", []), ("framework/epistemic-resources.html", []),
-        ("framework/transformation-space.html", []), ("framework/timing.html", []), ("framework/trajectory.html", []),
-        ("architecture.html", ["architecture/abstraction-state.html", "architecture/supervisor-loop.html",
-                               "architecture/candidate-evaluation.html", "architecture/timing-mechanism.html"]),
-        ("evolution.html", ["evolution/formulations.html", "evolution/missing-guarantees.html",
-                            "evolution/revised-model.html", "evolution/evidence-trail.html"]),
-    ]),
+    ("model", [("idea.html", [])]),
     ("evidence", [
         ("research.html", []),
+        ("research/publications.html", ["research/preprint-hot-standby.html"]),
         ("research/experiments/index.html", ["research/experiments/exp-01-irreversible-actuator-damage/index.html",
                                              "research/experiments/exp-02-graph-reconfiguration/index.html",
                                              "research/experiments/exp-03-survivability-driven-reconfiguration/index.html"]),
-        ("research/publications.html", ["research/preprint-hot-standby.html"]), ("research/roadmap.html", []), ("research/cases/index.html", []),
+        ("research/cases/index.html", []), ("research/roadmap.html", []),
         ("research/bibliography.html", []), ("research/monograph.html", []), ("research/projects.html", []),
-    ]),
-    ("build", [
-        ("implementation.html", ["implementation/runtime-questions.html", "implementation/software-reference.html",
-                                 "implementation/hardware-path.html", "implementation/validation-limits.html"]),
-        ("applications.html", ["applications/robotics.html", "applications/aerospace.html", "applications/case-criteria.html"]),
     ]),
     ("teaching", [
         ("teaching.html", []),
         ("teaching/embedded-software-engineering/index.html", LECTURES),
     ]),
     ("collab", [
-        ("collaboration.html", ["collaboration/hard-problem.html", "collaboration/partners.html", "collaboration/support-evidence.html"]),
+        ("collaboration.html", []),
         ("contact.html", []),
     ]),
 ]
 
-SECTION_OF = [("teaching", "teaching"), ("programme", "model"), ("framework/", "model"), ("knowledge/", "model"),
-              ("architecture", "model"), ("evolution", "model"), ("research", "evidence"), ("implementation", "build"),
-              ("applications", "build"), ("collaboration", "collab"), ("contact", "collab")]
+SECTION_OF = [("teaching", "teaching"), ("idea", "model"), ("research", "evidence"), ("collaboration", "collab"), ("contact", "collab")]
 
 
 def section_of(path):
@@ -161,6 +145,8 @@ for lang in LANGS:
     infos = {}
     for f in sorted((ROOT / LANGS[lang]).glob("**/*.html") if lang != "en" else ROOT.glob("**/*.html")):
         rel = f.relative_to(ROOT).as_posix()
+        if rel.startswith("varingjar/"):  # stale copy of an old site version
+            continue
         if lang == "en" and (rel.startswith("uk/") or rel.startswith("de/")):
             continue
         path = rel[len(LANGS[lang]):]

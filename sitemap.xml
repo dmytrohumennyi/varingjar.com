@@ -22,42 +22,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/"/>
   </url>
   <url>
-    <loc>https://varingjar.com/programme.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/programme.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/programme.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/programme.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/programme.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/programme.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/programme.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/programme.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/programme.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/programme.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/programme.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/programme.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/programme.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/programme.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/programme.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/architecture.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/architecture.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/architecture.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/architecture.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/architecture.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/architecture.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/architecture.html"/>
@@ -85,63 +79,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/research.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/evolution.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/evolution.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/evolution.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/evolution.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/evolution.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/evolution.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/evolution.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/implementation.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/implementation.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/implementation.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/implementation.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/implementation.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/implementation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/implementation.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/applications.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/applications.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/applications.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/applications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/applications.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/applications.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/applications.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/applications.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/applications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/applications.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/applications.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/applications.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/applications.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/applications.html"/>
@@ -470,80 +455,14 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/about.html"/>
   </url>
-  <url><loc>https://varingjar.com/applications/aerospace.html</loc></url>
-  <url><loc>https://varingjar.com/applications/case-criteria.html</loc></url>
-  <url><loc>https://varingjar.com/applications/robotics.html</loc></url>
-  <url><loc>https://varingjar.com/architecture/abstraction-state.html</loc></url>
-  <url><loc>https://varingjar.com/architecture/candidate-evaluation.html</loc></url>
-  <url><loc>https://varingjar.com/architecture/supervisor-loop.html</loc></url>
-  <url><loc>https://varingjar.com/architecture/timing-mechanism.html</loc></url>
-  <url><loc>https://varingjar.com/collaboration/hard-problem.html</loc></url>
-  <url><loc>https://varingjar.com/collaboration/partners.html</loc></url>
-  <url><loc>https://varingjar.com/collaboration/support-evidence.html</loc></url>
-  <url><loc>https://varingjar.com/de/applications/aerospace.html</loc></url>
-  <url><loc>https://varingjar.com/de/applications/case-criteria.html</loc></url>
-  <url><loc>https://varingjar.com/de/applications/robotics.html</loc></url>
-  <url><loc>https://varingjar.com/de/architecture/abstraction-state.html</loc></url>
-  <url><loc>https://varingjar.com/de/architecture/candidate-evaluation.html</loc></url>
-  <url><loc>https://varingjar.com/de/architecture/supervisor-loop.html</loc></url>
-  <url><loc>https://varingjar.com/de/architecture/timing-mechanism.html</loc></url>
-  <url><loc>https://varingjar.com/de/collaboration/hard-problem.html</loc></url>
-  <url><loc>https://varingjar.com/de/collaboration/partners.html</loc></url>
-  <url><loc>https://varingjar.com/de/collaboration/support-evidence.html</loc></url>
-  <url><loc>https://varingjar.com/de/evolution/evidence-trail.html</loc></url>
-  <url><loc>https://varingjar.com/de/evolution/formulations.html</loc></url>
-  <url><loc>https://varingjar.com/de/evolution/missing-guarantees.html</loc></url>
-  <url><loc>https://varingjar.com/de/evolution/revised-model.html</loc></url>
-  <url><loc>https://varingjar.com/de/framework/capability-admissibility.html</loc></url>
-  <url><loc>https://varingjar.com/de/framework/failure-resources.html</loc></url>
-  <url><loc>https://varingjar.com/de/framework/timing.html</loc></url>
-  <url><loc>https://varingjar.com/de/framework/trajectory.html</loc></url>
-  <url><loc>https://varingjar.com/de/implementation/hardware-path.html</loc></url>
-  <url><loc>https://varingjar.com/de/implementation/runtime-questions.html</loc></url>
-  <url><loc>https://varingjar.com/de/implementation/software-reference.html</loc></url>
-  <url><loc>https://varingjar.com/de/implementation/validation-limits.html</loc></url>
   <url><loc>https://varingjar.com/de/research/experiments/index.html</loc></url>
   <url><loc>https://varingjar.com/de/research/publications.html</loc></url>
   <url><loc>https://varingjar.com/de/research/preprint-hot-standby.html</loc></url>
   <url><loc>https://varingjar.com/de/research/roadmap.html</loc></url>
-  <url><loc>https://varingjar.com/evolution/evidence-trail.html</loc></url>
-  <url><loc>https://varingjar.com/evolution/formulations.html</loc></url>
-  <url><loc>https://varingjar.com/evolution/missing-guarantees.html</loc></url>
-  <url><loc>https://varingjar.com/evolution/revised-model.html</loc></url>
-  <url><loc>https://varingjar.com/framework/capability-admissibility.html</loc></url>
-  <url><loc>https://varingjar.com/framework/failure-resources.html</loc></url>
-  <url><loc>https://varingjar.com/framework/timing.html</loc></url>
-  <url><loc>https://varingjar.com/framework/trajectory.html</loc></url>
-  <url><loc>https://varingjar.com/implementation/hardware-path.html</loc></url>
-  <url><loc>https://varingjar.com/implementation/runtime-questions.html</loc></url>
-  <url><loc>https://varingjar.com/implementation/software-reference.html</loc></url>
-  <url><loc>https://varingjar.com/implementation/validation-limits.html</loc></url>
   <url><loc>https://varingjar.com/research/experiments/index.html</loc></url>
   <url><loc>https://varingjar.com/research/publications.html</loc></url>
   <url><loc>https://varingjar.com/research/preprint-hot-standby.html</loc></url>
   <url><loc>https://varingjar.com/research/roadmap.html</loc></url>
-  <url><loc>https://varingjar.com/uk/applications/aerospace.html</loc></url>
-  <url><loc>https://varingjar.com/uk/applications/case-criteria.html</loc></url>
-  <url><loc>https://varingjar.com/uk/applications/robotics.html</loc></url>
-  <url><loc>https://varingjar.com/uk/architecture/abstraction-state.html</loc></url>
-  <url><loc>https://varingjar.com/uk/architecture/candidate-evaluation.html</loc></url>
-  <url><loc>https://varingjar.com/uk/architecture/supervisor-loop.html</loc></url>
-  <url><loc>https://varingjar.com/uk/architecture/timing-mechanism.html</loc></url>
-  <url><loc>https://varingjar.com/uk/collaboration/hard-problem.html</loc></url>
-  <url><loc>https://varingjar.com/uk/collaboration/partners.html</loc></url>
-  <url><loc>https://varingjar.com/uk/collaboration/support-evidence.html</loc></url>
-  <url><loc>https://varingjar.com/uk/evolution/evidence-trail.html</loc></url>
-  <url><loc>https://varingjar.com/uk/evolution/formulations.html</loc></url>
-  <url><loc>https://varingjar.com/uk/evolution/missing-guarantees.html</loc></url>
-  <url><loc>https://varingjar.com/uk/evolution/revised-model.html</loc></url>
-  <url><loc>https://varingjar.com/uk/framework/capability-admissibility.html</loc></url>
-  <url><loc>https://varingjar.com/uk/framework/failure-resources.html</loc></url>
-  <url><loc>https://varingjar.com/uk/framework/timing.html</loc></url>
-  <url><loc>https://varingjar.com/uk/framework/trajectory.html</loc></url>
-  <url><loc>https://varingjar.com/uk/implementation/hardware-path.html</loc></url>
-  <url><loc>https://varingjar.com/uk/implementation/runtime-questions.html</loc></url>
-  <url><loc>https://varingjar.com/uk/implementation/software-reference.html</loc></url>
-  <url><loc>https://varingjar.com/uk/implementation/validation-limits.html</loc></url>
   <url><loc>https://varingjar.com/uk/research/experiments/index.html</loc></url>
   <url><loc>https://varingjar.com/uk/research/publications.html</loc></url>
   <url><loc>https://varingjar.com/uk/research/preprint-hot-standby.html</loc></url>
@@ -697,63 +616,54 @@
   </url>
 <!-- RESEARCH-DOCS-SITEMAP:START -->
   <url>
-    <loc>https://varingjar.com/knowledge/start-here.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/start-here.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/knowledge/start-here.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/start-here.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/knowledge/start-here.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/start-here.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/start-here.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/knowledge/survivability-metric.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/survivability-metric.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/knowledge/survivability-metric.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/survivability-metric.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/knowledge/survivability-metric.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/survivability-metric.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/survivability-metric.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/knowledge/model-validity.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/model-validity.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/uk/knowledge/model-validity.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/knowledge/model-validity.html"/>
   </url>
   <url>
-    <loc>https://varingjar.com/de/knowledge/model-validity.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/knowledge/model-validity.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/knowledge/model-validity.html"/>
@@ -825,4 +735,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://varingjar.com/research/projects.html"/>
   </url>
 <!-- RESEARCH-PORTFOLIO-SITEMAP:END -->
+  <url><loc>https://varingjar.com/idea.html</loc></url>
+  <url><loc>https://varingjar.com/uk/idea.html</loc></url>
+  <url><loc>https://varingjar.com/de/idea.html</loc></url>
 </urlset>

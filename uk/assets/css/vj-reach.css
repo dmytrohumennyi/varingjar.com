@@ -97,3 +97,64 @@ html:is(:root,#vj) body.strict-template-v1 a.vr-proof-i span{display:block;font-
   html:is(:root,#vj) body.strict-template-v1 .vr-bar{grid-template-columns:1fr;gap:4px}
   html:is(:root,#vj) body.strict-template-v1 .vr-track{padding:22px}
 }
+
+/* ---------- IDEA page (2026-12-19, ia1): one long page with a sticky section bar ---------- */
+html:is(:root,#vj) body.strict-template-v1 .vr-jump{position:sticky;top:72px;z-index:50;background:var(--vj-bg);border-top:1px solid var(--vj-rule);border-bottom:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-jump .container{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+html:is(:root,#vj) body.strict-template-v1 .vr-jump .container::-webkit-scrollbar{display:none}
+html:is(:root,#vj) body.strict-template-v1 .vr-jump a{flex:0 0 auto;padding:9px 12px;font-family:var(--vj-sans);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--vj-muted)!important;text-decoration:none!important;border-bottom:1px solid transparent;white-space:nowrap}
+html:is(:root,#vj) body.strict-template-v1 .vr-jump a:hover{color:var(--vj-ink)!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-jump a.on{color:var(--vj-ink)!important;border-bottom-color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr-anchor{scroll-margin-top:130px}
+html:is(:root,#vj) body.strict-template-v1 .vr-idea .module-hub-hero{padding-bottom:36px}
+html:is(:root,#vj) body.strict-template-v1 .vr p.vr-small{font-size:14px!important;line-height:1.6!important;color:var(--vj-muted)!important}
+html:is(:root,#vj) body.strict-template-v1 .vr .vr-p b{color:var(--vj-ink);font-weight:600}
+html:is(:root,#vj) body.strict-template-v1 .vr-formula{margin:18px 0 12px;padding:16px 18px;border:1px solid var(--vj-rule);font-family:var(--vj-mono);font-size:clamp(15px,.8rem + .5vw,19px);line-height:1.5;color:var(--vj-ink);overflow-x:auto;white-space:nowrap}
+html:is(:root,#vj) body.strict-template-v1 .vr-formula sub,html:is(:root,#vj) body.strict-template-v1 .vr sub{font-size:.72em}
+html:is(:root,#vj) body.strict-template-v1 figure.vr-fig{margin:22px 0;padding:18px;border:1px solid var(--vj-rule);background:var(--vj-surface)}
+html:is(:root,#vj) body.strict-template-v1 figure.vr-fig img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+html:is(:root,#vj) body.strict-template-v1 .vr-nums+.vr-p{margin-top:26px!important}
+html:is(:root,#vj) body.strict-template-v1 p.vr-more{margin:16px 0 0!important;font-size:15px!important}
+html:is(:root,#vj) body.strict-template-v1 p.vr-more a{color:var(--vj-ink)!important;text-decoration:none!important;border-bottom:1px solid var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps.vr-steps4{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-grid.vr-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:is(:root,#vj) body.strict-template-v1 .vr-grid.vr-grid3 .vr-card{padding:22px 22px 22px 0;border-left:0}
+html:is(:root,#vj) body.strict-template-v1 .vr-grid.vr-grid3 .vr-card+.vr-card{padding-left:22px;border-left:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:22px 0 10px;border:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-loop span{padding:14px 12px;font-family:var(--vj-sans);font-size:14px;font-weight:500;color:var(--vj-ink)}
+html:is(:root,#vj) body.strict-template-v1 .vr-loop span+span{border-left:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-loop i{display:block;font-style:normal;font-family:var(--vj-mono);font-size:12px;color:var(--vj-accent);margin:0 0 6px}
+html:is(:root,#vj) body.strict-template-v1 .vr-table{margin:16px 0 0;overflow-x:auto}
+html:is(:root,#vj) body.strict-template-v1 .vr-table table{width:100%;border-collapse:collapse;margin:0}
+html:is(:root,#vj) body.strict-template-v1 .vr-table th,html:is(:root,#vj) body.strict-template-v1 .vr-table td{padding:11px 14px 11px 0;border-bottom:1px solid var(--vj-rule);text-align:left;vertical-align:top;font-size:15px;line-height:1.5;background:transparent!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-table th{font-family:var(--vj-mono);font-weight:500;color:var(--vj-ink);white-space:nowrap;width:1%}
+html:is(:root,#vj) body.strict-template-v1 .vr-table td{color:var(--vj-text)}
+html:is(:root,#vj) body.strict-template-v1 .vr-timeline{margin:8px 0 18px;border-left:1px solid var(--vj-rule-strong)}
+html:is(:root,#vj) body.strict-template-v1 .vr-timeline>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 0 10px 18px;position:relative}
+html:is(:root,#vj) body.strict-template-v1 .vr-timeline>div::before{content:"";position:absolute;left:-4px;top:17px;width:7px;height:7px;background:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr-timeline b{font-family:var(--vj-mono);font-weight:500;font-size:14px;color:var(--vj-ink);padding-top:2px}
+html:is(:root,#vj) body.strict-template-v1 .vr-timeline p{margin:0!important;font-size:15px!important;line-height:1.55!important;color:var(--vj-text)!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-next{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:is(:root,#vj) body.strict-template-v1 .vr-next b{font-size:24px!important}
+@media (max-width:900px){
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps.vr-steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps.vr-steps4>div:nth-child(3){padding-left:0;border-left:0}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop span:nth-child(4){border-left:0}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop span:nth-child(n+4){border-top:1px solid var(--vj-rule)}
+}
+@media (max-width:760px){
+  html:is(:root,#vj) body.strict-template-v1 .vr-jump{top:58px}
+  html:is(:root,#vj) body.strict-template-v1 .vr-anchor{scroll-margin-top:116px}
+}
+@media (max-width:620px){
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps.vr-steps4,
+  html:is(:root,#vj) body.strict-template-v1 .vr-grid.vr-grid3,
+  html:is(:root,#vj) body.strict-template-v1 .vr-next{grid-template-columns:1fr}
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps.vr-steps4>div{padding-left:0!important;border-left:0!important;border-top:1px solid var(--vj-rule)}
+  html:is(:root,#vj) body.strict-template-v1 .vr-grid.vr-grid3 .vr-card+.vr-card{padding-left:0;border-left:0}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop span:nth-child(odd){border-left:0}
+  html:is(:root,#vj) body.strict-template-v1 .vr-loop span:nth-child(n+3){border-top:1px solid var(--vj-rule)}
+  html:is(:root,#vj) body.strict-template-v1 .vr-timeline>div{grid-template-columns:1fr;gap:2px}
+}
