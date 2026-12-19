@@ -88,7 +88,6 @@ STRUCT = [
         ("research/bibliography.html", []), ("research/monograph.html", []), ("research/projects.html", []),
     ]),
     ("teaching", [
-        ("teaching.html", []),
         ("teaching/embedded-software-engineering/index.html", LECTURES),
     ]),
     ("collab", [

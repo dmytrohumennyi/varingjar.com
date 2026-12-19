@@ -158,3 +158,12 @@ html:is(:root,#vj) body.strict-template-v1 .vr-next b{font-size:24px!important}
   html:is(:root,#vj) body.strict-template-v1 .vr-loop span:nth-child(n+3){border-top:1px solid var(--vj-rule)}
   html:is(:root,#vj) body.strict-template-v1 .vr-timeline>div{grid-template-columns:1fr;gap:2px}
 }
+
+/* ---------- 2026-12-19 declutter ---------- */
+@media (max-width:620px){html:is(:root,#vj) body.strict-template-v1 figure.vr-fig{display:none}}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold{margin:14px 0 0}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold>summary{display:inline-block;cursor:pointer;list-style:none;padding:10px 16px;border:1px solid var(--vj-rule-strong);font-family:var(--vj-sans);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--vj-ink)}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold>summary::-webkit-details-marker{display:none}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold>summary::after{content:" ▾"}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold[open]>summary::after{content:" ▴"}
+html:is(:root,#vj) body.strict-template-v1 details.vr-fold[open]>summary{margin-bottom:12px}

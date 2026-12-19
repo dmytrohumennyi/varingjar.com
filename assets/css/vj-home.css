@@ -210,3 +210,10 @@ html:is(:root,#vj) body.vj-cinema-page .vjc-close .vjc-hint a{color:#fff!importa
 @media (prefers-reduced-motion:reduce){
   .vjc-chart .bar i,.vjc-chart .bar em{transition:none}
 }
+
+/* ---------- 2026-12-19 declutter: text panels take the height of their content ---------- */
+.vjc-epigraph,.vjc-preprint,.vjc-logic,.vjc-close{min-height:0!important}
+.vjc-epigraph .vjc-copy{padding:14vh 0 12vh!important}
+.vjc-preprint .vjc-split{padding:12vh 0!important}
+.vjc-logic .vjc-copy{padding:12vh 0 10vh!important}
+.vjc-close .vjc-copy{padding:12vh 0 14vh!important}

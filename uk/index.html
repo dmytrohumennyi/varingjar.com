@@ -31,10 +31,10 @@ window.MathJax = window.MathJax || {
 <link href="https://varingjar.com/uk/index.html" rel="canonical"/><meta content="Væringjar II" property="og:site_name"/><meta content="Що залишається після відмови? — Væringjar II" property="og:title"/><meta content="Коли зупинка сама стає небезпекою, система має оцінити, що ще здатна виконати, чи можна довіряти її моделям і коли перебудова залишатиметься стійкою." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/uk/index.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Що залишається після відмови? — Væringjar II" name="twitter:title"/><meta content="Коли зупинка сама стає небезпекою, система має оцінити, що ще здатна виконати, чи можна довіряти її моделям і коли перебудова залишатиметься стійкою." name="twitter:description"/><script id="structured-data-v3" type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Væringjar II", "url": "https://varingjar.com/", "description": "Væringjar II публікує модель, експерименти, шлях реалізації та навчальні матеріали в одному місці. Поширюйте, цитуйте або приносьте складну систему, яка повинна продовжити роботу після деградації."}, {"@type": "Person", "name": "Dmytro Humennyi", "honorificSuffix": "Ph.D.", "url": "https://varingjar.com/about.html", "jobTitle": "Engineer, researcher and Associate Professor", "knowsAbout": ["embedded systems", "robotics", "runtime reconfiguration", "supervisory control", "cyber-physical systems"], "sameAs": ["https://orcid.org/0000-0001-6736-0543", "https://fait.knuba.edu.ua/kafedra-kbki/sklad-kafedri/gumennij-dmitro-oleksandrovich/", "https://intellect.kpi.ua/uk/profile/gdo40", "http://tc.kpi.ua/uk/staff-3", "https://www.researchgate.net/profile/Dmytro-Humennyi?ev=hdr_xprf"]}]}</script><link href="assets/css/modular-reading.css?v=20261111-vj1" rel="stylesheet"/><link href="https://varingjar.com/index.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/index.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/index.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/index.html" hreflang="x-default" rel="alternate"/><link href="assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/>
 <link href="../assets/css/home-first-impression.css?v=20261111-vj1" rel="stylesheet"/>
 <script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="assets/js/wide-view.js?v=20261021-wide-v2"></script><link href="assets/css/vj-theme.css?v=20261219-mnav1" rel="stylesheet"/>
-<link href="assets/css/vj-home.css?v=20261219-reach1" rel="stylesheet"/>
+<link href="assets/css/vj-home.css?v=20261219-dc1" rel="stylesheet"/>
 </head>
 <body class="site-page strict-template-v1 strict-template-v2 modular-ui modular-home-page vj-cinema-page">
-<header class="site-header"><nav aria-label="Primary navigation" class="nav"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a><button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="nav-links"><a href="idea.html">Ідея</a><a href="research.html">Результати</a><a href="teaching.html">Навчання</a><a href="collaboration.html">Співпраця</a><a href="about.html">Про автора</a></div><div aria-label="Language" class="lang-switch"><a data-lang="en" href="../index.html?lang=en" hreflang="en" lang="en">EN</a><a aria-current="page" class="active" data-lang="uk" href="index.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../de/index.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header>
+<header class="site-header"><nav aria-label="Primary navigation" class="nav"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a><button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="nav-links"><a href="idea.html">Ідея</a><a href="research.html">Результати</a><a href="teaching/embedded-software-engineering/index.html">Навчання</a><a href="collaboration.html">Співпраця</a><a href="about.html">Про автора</a></div><div aria-label="Language" class="lang-switch"><a data-lang="en" href="../index.html?lang=en" hreflang="en" lang="en">EN</a><a aria-current="page" class="active" data-lang="uk" href="index.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../de/index.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header>
 <main class="vjc">
 <section aria-labelledby="home-main-question" class="vjc-hero">
 <svg class="vjc-telemetry" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -66,16 +66,6 @@ window.MathJax = window.MathJax || {
 </figure>
 </section>
 <section aria-labelledby="vjc-preprint" class="vjc-panel vjc-preprint" id="preprint"><div class="vjc-wrap vjc-split vjc-reveal"><div class="vjc-copy"><span class="vjc-eyebrow">Препринт · 14 грудня 2026 · на рецензуванні в Real-Time Systems</span><h2 id="vjc-preprint">Яку конфігурацію тримати гарячою?</h2><p class="vjc-text">Після відмови система має лічені мілісекунди, щоб перейти в іншу конфігурацію. Встигає лише та, що вже прогріта. Нова робота показує, як передбачити, що саме прогрівати.</p><p class="vjc-stat"><b>2<i>×</i></b><span>удвічі менше запізнілих перемикань з тим самим ресурсом</span></p><div class="vjc-actions"><a class="vjc-btn vjc-primary" href="research/preprint-hot-standby.html">Про роботу</a><a class="vjc-btn" href="https://doi.org/10.21203/rs.3.rs-11901558/v1" rel="noopener" target="_blank">Препринт ↗</a></div></div><figure class="vjc-chart" aria-label="Запізнілі перемикання за «життя» системи · еталонний приклад"><div class="ttl">Запізнілі перемикання за «життя» системи · еталонний приклад</div><div class="row"><span>Без резерву</span><div class="bar"><i style="--w:82.0%"></i><em style="--w:82.0%">5,41</em></div></div><div class="row"><span>1 слот · найімовірніша наступна</span><div class="bar"><i style="--w:29.7%"></i><em style="--w:29.7%">1,96</em></div></div><div class="row on"><span>1 слот · спершу термінові</span><div class="bar"><i style="--w:13.7%"></i><em style="--w:13.7%">0,90</em></div></div></figure></div></section>
-<section aria-labelledby="vjc-cases" class="vjc-panel" id="cases">
-<div class="vjc-media"><img src="../assets/img/cases/apollo13-nasa.png" alt="Пошкоджений службовий модуль Apollo 13, 17 квітня 1970 р. Фото: NASA." loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Кейси місій · Apollo 13, 1970</span>
-<h2 id="vjc-cases">Коли відмова не завершує місію</h2>
-<p class="vjc-stat"><b>11</b><span>Місій: від Voyager і Apollo 13 до Hitomi та LINK</span></p>
-<div class="vjc-actions"><a class="vjc-btn" href="research/cases/index.html">Кейси</a></div>
-</div>
-</section>
 <section aria-labelledby="vjc-logic" class="vjc-panel vjc-logic" id="logic">
 <div class="vjc-wrap vjc-copy vjc-reveal">
 <span class="vjc-eyebrow">Три питання дослідження</span>
@@ -88,32 +78,11 @@ window.MathJax = window.MathJax || {
 <p class="vjc-formula">S(t) ∈ [0, 1]<span>Залишкова спроможність виконувати місію, від нуля до одиниці</span></p>
 </div>
 </section>
-<section aria-labelledby="vjc-build" class="vjc-panel vjc-diagram" id="build">
-<div class="vjc-media"><img src="../assets/img/home-survivability.svg" alt="" loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Реалізація · ROS 2 · RISC-V</span>
-<h2 id="vjc-build">Як організовано реконфігурацію</h2>
-<p class="vjc-stat"><b>6</b><span>Модулів ROS2-фреймворку, каталог конфігурацій і три незалежні часові обмеження</span></p>
-<div class="vjc-actions"><a class="vjc-btn" href="idea.html#build">Реалізація</a></div>
-</div>
-</section>
-<section aria-labelledby="vjc-evidence" class="vjc-panel vjc-left" id="evidence">
-<div class="vjc-media"><img src="../assets/img/cases/voyager-nasa-jpl.png" alt="Космічний апарат Voyager, ілюстрація. Зображення: NASA/JPL." loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Докази</span>
-<h2 id="vjc-evidence">Перевірено, опубліковано, відкрито</h2>
-<p class="vjc-stat"><b>7 + 3</b><span>Публікацій і доповідей</span></p>
-<p class="vjc-news"><a href="research.html#latest">Новий препринт · три статті прийнято до друку · доповіді на MoSE-2026 і BMC-2026</a></p>
-<div class="vjc-actions"><a class="vjc-btn" href="research.html">Докази</a></div>
-</div>
-</section>
 <section aria-labelledby="vjc-together" class="vjc-panel vjc-close" id="together"><div class="vjc-wrap vjc-copy vjc-reveal"><img class="vjc-emblem" src="../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" alt=""/><span class="vjc-eyebrow">Співпраця</span><h2 id="vjc-together">Шукаю партнерів для науки й впровадження</h2><p class="vjc-text">Væringjar II росте через реальні задачі. Якщо ваша система має продовжувати роботу після відмови — напишіть.</p><div class="vjc-tracks"><div class="vjc-track"><h3>Наука</h3><ul><li>Спільні статті й експерименти</li><li>Спільні проєкти та грантові заявки</li><li>Семінари, доповіді, PhD- і MSc-теми</li></ul><div class="vjc-actions"><a class="vjc-btn vjc-primary" href="contact.html#track-science">Наукова співпраця</a></div></div><div class="vjc-track"><h3>Впровадження</h3><ul><li>Аналіз відмов і каталог конфігурацій для вашої системи</li><li>Оцінка часових меж перемикання</li><li>Прототип супервізора на ROS 2 і пілот на вашому стенді</li></ul><div class="vjc-actions"><a class="vjc-btn" href="contact.html#track-implementation">Обговорити впровадження</a></div></div></div><p class="vjc-hint">Для першого листа достатньо чотирьох фактів: об’єкт, відмова, залишкові ресурси, мета. <a href="collaboration.html">Як ми працюємо →</a></p></div></section>
 </main>
 <footer class="site-footer"><div class="home-footer-left"><details class="home-footer-disclosure"><summary>Про проєкт і авторство</summary><div class="container footer-grid">
 <div><b style="color:var(--text)">Væringjar II · varingjar.com</b><p style="margin-top:8px">Незалежна дослідницька програма з розроблення методології керування кіберфізичними системами, орієнтованої на живучість.</p><p style="margin-top:8px">Дослідження очолює та незалежно фінансує Дмитро Гуменний · Київ, Україна.</p><p style="margin-top:8px" class="home-name-line">Назва: Væringjar — варяги Києва, відомі вірністю меті; «II» позначає суттєвий перегляд початкової ідеї. <a href="about.html#name">Чому така назва →</a></p></div>
-<div class="footer-links"><b>Væringjar II</b><a href="idea.html">Ідея</a><a href="research.html">Результати</a><a href="teaching.html">Навчання</a></div>
+<div class="footer-links"><b>Væringjar II</b><a href="idea.html">Ідея</a><a href="research.html">Результати</a><a href="teaching/embedded-software-engineering/index.html">Навчання</a></div>
 <div class="footer-links"><b>&nbsp;</b><a href="collaboration.html">Співпраця</a><a href="about.html">Про автора</a><a href="https://contimech.org/" rel="noopener" target="_blank">Contimech.org · друзі й союзники</a><span>Київ, Україна</span></div>
 </div></details><a class="home-footer-about" href="about.html">Про автора</a></div><a class="footer-privacy" href="privacy.html">Конфіденційність</a></footer>
 <script src="assets/js/site.js?v=20261014-theme-v710"></script>

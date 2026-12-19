@@ -31,10 +31,10 @@ window.MathJax = window.MathJax || {
 <link href="https://varingjar.com/de/index.html" rel="canonical"/><meta content="Væringjar II" property="og:site_name"/><meta content="Was bleibt nach einem Ausfall? — Væringjar II" property="og:title"/><meta content="Wenn Stillstand selbst zur Gefahr wird, muss ein System erkennen, was es noch leisten kann, ob seine Modelle verlässlich sind und wann eine stabile Rekonfiguration möglich ist." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/de/index.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Was bleibt nach einem Ausfall? — Væringjar II" name="twitter:title"/><meta content="Wenn Stillstand selbst zur Gefahr wird, muss ein System erkennen, was es noch leisten kann, ob seine Modelle verlässlich sind und wann eine stabile Rekonfiguration möglich ist." name="twitter:description"/><script id="structured-data-v3" type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Væringjar II", "url": "https://varingjar.com/", "description": "Væringjar II veröffentlicht Modell, Experimente, Implementierungspfad und Lehrmaterial an einem Ort. Teilen, zitieren oder ein schwieriges System einbringen, das nach Degradation weiterarbeiten muss."}, {"@type": "Person", "name": "Dmytro Humennyi", "honorificSuffix": "Ph.D.", "url": "https://varingjar.com/about.html", "jobTitle": "Engineer, researcher and Associate Professor", "knowsAbout": ["embedded systems", "robotics", "runtime reconfiguration", "supervisory control", "cyber-physical systems"], "sameAs": ["https://orcid.org/0000-0001-6736-0543", "https://fait.knuba.edu.ua/kafedra-kbki/sklad-kafedri/gumennij-dmitro-oleksandrovich/", "https://intellect.kpi.ua/uk/profile/gdo40", "http://tc.kpi.ua/uk/staff-3", "https://www.researchgate.net/profile/Dmytro-Humennyi?ev=hdr_xprf"]}]}</script><link href="assets/css/modular-reading.css?v=20261111-vj1" rel="stylesheet"/><link href="https://varingjar.com/index.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/index.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/index.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/index.html" hreflang="x-default" rel="alternate"/><link href="assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/>
 <link href="../assets/css/home-first-impression.css?v=20261111-vj1" rel="stylesheet"/>
 <script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="assets/js/wide-view.js?v=20261021-wide-v2"></script><link href="assets/css/vj-theme.css?v=20261219-mnav1" rel="stylesheet"/>
-<link href="assets/css/vj-home.css?v=20261219-reach1" rel="stylesheet"/>
+<link href="assets/css/vj-home.css?v=20261219-dc1" rel="stylesheet"/>
 </head>
 <body class="site-page strict-template-v1 strict-template-v2 modular-ui modular-home-page vj-cinema-page">
-<header class="site-header"><nav aria-label="Primary navigation" class="nav"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a><button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="nav-links"><a href="idea.html">Idee</a><a href="research.html">Ergebnisse</a><a href="teaching.html">Lehre</a><a href="collaboration.html">Mitwirken</a><a href="about.html">Autor</a></div><div aria-label="Language" class="lang-switch"><a data-lang="en" href="../index.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../uk/index.html?lang=uk" hreflang="uk" lang="uk">UA</a><a aria-current="page" class="active" data-lang="de" href="index.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header>
+<header class="site-header"><nav aria-label="Primary navigation" class="nav"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a><button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="nav-links"><a href="idea.html">Idee</a><a href="research.html">Ergebnisse</a><a href="teaching/embedded-software-engineering/index.html">Lehre</a><a href="collaboration.html">Mitwirken</a><a href="about.html">Autor</a></div><div aria-label="Language" class="lang-switch"><a data-lang="en" href="../index.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../uk/index.html?lang=uk" hreflang="uk" lang="uk">UA</a><a aria-current="page" class="active" data-lang="de" href="index.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header>
 <main class="vjc">
 <section aria-labelledby="home-main-question" class="vjc-hero">
 <svg class="vjc-telemetry" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -66,16 +66,6 @@ window.MathJax = window.MathJax || {
 </figure>
 </section>
 <section aria-labelledby="vjc-preprint" class="vjc-panel vjc-preprint" id="preprint"><div class="vjc-wrap vjc-split vjc-reveal"><div class="vjc-copy"><span class="vjc-eyebrow">Preprint · 14. Dezember 2026 · in Begutachtung bei Real-Time Systems</span><h2 id="vjc-preprint">Welche Konfiguration hält man warm?</h2><p class="vjc-text">Nach einem Ausfall bleiben dem System Millisekunden, um in eine andere Konfiguration zu wechseln. Rechtzeitig schafft es nur eine, die bereits warm ist. Die neue Arbeit zeigt, wie man vorhersagt, was vorgewärmt werden soll.</p><p class="vjc-stat"><b>2<i>×</i></b><span>halb so viele verspätete Umschaltungen mit denselben Ressourcen</span></p><div class="vjc-actions"><a class="vjc-btn vjc-primary" href="research/preprint-hot-standby.html">Zur Arbeit</a><a class="vjc-btn" href="https://doi.org/10.21203/rs.3.rs-11901558/v1" rel="noopener" target="_blank">Preprint ↗</a></div></div><figure class="vjc-chart" aria-label="Verspätete Umschaltungen pro Systemleben · Referenzbeispiel"><div class="ttl">Verspätete Umschaltungen pro Systemleben · Referenzbeispiel</div><div class="row"><span>Ohne Standby</span><div class="bar"><i style="--w:82.0%"></i><em style="--w:82.0%">5,41</em></div></div><div class="row"><span>1 Slot · wahrscheinlichste nächste</span><div class="bar"><i style="--w:29.7%"></i><em style="--w:29.7%">1,96</em></div></div><div class="row on"><span>1 Slot · zeitkritische zuerst</span><div class="bar"><i style="--w:13.7%"></i><em style="--w:13.7%">0,90</em></div></div></figure></div></section>
-<section aria-labelledby="vjc-cases" class="vjc-panel" id="cases">
-<div class="vjc-media"><img src="../assets/img/cases/apollo13-nasa.png" alt="Das beschädigte Servicemodul von Apollo 13, 17. April 1970. Foto: NASA." loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Missionsfälle · Apollo 13, 1970</span>
-<h2 id="vjc-cases">Wenn ein Ausfall die Mission nicht beendet</h2>
-<p class="vjc-stat"><b>11</b><span>Missionen, von Voyager und Apollo 13 bis Hitomi und LINK</span></p>
-<div class="vjc-actions"><a class="vjc-btn" href="research/cases/index.html">Fallbeispiele</a></div>
-</div>
-</section>
 <section aria-labelledby="vjc-logic" class="vjc-panel vjc-logic" id="logic">
 <div class="vjc-wrap vjc-copy vjc-reveal">
 <span class="vjc-eyebrow">Drei Forschungsfragen</span>
@@ -88,32 +78,11 @@ window.MathJax = window.MathJax || {
 <p class="vjc-formula">S(t) ∈ [0, 1]<span>Verbleibende Missionsfähigkeit auf einer Skala von null bis eins</span></p>
 </div>
 </section>
-<section aria-labelledby="vjc-build" class="vjc-panel vjc-diagram" id="build">
-<div class="vjc-media"><img src="../assets/img/home-survivability.svg" alt="" loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Implementierung · ROS 2 · RISC-V</span>
-<h2 id="vjc-build">Wie die Rekonfiguration organisiert ist</h2>
-<p class="vjc-stat"><b>6</b><span>ROS2-Frameworkmodule, ein Konfigurationskatalog und drei unabhängige Echtzeitbedingungen</span></p>
-<div class="vjc-actions"><a class="vjc-btn" href="idea.html#build">Implementierung</a></div>
-</div>
-</section>
-<section aria-labelledby="vjc-evidence" class="vjc-panel vjc-left" id="evidence">
-<div class="vjc-media"><img src="../assets/img/cases/voyager-nasa-jpl.png" alt="Raumsonde Voyager, künstlerische Darstellung. Bild: NASA/JPL." loading="lazy"/></div>
-<div class="vjc-shade"></div>
-<div class="vjc-wrap vjc-copy vjc-reveal">
-<span class="vjc-eyebrow">Evidenz</span>
-<h2 id="vjc-evidence">Geprüft, veröffentlicht, offen</h2>
-<p class="vjc-stat"><b>7 + 3</b><span>Publikationen und Vorträge</span></p>
-<p class="vjc-news"><a href="research.html#latest">Neues Preprint · drei Artikel zur Veröffentlichung angenommen · Vorträge auf MoSE-2026 und BMC-2026 gehalten</a></p>
-<div class="vjc-actions"><a class="vjc-btn" href="research.html">Evidenz</a></div>
-</div>
-</section>
 <section aria-labelledby="vjc-together" class="vjc-panel vjc-close" id="together"><div class="vjc-wrap vjc-copy vjc-reveal"><img class="vjc-emblem" src="../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" alt=""/><span class="vjc-eyebrow">Zusammenarbeit</span><h2 id="vjc-together">Partner für Forschung und Umsetzung gesucht</h2><p class="vjc-text">Væringjar II wächst an echten Problemen. Wenn Ihr System nach einem Ausfall weiterarbeiten muss, schreiben Sie.</p><div class="vjc-tracks"><div class="vjc-track"><h3>Forschung</h3><ul><li>Gemeinsame Artikel und Experimente</li><li>Gemeinsame Projekte und Förderanträge</li><li>Seminare, Vorträge, PhD- und MSc-Themen</li></ul><div class="vjc-actions"><a class="vjc-btn vjc-primary" href="contact.html#track-science">Forschungskooperation</a></div></div><div class="vjc-track"><h3>Umsetzung</h3><ul><li>Ausfallanalyse und Konfigurationskatalog für Ihr System</li><li>Zeitgrenzen der Umschaltung</li><li>ROS-2-Supervisor-Prototyp und Pilot auf Ihrem Prüfstand</li></ul><div class="vjc-actions"><a class="vjc-btn" href="contact.html#track-implementation">Umsetzung besprechen</a></div></div></div><p class="vjc-hint">Für eine erste Nachricht reichen vier Fakten: Regelstrecke, Ausfall, verbleibende Ressourcen, Ziel. <a href="collaboration.html">So arbeiten wir →</a></p></div></section>
 </main>
 <footer class="site-footer"><div class="home-footer-left"><details class="home-footer-disclosure"><summary>Projekt &amp; Impressum</summary><div class="container footer-grid">
 <div><b style="color:var(--text)">Væringjar II · varingjar.com</b><p style="margin-top:8px">Unabhängiges Forschungsprogramm zur Entwicklung einer überlebensfähigkeitsorientierten Regelungsmethodik für cyber-physische Systeme.</p><p style="margin-top:8px">Forschung geleitet und unabhängig finanziert von Dmytro Humennyi (Дмитро Гуменний) · Kyjiw, Ukraine.</p><p style="margin-top:8px" class="home-name-line">Der Name: Væringjar sind die Waräger aus Kyjiw, bekannt für Treue zur Mission; „II“ markiert eine wesentliche Revision der ursprünglichen Idee. <a href="about.html#name">Warum dieser Name →</a></p></div>
-<div class="footer-links"><b>Væringjar II</b><a href="idea.html">Idee</a><a href="research.html">Ergebnisse</a><a href="teaching.html">Lehre</a></div>
+<div class="footer-links"><b>Væringjar II</b><a href="idea.html">Idee</a><a href="research.html">Ergebnisse</a><a href="teaching/embedded-software-engineering/index.html">Lehre</a></div>
 <div class="footer-links"><b>&nbsp;</b><a href="collaboration.html">Mitwirken</a><a href="about.html">Autor</a><a href="https://contimech.org/" rel="noopener" target="_blank">Contimech.org · Freunde &amp; Verbündete</a><span>Kyjiw, Ukraine</span></div>
 </div></details><a class="home-footer-about" href="about.html">Über den Autor</a></div><a class="footer-privacy" href="privacy.html">Datenschutz</a></footer>
 <script src="assets/js/site.js?v=20261014-theme-v710"></script>
