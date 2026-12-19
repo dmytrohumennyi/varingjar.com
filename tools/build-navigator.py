@@ -93,7 +93,7 @@ STRUCT = [
         ("research/experiments/index.html", ["research/experiments/exp-01-irreversible-actuator-damage/index.html",
                                              "research/experiments/exp-02-graph-reconfiguration/index.html",
                                              "research/experiments/exp-03-survivability-driven-reconfiguration/index.html"]),
-        ("research/publications.html", []), ("research/roadmap.html", []), ("research/cases/index.html", []),
+        ("research/publications.html", ["research/preprint-hot-standby.html"]), ("research/roadmap.html", []), ("research/cases/index.html", []),
         ("research/bibliography.html", []), ("research/monograph.html", []), ("research/projects.html", []),
     ]),
     ("build", [

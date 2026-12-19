@@ -1,0 +1,99 @@
+/* =====================================================================
+ VÆRINGJAR II — REACH v1 (2026-12-19): preprint overview page, collaboration
+ tracks (collaboration.html, contact.html). Linked right after vj-theme.css.
+ COPIES: assets/, uk/assets/, de/assets/ hold byte-identical copies.
+ Colours come only from the --vj-* tokens, so both themes work.
+ ===================================================================== */
+html:is(:root,#vj) body.strict-template-v1 .vr{--vr-gap:clamp(40px,6vw,72px)}
+html:is(:root,#vj) body.strict-template-v1 .vr-section{padding:var(--vr-gap) 0 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-section:last-child{padding-bottom:var(--vr-gap)}
+html:is(:root,#vj) body.strict-template-v1 .vr .vr-label{font-family:var(--vj-sans)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:var(--vj-muted)!important;margin:0 0 16px!important}
+html:is(:root,#vj) body.strict-template-v1 .vr h2.vr-h{font-family:var(--vj-display)!important;font-weight:500!important;font-size:clamp(22px,1.4rem + .8vw,30px)!important;line-height:1.2!important;letter-spacing:0!important;color:var(--vj-ink)!important;margin:0 0 18px!important;max-width:none!important;text-transform:none!important}
+html:is(:root,#vj) body.strict-template-v1 .vr p.vr-p{font-size:17px!important;line-height:1.7!important;color:var(--vj-text)!important;max-width:68ch!important;margin:0 0 14px!important}
+
+/* meta strip */
+html:is(:root,#vj) body.strict-template-v1 .vr-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--vj-rule);border-bottom:1px solid var(--vj-rule);margin:0}
+html:is(:root,#vj) body.strict-template-v1 .vr-meta div{padding:16px 16px 16px 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-meta dt{font-family:var(--vj-sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--vj-muted);margin:0 0 6px}
+html:is(:root,#vj) body.strict-template-v1 .vr-meta dd{margin:0;font-family:var(--vj-mono);font-size:13px;line-height:1.5;color:var(--vj-ink);overflow-wrap:anywhere}
+html:is(:root,#vj) body.strict-template-v1 .vr-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+html:is(:root,#vj) body.strict-template-v1 a.vr-btn{display:inline-block;padding:14px 26px;border:1px solid var(--vj-rule-strong);color:var(--vj-ink)!important;text-decoration:none!important;font-family:var(--vj-sans);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+html:is(:root,#vj) body.strict-template-v1 a.vr-btn:hover{background:var(--vj-ink);color:var(--vj-on-ink)!important;border-color:var(--vj-ink)}
+html:is(:root,#vj) body.strict-template-v1 a.vr-btn.vr-primary{border-color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 a.vr-btn.vr-primary:hover{background:var(--vj-accent);border-color:var(--vj-accent);color:var(--vj-on-ink)!important}
+
+/* analogy */
+html:is(:root,#vj) body.strict-template-v1 .vr-aside{margin:22px 0 0;padding:20px 24px;border-left:2px solid var(--vj-accent);background:var(--vj-accent-soft)}
+html:is(:root,#vj) body.strict-template-v1 .vr-aside b{display:block;font-family:var(--vj-sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--vj-accent);margin:0 0 8px}
+html:is(:root,#vj) body.strict-template-v1 .vr-aside p{margin:0!important;font-size:16px!important;line-height:1.65!important;color:var(--vj-text)!important;font-style:italic}
+
+/* ideas grid */
+html:is(:root,#vj) body.strict-template-v1 .vr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-card{padding:22px 24px 24px 0;border-bottom:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-grid .vr-card:nth-child(2n){padding-left:24px;border-left:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-card .n{font-family:var(--vj-mono);font-size:13px;color:var(--vj-accent);letter-spacing:.08em}
+html:is(:root,#vj) body.strict-template-v1 .vr h3.vr-card-h{font-family:var(--vj-sans)!important;font-size:18px!important;font-weight:600!important;line-height:1.35!important;color:var(--vj-ink)!important;margin:10px 0 8px!important;text-transform:none!important;letter-spacing:0!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-card p{font-size:15px!important;line-height:1.6!important;color:var(--vj-text)!important;margin:0!important}
+
+/* numbers */
+html:is(:root,#vj) body.strict-template-v1 .vr-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:26px 0 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-nums b{display:block;font-family:var(--vj-display);font-weight:500;font-size:clamp(24px,1.2rem + 1.4vw,38px);line-height:1;color:var(--vj-ink);margin:0 0 10px;white-space:nowrap}
+html:is(:root,#vj) body.strict-template-v1 .vr-nums span{display:block;font-size:14px;line-height:1.55;color:var(--vj-muted)}
+
+/* bar chart */
+html:is(:root,#vj) body.strict-template-v1 .vr-chart{margin:8px 0 0;padding:22px 0 0;border-top:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:16px;align-items:center;padding:7px 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar .t{font-size:14px;line-height:1.35;color:var(--vj-text)}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar .track{position:relative;height:26px}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--vj-rule-strong);opacity:.55}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar.on .fill{background:var(--vj-accent);opacity:1}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar .v{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--vj-mono);font-size:13px;color:var(--vj-ink);padding-left:10px;white-space:nowrap}
+html:is(:root,#vj) body.strict-template-v1 .vr-bar.gap{margin-top:10px}
+html:is(:root,#vj) body.strict-template-v1 figcaption.vr-cap{font-size:13px!important;line-height:1.55!important;color:var(--vj-muted)!important;margin:14px 0 0!important;max-width:72ch}
+html:is(:root,#vj) body.strict-template-v1 ul.vr-list{margin:22px 0 0!important;padding:0!important;list-style:none!important;max-width:72ch}
+html:is(:root,#vj) body.strict-template-v1 ul.vr-list li{position:relative;padding:0 0 0 26px!important;margin:0 0 12px!important;font-size:16px!important;line-height:1.6!important;color:var(--vj-text)!important}
+html:is(:root,#vj) body.strict-template-v1 ul.vr-list li::before{content:"→";position:absolute;left:0;top:0;color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr-held{margin:18px 0 0;font-family:var(--vj-mono);font-size:13px;line-height:1.6;color:var(--vj-muted)}
+html:is(:root,#vj) body.strict-template-v1 .vr-cite{font-family:var(--vj-mono);font-size:14px;line-height:1.65;color:var(--vj-text);padding:18px 20px;border:1px solid var(--vj-rule);overflow-wrap:anywhere;user-select:all}
+html:is(:root,#vj) body.strict-template-v1 .vr-cite a{color:inherit!important}
+
+/* call to action band */
+html:is(:root,#vj) body.strict-template-v1 .vr-cta{margin-top:var(--vr-gap);padding:36px 0;border-top:1px solid var(--vj-rule-strong);border-bottom:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-cta h2.vr-h{max-width:28ch!important}
+
+/* collaboration tracks */
+html:is(:root,#vj) body.strict-template-v1 .vr-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+html:is(:root,#vj) body.strict-template-v1 .vr-track{display:flex;flex-direction:column;padding:28px;border:1px solid var(--vj-rule);background:var(--vj-surface);scroll-margin-top:90px}
+html:is(:root,#vj) body.strict-template-v1 .vr-track:target{border-color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr-track .n{font-family:var(--vj-mono);font-size:13px;color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 .vr h3.vr-track-h{font-family:var(--vj-display)!important;font-weight:500!important;font-size:clamp(24px,1.3rem + 1vw,34px)!important;line-height:1.1!important;color:var(--vj-ink)!important;margin:10px 0 8px!important;text-transform:none!important;letter-spacing:0!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-track .who{font-size:15px!important;color:var(--vj-muted)!important;margin:0 0 6px!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-track p.d{font-size:15px!important;line-height:1.6!important;color:var(--vj-text)!important;margin:8px 0 0!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-track ul.vr-list{margin:14px 0 22px!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-track .vr-actions{margin-top:auto;padding-top:22px}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps>div{padding:20px 20px 4px 0}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps>div+div{padding-left:20px;border-left:1px solid var(--vj-rule)}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps b{display:block;font-family:var(--vj-sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--vj-ink);margin:0 0 8px}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps b i{font-style:normal;font-family:var(--vj-mono);color:var(--vj-accent);margin-right:10px;letter-spacing:.05em}
+html:is(:root,#vj) body.strict-template-v1 .vr-steps p{font-size:15px!important;line-height:1.6!important;color:var(--vj-text)!important;margin:0!important}
+html:is(:root,#vj) body.strict-template-v1 .vr-proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html:is(:root,#vj) body.strict-template-v1 a.vr-proof-i{display:block;padding:20px;border:1px solid var(--vj-rule);text-decoration:none!important;transition:border-color .2s}
+html:is(:root,#vj) body.strict-template-v1 a.vr-proof-i:hover{border-color:var(--vj-accent)}
+html:is(:root,#vj) body.strict-template-v1 a.vr-proof-i b{display:block;font-family:var(--vj-display);font-weight:500;font-size:30px;line-height:1;color:var(--vj-ink);margin:0 0 10px}
+html:is(:root,#vj) body.strict-template-v1 a.vr-proof-i span{display:block;font-size:14px;line-height:1.5;color:var(--vj-text)}
+
+@media (max-width:900px){
+  html:is(:root,#vj) body.strict-template-v1 .vr-meta,
+  html:is(:root,#vj) body.strict-template-v1 .vr-nums,
+  html:is(:root,#vj) body.strict-template-v1 .vr-proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:is(:root,#vj) body.strict-template-v1 .vr-tracks{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  html:is(:root,#vj) body.strict-template-v1 .vr-grid,
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps{grid-template-columns:1fr}
+  html:is(:root,#vj) body.strict-template-v1 .vr-grid .vr-card:nth-child(2n),
+  html:is(:root,#vj) body.strict-template-v1 .vr-steps>div+div{padding-left:0;border-left:0}
+  html:is(:root,#vj) body.strict-template-v1 .vr-bar{grid-template-columns:1fr;gap:4px}
+  html:is(:root,#vj) body.strict-template-v1 .vr-track{padding:22px}
+}
