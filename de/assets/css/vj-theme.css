@@ -158,3 +158,60 @@ html:is(:root,#vj) body.strict-template-v1 :is(.vjn-sec,.vjn-r-sec,.vjn-hint,.vj
 /* ---------- lecture diagrams: frame follows the theme (was a fixed dark panel) ---------- */
 html:is(:root,#vj) body.strict-template-v1 figure.diagram{background:var(--vj-surface)!important;border:1px solid var(--vj-rule)!important;border-radius:0!important;box-shadow:none!important}
 html:is(:root,#vj) body.strict-template-v1 figure.diagram figcaption{color:var(--vj-muted)!important}
+
+/* ---------- MOBILE NAV v1 (2026-12-19) ----------
+ 1) sticky header works again: overflow-x:clip instead of hidden on html/body (hidden made body a scroll container)
+ 2) phone header = brand · search · menu; nav links, languages and theme move into the menu panel
+ 3) the menu panel opens with the five sections, contact, language and theme first; the site map follows */
+html:is(:root,#vj),html:is(:root,#vj) body{overflow-x:hidden;overflow-x:clip!important;overflow-y:visible!important}
+html:is(:root,#vj).vjn-lock,html:is(:root,#vj).vjn-lock body{overflow:hidden!important}
+.vjn-quick,.vjn-prefs,.vjn-maphead{display:none}
+.nav-toggle .vjn-burger{display:inline-grid;gap:4px;width:16px;vertical-align:middle}
+.nav-toggle .vjn-burger i{display:block;height:1.5px;background:currentColor}
+.nav-toggle .vjn-burger{margin-right:9px}
+html:is(:root,#vj) body.strict-template-v1 .site-header .nav .nav-toggle:has(.vjn-burger){font-family:var(--vj-sans)!important;letter-spacing:.16em!important;text-transform:uppercase!important;font-size:12px!important;padding:0 12px!important;height:36px!important;width:auto!important;line-height:34px!important;white-space:nowrap}
+@media (max-width:760px){
+  html:is(:root,#vj) body.strict-template-v1 .site-header{position:sticky!important;top:0!important;z-index:1000!important}
+  html:is(:root,#vj) body.vj-cinema-page .site-header{position:fixed!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;min-height:58px!important;height:58px!important;padding:0 14px!important;max-width:none!important;width:100%!important;margin:0!important;box-sizing:border-box!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .brand{flex:1 1 auto!important;min-width:0!important;gap:10px!important;order:1}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .brand-mark,html:is(:root,#vj) body.strict-template-v1 .site-header .brand-emblem{width:30px!important;height:30px!important;flex:0 0 30px!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .brand-copy{font-size:13px!important;letter-spacing:.12em!important;white-space:nowrap!important;line-height:1!important;overflow:visible!important;max-width:none!important;width:auto!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .brand-copy small{display:none!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header :is(.nav-links,.lang-switch,.theme-toggle){display:none!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav .vjn-open{order:2;width:44px!important;height:44px!important;padding:0!important;margin:0!important;justify-content:center!important;flex:0 0 44px!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav .vjn-open svg{width:19px!important;height:19px!important}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav .nav-toggle{order:3;display:inline-flex!important;align-items:center!important;gap:0!important;height:44px!important;width:auto!important;padding:0 14px!important;margin:0!important;font-family:var(--vj-sans)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.18em!important;text-transform:uppercase!important;line-height:1!important;flex:0 0 auto!important}
+
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav .nav-toggle:has(.vjn-burger){height:44px!important;line-height:42px!important;padding:0 14px!important}
+  /* panel: one scroll, full screen */
+  html:is(:root,#vj) body.strict-template-v1 .vjn-panel{width:100vw!important;border-left:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+  .vjn-results,.vjn-tree{overflow:visible!important;flex:none!important}
+  .vjn-head{position:sticky;top:0;z-index:2;background:var(--vjn-bg);padding:12px 14px 10px 18px!important}
+  .vjn-close{width:44px!important;height:44px!important}
+  .vjn-quick{display:block;padding:4px 18px 6px}
+  .vjn-quick a{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--vjn-line);color:var(--vjn-text)!important;text-decoration:none!important;font:500 22px/1.15 var(--vj-display,var(--science-sans,system-ui));letter-spacing:.01em}
+  .vjn-quick a::after{content:"→";font:400 18px/1 var(--vj-sans,system-ui);color:var(--vjn-muted)}
+  .vjn-quick a.is-active{color:var(--vjn-accent)!important}
+  .vjn-quick a.vjn-contact{margin-top:16px;justify-content:center;gap:12px;border:1px solid var(--vjn-accent);font:500 13px/1 var(--vj-sans,system-ui);letter-spacing:.2em;text-transform:uppercase;padding:16px}
+  .vjn-quick a.vjn-contact::after{color:var(--vjn-accent)}
+  .vjn-prefs{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 18px}
+  .vjn-langs{display:flex;gap:6px}
+  .vjn-langs a,.vjn-theme{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:44px;padding:0 12px;border:1px solid var(--vjn-line);color:var(--vjn-muted)!important;text-decoration:none!important;font:500 12px/1 var(--vj-sans,system-ui);letter-spacing:.16em;background:transparent;cursor:pointer}
+  .vjn-langs a.is-active{color:var(--vjn-text)!important;border-color:var(--vjn-accent)}
+  .vjn-theme{gap:8px;color:var(--vjn-text)!important;text-transform:uppercase}
+  .vjn-theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .vjn-maphead{display:block;margin:6px 0 0;padding:16px 18px 6px;border-top:1px solid var(--vjn-line);font:500 11px/1.3 var(--vj-sans,system-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--vjn-muted)}
+  .vjn-tree{border-top:0!important;padding-top:0!important}
+  .vjn-tree a{padding:11px 8px!important;font-size:15px!important}
+  .vjn-sec>summary{padding:15px 4px!important}
+  .vjn-here{padding-top:2px!important}
+
+  /* research tabs: visible edge fade */
+  html:is(:root,#vj) body.strict-template-v1 .research-subnav .container{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  html:is(:root,#vj) body.strict-template-v1 .research-subnav .container::-webkit-scrollbar{display:none}
+}
+@media (max-width:360px){
+  html:is(:root,#vj) body.strict-template-v1 .site-header .nav .nav-toggle .vjn-mlabel{display:none}
+  html:is(:root,#vj) body.strict-template-v1 .site-header .brand-copy{font-size:12px!important;letter-spacing:.08em!important}
+}

@@ -21,6 +21,12 @@
   var T = (window.VJ_TREE || {})[lang];
   if (!T) return;
   var UI = T.ui;
+  var M = {
+    en: { menu: 'Menu', map: 'All pages', light: 'Light', dark: 'Dark' },
+    uk: { menu: 'Меню', map: 'Усі сторінки', light: 'Світла', dark: 'Темна' },
+    de: { menu: 'Menü', map: 'Alle Seiten', light: 'Hell', dark: 'Dunkel' }
+  }[lang];
+  var PHONE = window.matchMedia('(max-width: 760px)');
 
   /* current page path relative to the language root */
   function currentPath() {
@@ -71,6 +77,32 @@
     }).join('');
   }
 
+  /* phone menu: five sections, contact, language and theme, taken from the page header */
+  function quickHTML() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.site-header .nav-links a'));
+    var contact = null;
+    T.s.forEach(function (sec) { sec.i.forEach(function (n) { if (n.u === 'contact.html') contact = n; }); });
+    var q = links.map(function (a) {
+      return '<a href="' + esc(a.getAttribute('href')) + '"' + (a.classList.contains('active') ? ' class="is-active" aria-current="true"' : '') + '>' + esc(a.textContent.trim()) + '</a>';
+    }).join('');
+    if (contact) q += '<a class="vjn-contact" href="' + esc(href(contact.u)) + '">' + esc(contact.t) + '</a>';
+    var langs = Array.prototype.slice.call(document.querySelectorAll('.site-header .lang-switch a')).map(function (a) {
+      var on = a.classList.contains('active') || a.hasAttribute('aria-current');
+      return '<a href="' + esc(a.getAttribute('href')) + '" hreflang="' + esc(a.getAttribute('hreflang') || '') + '" data-lang="' + esc(a.getAttribute('data-lang') || '') + '"' + (on ? ' class="is-active" aria-current="page"' : '') + '>' + esc(a.textContent.trim()) + '</a>';
+    }).join('');
+    return (q ? '<nav class="vjn-quick" aria-label="' + esc(M.menu) + '">' + q + '</nav>' : '') +
+      '<div class="vjn-prefs"><div class="vjn-langs">' + langs + '</div>' +
+      '<button type="button" class="vjn-theme"></button></div>';
+  }
+  function themeLabel() {
+    var b = panel && panel.querySelector('.vjn-theme');
+    if (!b) return;
+    var light = root.getAttribute('data-theme') === 'light';
+    b.innerHTML = light
+      ? '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' + esc(M.dark)
+      : '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' + esc(M.light);
+  }
+
   function build() {
     if (panel) return;
     panel = document.createElement('div');
@@ -81,12 +113,14 @@
     panel.innerHTML =
       '<div class="vjn-backdrop" data-close></div>' +
       '<div class="vjn-panel" role="dialog" aria-modal="true" aria-labelledby="vjn-title">' +
-        '<div class="vjn-head"><span id="vjn-title" class="vjn-title">' + esc(UI.title) + '</span>' +
+        '<div class="vjn-head"><span id="vjn-title" class="vjn-title">' + esc(PHONE.matches ? M.menu : UI.title) + '</span>' +
           '<button type="button" class="vjn-close" data-close aria-label="' + esc(UI.close) + '">✕</button></div>' +
+        quickHTML() +
         (here ? '<p class="vjn-here"><span>' + esc(UI.here) + ':</span> ' + here + '</p>' : '') +
         '<label class="vjn-search"><span class="vjn-sr">' + esc(UI.search) + '</span>' +
           '<input type="search" autocomplete="off" spellcheck="false" placeholder="' + esc(UI.search) + '"></label>' +
         '<div class="vjn-results" aria-live="polite"></div>' +
+        '<p class="vjn-maphead">' + esc(M.map) + '</p>' +
         '<nav class="vjn-tree" aria-label="' + esc(UI.title) + '">' + treeHTML() + '</nav>' +
         '<p class="vjn-hint">' + esc(UI.hint) + '</p>' +
       '</div>';
@@ -99,6 +133,21 @@
     var timer;
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 110); });
     input.addEventListener('focus', loadSearch);
+    themeLabel();
+    var tb = panel.querySelector('.vjn-theme');
+    if (tb) tb.addEventListener('click', function () {
+      var t = document.querySelector('.site-header .theme-toggle');
+      if (t) t.click();
+      else root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      themeLabel();
+    });
+    // language links go through the header switch, so the locale script remembers the choice
+    panel.querySelectorAll('.vjn-langs a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var orig = document.querySelector('.site-header .lang-switch a[data-lang="' + a.getAttribute('data-lang') + '"]');
+        if (orig) { e.preventDefault(); close(); orig.click(); }
+      });
+    });
   }
 
   function open(focusSearch) {
@@ -110,7 +159,8 @@
       panel.classList.add('is-open');
       if (focusSearch !== false) input.focus({ preventScroll: true });
       var cur = treeBox.querySelector('.is-here');
-      if (cur && !input.value) cur.scrollIntoView({ block: 'center' });
+      if (PHONE.matches) panel.querySelector('.vjn-panel').scrollTop = 0;
+      else if (cur && !input.value) cur.scrollIntoView({ block: 'center' });
     });
     document.querySelectorAll('.nav-toggle').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
   }
@@ -235,8 +285,12 @@
     }
     document.querySelectorAll('.nav-toggle').forEach(function (t) {
       t.setAttribute('aria-controls', 'vj-navigator');
-      t.setAttribute('aria-label', UI.open);
+      t.setAttribute('aria-label', M.menu);
+      if (!t.querySelector('.vjn-burger')) t.innerHTML = '<span class="vjn-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="vjn-mlabel">' + esc(M.menu) + '</span>';
     });
+    var tabs = document.querySelector('.research-subnav .container');
+    var act = tabs && tabs.querySelector('a.active');
+    if (tabs && act && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, act.offsetLeft - tabs.offsetLeft - 16);
   }
   // The ☰ button opens the navigator instead of the old five-link dropdown.
   document.addEventListener('click', function (e) {
