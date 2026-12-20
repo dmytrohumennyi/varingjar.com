@@ -11,7 +11,7 @@ Once a session is published its deck is frozen: the build refuses to change tick
 of an existing data file unless --force is given (never do that after the exam opened).
 See tools/exams/README.md.
 """
-import sys, json, random, re, html, pathlib, datetime
+import sys, json, random, re, html, pathlib, datetime, hashlib
 import markdown  # pip install markdown
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -106,9 +106,10 @@ def render_pages(sess, bank, data):
             h = h.replace('<table>', '<div class="table-scroll"><table>').replace('</table>', '</table></div>')
             panels[name.strip()] = h
         form = form_html(c['F'], sess.get('groups', [])).replace('__ID__', sess['id']).replace('__SRC__', f'{up}assets/data/exams/{sess["id"]}.json')
+        ver = hashlib.sha1((ROOT / 'assets/js/exam-client.js').read_bytes() + (ROOT / 'assets/js/exam-config.js').read_bytes()).hexdigest()[:10]
         i18n = json.dumps(c['F']['js'], ensure_ascii=False).replace('</', '<\\/')
         scripts = (f'<script type="application/json" id="exam-i18n">{i18n}</script>'
-                   f'<script src="{up}assets/js/exam-config.js"></script><script defer src="{up}assets/js/exam-client.js?v={data["generated"]}"></script>')
+                   f'<script src="{up}assets/js/exam-config.js?v={ver}"></script><script defer src="{up}assets/js/exam-client.js?v={ver}"></script>')
         panels['exam'] = panels['exam'].replace('<!-- TOOL -->', form)
         panels['tickets'] = panels['tickets'].replace('<!-- TICKETS -->', tickets_html(data['tickets'], c['T'], bank.get('lecture_url', '{n}'), pts, c))
         order = [('take-exam', 'exam'), ('rules', 'rules'), ('tickets', 'tickets')]
