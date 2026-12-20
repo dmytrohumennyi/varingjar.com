@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="de";var TARGETS={"en":"../../../teaching/embedded-software-engineering/lecture-19.html","uk":"../../../uk/teaching/embedded-software-engineering/lecture-19.html","de":"lecture-19.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Non-billable einstellen und die Innenseite eines Vorstellungsgesprächs — Væringjar II</title><meta content="Batterie und Akku, die Kündigungsfrist als Spiegel des Kundenvertrags, wie eine Non-billable-Stelle entsteht, die Stellenkarte, ein Workflow zwischen Zeit und Geld, wer zuerst den Preis nennt – und eine Live-Simulation eines technischen Interviews mit Interviewleitfaden." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-19.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-19.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-19.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-19.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-19.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Non-billable einstellen und die Innenseite eines Vorstellungsgesprächs" property="og:title"/><meta content="Batterie und Akku, die Kündigungsfrist als Spiegel des Kundenvertrags, wie eine Non-billable-Stelle entsteht, die Stellenkarte, ein Workflow zwischen Zeit und Geld, wer zuerst den Preis nennt – und eine Live-Simulation eines technischen Interviews mit Interviewleitfaden." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-19.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Non-billable einstellen und die Innenseite eines Vorstellungsgesprächs" name="twitter:title"/><meta content="Batterie und Akku, die Kündigungsfrist als Spiegel des Kundenvertrags, wie eine Non-billable-Stelle entsteht, die Stellenkarte, ein Workflow zwischen Zeit und Geld, wer zuerst den Preis nennt – und eine Live-Simulation eines technischen Interviews mit Interviewleitfaden." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261219-mnav1" rel="stylesheet"/>
+</head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../idea.html">Idee</a><a href="../../research.html">Ergebnisse</a><a class="active" href="index.html">Lehre</a><a href="../../collaboration.html">Mitwirken</a><a href="../../about.html">Autor</a></div>
+<div aria-label="Language" class="lang-switch"><a data-lang="en" href="../../../teaching/embedded-software-engineering/lecture-19.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../../../uk/teaching/embedded-software-engineering/lecture-19.html?lang=uk" hreflang="uk" lang="uk">UA</a><a aria-current="page" class="active" data-lang="de" href="lecture-19.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Lehre / Einheit 19 · 08.12.2026</div><h1>Non-billable einstellen und die Innenseite eines Vorstellungsgesprächs</h1><p class="lead reader-lead">Batterie und Akku, die Kündigungsfrist als Spiegel des Kundenvertrags, wie eine Non-billable-Stelle entsteht, die Stellenkarte, ein Workflow zwischen Zeit und Geld, wer zuerst den Preis nennt – und eine Live-Simulation eines technischen Interviews mit Interviewleitfaden.</p><div class="reader-badges"><span>08.12.2026</span><span>Einheit 19 / 19</span><span>01:33:32</span><span>Vorlesung mit Simulation</span></div><div class="hero-actions"><a class="btn btn-ghost" href="index.html">Kursübersicht →</a><a class="btn btn-ghost" href="#simulation">Interview-Simulation ↓</a><a class="btn btn-primary" href="#full-notes">Vollständige Notizen ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / MODUL 05 · REQUIREMENTS &amp; ARCHITECTURE / 19 · 08.12.2026</div><div class="course-context-nav"><a class="previous" href="lecture-18.html">Vorherige · 18</a><span class="current">19</span><span class="next">Prüfungsphase (Prognose)</span></div></div></section><section class="reader-section"><div class="container"><div class="eyebrow">Kurschronologie</div><h2>Ingenieurnotizen</h2><p class="reader-intro">Batterie und Akku, die Kündigungsfrist als Spiegel des Kundenvertrags, wie eine Non-billable-Stelle entsteht, die Stellenkarte, ein Workflow zwischen Zeit und Geld, wer zuerst den Preis nennt – und eine Live-Simulation eines technischen Interviews mit Interviewleitfaden.</p><div class="reader-grid"><article class="reader-card"><span class="reader-num">01</span><h3>Batterie und Akku</h3></article><article class="reader-card"><span class="reader-num">02</span><h3>Frist und Stellenkarte</h3></article><article class="reader-card"><span class="reader-num">03</span><h3>Workflow und Geld</h3></article><article class="reader-card"><span class="reader-num">04</span><h3>Interview-Simulation</h3></article></div></div></section><section class="full-lecture-notes" id="full-notes"><div class="container lecture-notes-shell"><div class="eyebrow">Vollständige Unterrichtsnotizen</div><h2>Vollständige Unterrichtsnotizen</h2><p class="lecture-notes-intro">Vollständige deutschsprachige Fachmitschrift auf Grundlage des ukrainischen Transkripts und der Videoaufzeichnung vom 8. Dezember. Zwei Ausschnitte stammen aus dem Interviewleitfaden des Dozenten; die übrigen Diagramme, der Rechner und die Filter-Demo sind redaktionell. Der freiwillige Student wird nicht genannt.</p><div class="lecture-notes-source"><a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-notes/R19-2026-12-08.md">Ukrainische Originalnotizen →</a> <a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-transcripts/2026-12-08.md">Ukrainisches Rohtranskript →</a></div><article class="lecture-article lecture-notes-content" lang="de"><h1>Einheit 19. Non-billable einstellen und die Innenseite eines Vorstellungsgesprächs: Batterie und Akku, Kündigungsfrist, Stellenkarte, Geld und eine Live-Simulation</h1>
+<blockquote>
+<p><strong>8. Dezember 2026 · Vorlesung mit Simulation · 1 Std. 29 Min.</strong> Erstellt auf Grundlage des automatischen ukrainischen Transkripts und der Videoaufzeichnung <code>IgorSikorskyKPI_L14_08122026.mp4</code>. Den größten Teil der Einheit sprach der Dozent ohne Bildschirmfreigabe; während der Interview-Simulation zeigte er seinen eigenen Leitfaden für technische Interviews – zwei Ausschnitte daraus finden sich unten. Alle übrigen Diagramme, der Rechner und der interaktive Filter stammen <strong>von der Redaktion</strong>: Sie ordnen das Gesagte, geben aber keine Folien wieder. Dies ist eine redigierte Fachmitschrift, kein Wortprotokoll; offensichtliche Erkennungsfehler wurden korrigiert (etwa „UAB“ → UAV, „IP“ → PID, „L2G“ → LQG, „DNCC“ → GNSS). Der freiwillige Student in der Simulation wird nicht genannt, persönliche Mitteilungen am Ende der Einheit werden nicht veröffentlicht. Unternehmenserfahrungen sind <strong>eigene Praxis des Dozenten</strong>. Redaktionelle Ergänzungen sind gesondert gekennzeichnet.</p>
+</blockquote>
+<h2>0. Organisatorisches</h2>
+<ul>
+<li>Vor einer Woche (<a href="lecture-18.html">Einheit 18</a>) ging es um das klassische Modell – <strong>billable</strong> Einstellung, eine Person für ein Kundenprojekt. Heute folgt die andere Hälfte: <strong>non-billable</strong>, die Kosten für Recruiting und Geschäftsentwicklung und die Innenseite eines Vorstellungsgesprächs.</li>
+<li>Während der Einheit wurde in Kyjiw Luftalarm der <strong>gelben Stufe</strong> ausgerufen. Der Dozent erinnerte: Bei Gefahr die Verbindung trennen und einen sicheren Ort aufsuchen; Mitschrift und Video folgen.</li>
+</ul>
+<h2>1. Batterie und Akku</h2>
+<p>Ein Dienstleistungsunternehmen verkauft <strong>menschliche Zeit</strong>. Zeit ist eine Ressource, die Ressource kostet Geld, und wir stellen dem Kunden die geleisteten Stunden in Rechnung. Daraus ergeben sich zwei Arten, im Unternehmen zu sein.</p>
+<p><strong>Billable</strong> – eine Person, deren Leistung wir einem Drittunternehmen in Rechnung stellen. Das Arbeitsmodell spielt keine Rolle:</p>
+<ul>
+<li><strong>Vollzeit</strong> – vereinbarter Satz pro Stunde, Tag, Woche oder Monat, mindestens ein 8-Stunden-Tag; Überstunden, Wochenenden und Feiertage werden gesondert vergütet;</li>
+<li><strong>Teilzeit</strong> – Abrechnung nach Stunden und ein ungeregelter Zeitplan. Teilzeit heißt nicht immer „weniger“: Ein Ingenieur im Team des Dozenten ist in Teilzeit, arbeitet aber während eines halbjährigen Releases einen Monat lang 20 Stunden am Tag.</li>
+</ul>
+<p><strong>Non-billable</strong> – eine Person erbringt eine Leistung, wir bezahlen sie, stellen diese Zeit aber <strong>keinem Kunden in Rechnung</strong> und erwarten keine schnelle Rendite. Es ist eine Investition in ein langfristiges strategisches Ziel. Zum Non-billable-Bereich gehört meist das Rückgrat des Unternehmens:</p>
+<ul>
+<li>das C-Level – CEO, CIO, CFO, CTO: Sie sind im Kern das Unternehmen;</li>
+<li>Direktoren und viele Manager – sie hängen an internen Budgets;</li>
+<li>Kompetenzbüros (Software Office, Technical Office u. Ä.): Solution-, System-, Software- und Hardware-Architekten;</li>
+<li>Marketing und Vertrieb.</li>
+</ul>
+<p>Der Dozent nennt sie die <strong>Offiziere</strong> des Unternehmens: Sie bauen interne Prozesse und sichern das Wachstum. Billable sind überwiegend die Ingenieur- und Managementkräfte, deren Leistung nach außen verkauft wird.</p>
+<p><strong>Die Metapher, die alles erklärt.</strong> Für das Unternehmen ist ein Billable-Ingenieur eine <strong>Batterie</strong>: in die Uhr eingesetzt, Ladung abgegeben, weggeworfen. Das klingt hart, aber die Wahrheit ist meistens hart: Wer billable einstellt, sieht die Person als <strong>Funktion</strong>, die Umsatz erzeugt – viele ihrer Eigenschaften sind egal, solange der Umsatz kommt. Unternehmen versuchen, den Schlag abzufedern, und suchen ein anderes Projekt, aber Geschäft ist Geschäft: Eine erschöpfte Ressource wird nicht gehalten.</p>
+<p>Non-billable ist ein <strong>Akku</strong>. Die Person entlädt sich bei der Arbeit, die Führungskraft gibt ihr Raum zum Aufladen – und weiter geht’s. Ist der Lade- und Entladezyklus ausgewogen (in Skandinavien sagt man <strong>lagom</strong>), kann jemand jahre- oder jahrzehntelang bleiben und untrennbar zum Unternehmen gehören.</p>
+<p>Daraus folgt eine unterschiedliche Gewichtung im Gespräch:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Billable</th>
+<th>Non-billable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metapher</td>
+<td>Batterie</td>
+<td>Akku</td>
+</tr>
+<tr>
+<td>Was wir suchen</td>
+<td>Eine Funktion, die Umsatz erzeugt</td>
+<td>Eine Person, die Prozesse trägt oder schafft</td>
+</tr>
+<tr>
+<td>Hard / Soft im Gespräch</td>
+<td>≈ 70 / 30</td>
+<td>≈ 60 / 40, bis 50 / 50</td>
+</tr>
+<tr>
+<td>Horizont</td>
+<td>Projektdauer</td>
+<td>Jahre, Jahrzehnte</td>
+</tr>
+<tr>
+<td>Auswahl</td>
+<td>Klassisch, einige Stufen</td>
+<td>Komplexer, mehr Phasen</td>
+</tr>
+<tr>
+<td>Wenn die Person „leer“ ist</td>
+<td>Freistellung</td>
+<td>Erholung und neuer Zyklus</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-battery-accumulator.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-battery-accumulator.svg" alt="Links: Die Ladung eines Billable-Ingenieurs sinkt bis zum Projektende linear, danach wird die Person freigestellt. Rechts: Die Ladung einer Non-billable-Person sinkt und erholt sich über Jahre in Zyklen. Unten: Gewichtung von Hard und Soft Skills – 70/30 für billable, 60/40 bis 50/50 für non-billable" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.1. Batterie und Akku: zwei Modelle der Einbindung und unterschiedliche Gewichtung von Hard und Soft Skills. Redaktionelles Diagramm nach den Erklärungen des Dozenten (Beschriftung englisch).</figcaption></figure>
+
+<blockquote>
+<p><strong>Redaktionelle Anmerkung.</strong> <strong>Lagom</strong> (schwedisch) bedeutet „genau richtig“ – weder zu viel noch zu wenig. Im Arbeitskontext beschreibt es das Gleichgewicht von Belastung und Erholung.</p>
+</blockquote>
+<h2>2. Kündigungsfrist: ein Spiegel des Kundenvertrags</h2>
+<p>Beim Einstellen gibt es eine <strong>Probezeit</strong> und eine <strong>Kündigungsfrist</strong> (Notice) – wie lange vorher Sie dem Unternehmen kündigen und wie lange vorher es Ihnen kündigt.</p>
+<p><strong>Billable.</strong> Die Frist des Ingenieurs wird buchstäblich <strong>aus dem Kundenvertrag kopiert</strong>. Haben wir dem Kunden zugesagt, zwei Monate vor Austausch oder Abzug eines Ingenieurs zu informieren, verlangen wir genau diese zwei Monate vom Ingenieur. Der Grund ist Geld – in beide Richtungen:</p>
+<ul>
+<li>ist die Frist des Ingenieurs <strong>länger</strong> als die des Kunden, zahlen wir die Differenz;</li>
+<li>ist sie <strong>kürzer</strong>, verletzen wir den Vertrag, und der Kunde verhängt Vertragsstrafen.</li>
+</ul>
+<p>Es gibt eine Abmilderung: Hat der Kunde nichts dagegen, den Ingenieur früher gehen zu lassen, tun wir das auch.</p>
+<p>Die Gegenseite ist die Frist des Unternehmens gegenüber dem Ingenieur. Auch sie stammt aus dem Vertrag: Muss der Kunde uns etwa einen Monat vorher informieren, kommt dieser Monat in den Vertrag mit dem Ingenieur. Daher die <strong>Asymmetrie</strong>: zwei Monate von Ihnen, ein Monat vom Unternehmen.</p>
+<blockquote>
+<p><strong>Rat an Kandidaten.</strong> Sehen Sie in dieser Asymmetrie keine List des Unternehmens. Sie ist das Ergebnis langer Verhandlungen mit dem Kunden – das, was sich herausholen ließ. <strong>Rat an Interviewer:</strong> Nehmen Sie sich zwei Minuten und erklären Sie, woher die Fristen kommen. Niemand soll denken, das Unternehmen sei gerissen.</p>
+</blockquote>
+<p><strong>Non-billable.</strong> Es gibt keinen Dritten: nur die Person und das Unternehmen. Die Frist bestimmen <strong>interne Regeln</strong> – ein sich ständig änderndes Regelwerk. Typische Werte, die der Dozent nannte:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Frist seitens der Person</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direktor</td>
+<td>≈ ein halbes Jahr</td>
+</tr>
+<tr>
+<td>C-Level (CIO, CTO, CFO)</td>
+<td>sechs bis neun Monate</td>
+</tr>
+<tr>
+<td>Engineering Management</td>
+<td>drei bis vier Monate</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Logik des Unternehmens ist einfach: <strong>von der Person möglichst lang</strong> (Zeit für Ersatz), <strong>zur Person möglichst kurz</strong>. Eine lange Frist auf Unternehmensseite bedeutet: Die Person wird bezahlt, sucht aber schon und gibt der alten Stelle immer weniger.</p>
+<p><strong>Das persönliche Rezept des Dozenten.</strong> Die internen Regeln eines Unternehmens, dem Sie noch nicht einmal angehören, sind ein schwaches Argument. Nach eigenen Worten ignoriert er solche Regeln sein Leben lang – beim Einstellen wie bei der Arbeit – und richtet sich nur nach den Bedürfnissen des Projekts und, wo möglich, nach den eigenen. Er rät nicht, es ihm gleichzutun, erklärt aber die Logik: Interne Prozesse sind dynamisch – warum nicht selbst Auslöser ihrer Änderung sein? Schätzt das Unternehmen Sie und sind Sie nicht in finanzieller Not, können Sie <strong>sanft, aber beharrlich</strong> auf Ihren Kernforderungen bestehen, auch bei der Frist. Das Unternehmen nimmt das positiv auf: Wer seine eigenen Interessen verteidigen kann, verteidigt auch die des Unternehmens.</p>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-notice-mirror.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-notice-mirror.svg" alt="Oben: Kunde, Unternehmen und Ingenieur. Das Unternehmen informiert den Kunden zwei Monate vorher, der Kunde das Unternehmen einen Monat vorher; dieselben Zahlen gehen in den Vertrag mit dem Ingenieur: Ingenieur zwei Monate, Unternehmen einen. Unten: Bei Non-billable legen interne Regeln die Frist fest – Direktor etwa sechs Monate, C-Level sechs bis neun, Engineering Management drei bis vier – und sie sind verhandelbar" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.2. Die Billable-Frist spiegelt den Kundenvertrag; die Non-billable-Frist stammt aus internen Regeln und ist verhandelbar. Redaktionelles Diagramm (Beschriftung englisch).</figcaption></figure>
+
+<h2>3. Wie eine Non-billable-Stelle entsteht</h2>
+<p>Der Dozent spielte eine typische Geschichte durch.</p>
+<p>Eine Einheit hat, sagen wir, <strong>20 Projekte</strong>. Einige führt der Direktor, die übrigen Manager, die direkt an ihn berichten. Sie rudern gemeinsam, kräftig, und das Schiff fährt. Dann werden es mehr Projekte, die Komplexität wächst, und im regelmäßigen Meeting merkt der Direktor: <strong>Das Team bricht ein</strong>. Großartige, starke Leute, die verzweifelt rudern – aber sich verschleißen. Menschen sind nicht aus Eisen. Tut man nichts, beginnen die Pannen.</p>
+<p>Was der Direktor tun kann:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Was passiert</th>
+<th>Warum es schlecht ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Selbst ein Projekt übernehmen</strong></td>
+<td>Entlastet den erschöpftesten Manager</td>
+<td>Der Direktor wird zum Feuerwehrmann und entwickelt kein Geschäft mehr</td>
+</tr>
+<tr>
+<td><strong>B. Einen Interimsmanager leihen</strong></td>
+<td>Hat das Unternehmen ein Büro mit Managerpool, lässt sich einer ausleihen</td>
+<td>Nicht „unser“ Manager, wird zurückgeholt; ein Teil der Kosten läuft am Budget des Direktors vorbei – nach oben oder in dieses Büro</td>
+</tr>
+<tr>
+<td><strong>C. Eine Stelle ausschreiben</strong></td>
+<td>Associate Manager oder ein weiterer Manager</td>
+<td>Langsamer, aber dauerhaft</td>
+</tr>
+</tbody>
+</table></div>
+<p>Warum Option B nur vorübergehend ist, erklärt das Geld. Jeder Direktor hat <strong>sein Budget</strong> – was er bei Kunden verdient. Ein Teil geht nach oben, ein Teil bleibt: eine finanzielle Pyramide, die es in jedem Unternehmen gibt. Ein geliehener Manager knabbert dieses Budget an. Als Übergang in Ordnung, als Dauerlösung nicht. Also schreibt ein kompetenter Direktor (oder der Manager, der „bis zum Grund gerudert“ ist) eine Stelle aus.</p>
+<h2>4. Die Stellenkarte: was alle sehen und was nur HR sieht</h2>
+<p>Wo die Stelle angelegt wird, hängt von der Reife des Unternehmens ab: anfangs eine <strong>Excel-Tabelle</strong> mit den wichtigsten Kriterien; in stärkeren Unternehmen <strong>Greenhouse</strong>, eine typische Umgebung für die Bewerberbearbeitung; oder einfach ein <strong>Ticket im internen Jira</strong> an das Hiring-Management. Alles funktioniert.</p>
+<p><strong>Der öffentliche Teil</strong> – was auf der Unternehmensseite, bei LinkedIn und Djinni erscheint:</p>
+<ol>
+<li><strong>Titel</strong> – kurz und präzise: „Engineering Manager, Embedded“ oder „Engineering Manager, Military Aerospace“.</li>
+<li><strong>Ein Absatz</strong> – wer die Person ist und was erwartet wird. Kurz halten: In der Technik mag niemand lange Texte und „Dichtung“. Etwa: 8+ Jahre Erfahrung, angewandtes Wissen in Aerodynamik, Hardware Engineering, hardwarenaher Software (C/C++, Rust), Python-Skripting, KI-gestützter Entwicklung und Tests. Dann <strong>wozu</strong>: Teamerweiterung oder Ersatz, und <strong>für welches Projekt</strong>: ukrainisch oder ausländisch, intern oder für einen Kunden, wie viele Ingenieure.</li>
+<li><strong>Anforderungen</strong> – wiederholen teils den Absatz, aber als einzelne Punkte: Berufsjahre, technisches Studium, praktische Erfahrung (Windows, C++, Simulink, MATLAB, Hardwareentwicklung, Altium, Grundlagen des Maschinenbaus, SolidWorks).</li>
+<li><strong>Aufgaben</strong> – der größte Block, etwa zwei Absätze: Team führen, Release sicherstellen, mit dem Kunden kommunizieren, Scrum-Routine leiten, mit dem Marketing zusammenarbeiten, eventuell einen neuen Geschäftsbereich aufbauen.</li>
+</ol>
+<p><strong>Der interne Teil</strong> – wird nie veröffentlicht:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Beispiel aus der Vorlesung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grund</td>
+<td>Ersatz / Teamerweiterung / neues Geschäft – ein Häkchen von dreien</td>
+</tr>
+<tr>
+<td>Gehaltsspanne</td>
+<td>4,5 bis 8,5 Tsd. € – HR beginnt unten, „und dann sehen wir weiter“</td>
+</tr>
+<tr>
+<td>Schnelligkeitsbonus</td>
+<td>Häkchen und Betrag: z. B. 2 Tsd. € ab dem ersten Tag bei schnellem Start und Onboarding</td>
+</tr>
+<tr>
+<td>Projektkategorie</td>
+<td>A, B, C, D, E nach Geschäftskritikalität: A – superkritisch, E – „ganz unten“. Zeigt HR, wie stark der Kandidat sein muss</td>
+</tr>
+<tr>
+<td>10 einfache Fragen</td>
+<td>Mit Antwortoptionen, damit HR sie im ersten Gespräch stellen kann</td>
+</tr>
+<tr>
+<td>Bewerber-Workflow</td>
+<td>Die Stufen, die die Person durchläuft (Abschnitt 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zu den 10 Fragen.</strong> HR muss die Antwort notieren können, ohne die Technik zu verstehen. Beispiele des Dozenten: „Wie viele Lagen hatte die größte Leiterplatte, die Sie geroutet haben?“ – „Vierzehn.“ „Haben Sie akustische Pfade in Schaltplan und Layout verlegt?“ – „Ja“ oder „nein“. Details interessieren in dieser Phase nicht: Ja/Nein oder eine Zahl.</p>
+<h2 id="workflow">5. Workflow: eine Pipeline, die Sie selbst konfigurieren</h2>
+<p>Wer die Stelle eröffnet, <strong>legt fest, wie die HR-Abteilung den Kandidaten bearbeitet</strong>.</p>
+<p><strong>Stufe 1 – Screening.</strong> HR erreicht den Kandidaten (laut Dozent „sehr, sehr mühsam“), sorgt für das erste Gespräch und klärt zweierlei: Ist die Stelle für den Kandidaten interessant – und ist er für uns interessant? Ergebnis sind unter anderem die Antworten auf die 10 Fragen.</p>
+<p><strong>Stufe 2 – Zusammenfassung für den Manager (optional).</strong> Man kann einstellen, dass HR immer einen Screening-Bericht mit Empfehlung schickt. Heute erledigt das ein KI-Assistent mühelos – besonders mit Ihren eigenen Kriterien. Der Dozent verlangt von der KI keine Entscheidung: Er braucht eine knappe Annotation des Gesprächs zwischen HR und Kandidat. Das genügt, um zu entscheiden, ob er Zeit für den Lebenslauf aufwendet. „Das Leben frisst mich auf“, sagt er, „ich kann nicht jeden Lebenslauf lesen.“ Gelesen werden nur vielversprechende, dann folgt die Suche nach Auffälligkeiten (siehe <a href="lecture-18.html">Einheit 18</a>). Keine Auffälligkeiten – Häkchen in Greenhouse: weiter.</p>
+<p><strong>Ab Stufe 3 – konfigurierbar.</strong></p>
+<ul>
+<li><strong>Technisches Interview (TI)</strong> – wenn Sie kein technischer Experte sind oder Arbeit abgeben wollen. Der Interviewer ist <strong>gleich- oder höherrangig</strong> als die angestrebte Stufe: Einen Senior-C++-Ingenieur interviewt ein Lead, ein Architekt oder mindestens ein Senior, nie ein Mid-Level. Am Ende füllt der Experte ein Formular aus: Empfehlungen, Risiken, Stärken und Schwächen mit Kommentaren. Die Unternehmen, deren Prozesse der Dozent kennt, sind bei KI noch vorsichtig und bestehen darauf, dass der Experte das Fazit selbst schreibt.</li>
+<li><strong>Mehrere TIs</strong> – wenn mehrere Kompetenzen zu prüfen sind: eines zu C++, ein anderes zu Simulink/MATLAB. Technische Experten <strong>teilen sich ungern ein Gespräch</strong>: Zwei Architekten in einem Meeting „stoßen sich mit den Ellbogen“.</li>
+<li><strong>Gespräch mit dem Manager</strong> – Manager dagegen arbeiten gut zusammen. Stellen Sie etwa einen Associate Manager ein, gehört Ihr Team zu Ihrem Direktor, also kann er dazukommen: Linienmanager und Direktor in einem Termin.</li>
+<li><strong>Kunde</strong> – selten, aber möglich: „Mit dieser Person spreche ich jeden Tag.“</li>
+</ul>
+<p><strong>Die Reihenfolge Manager ↔ Experte ist eine Wahl zwischen Zeit und Geld.</strong> Kommt das TI zuerst, fallen manche Kandidaten heraus, und weniger erreichen Sie – Sie sparen <strong>Ihre Zeit</strong>. Geht das Honorar des Experten zulasten Ihres Projekts, lohnt es sich, selbst zuerst zu filtern: Weniger Kandidaten erreichen den Experten – Sie sparen <strong>Geld</strong>. Was ist gerade weniger schmerzhaft zu verlieren, Zeit oder Geld? Danach konfigurieren Sie den Workflow.</p>
+<div class="funnel-calc" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Wer filtert zuerst: Manager oder Experte?</strong> (Beispielzahlen; Berechnung im Browser, nichts wird gesendet)</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label style="display:flex;flex-direction:column;justify-content:space-between">Kandidaten im Interview<input id="fn-n" type="number" min="0" step="1" value="10" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Interviewdauer, Std.<input id="fn-h" type="number" min="0" step="0.25" value="1.5" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Stunde Manager, €<input id="fn-cm" type="number" min="0" step="5" value="40" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Stunde Experte, €<input id="fn-ce" type="number" min="0" step="5" value="60" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Bestehen nach Manager, %<input id="fn-pm" type="number" min="0" step="5" value="40" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Bestehen nach Experte, %<input id="fn-pe" type="number" min="0" step="5" value="50" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label></div><div id="fn-out" aria-live="polite"></div></div><script>(function(){var f=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});var T={"hr":"Std.","order":"Reihenfolge","mh":"Stunden Manager","eh":"Stunden Experte","cost":"Kosten","a":"A · Manager zuerst","b":"B · Experte zuerst","va":"A ist um {x} € günstiger.","vb":"B ist um {x} € günstiger.","eq":"Beide Reihenfolgen kosten gleich viel.","saves":"B spart dem Manager {y} Std.","fin":"Finalisten in jedem Fall: {z}."};function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)?x:0;}function u(){var n=v('fn-n'),h=v('fn-h'),cm=v('fn-cm'),ce=v('fn-ce'),pm=Math.min(v('fn-pm'),100)/100,pe=Math.min(v('fn-pe'),100)/100;var aM=n*h,aE=n*pm*h,bE=n*h,bM=n*pe*h;var aC=aM*cm+aE*ce,bC=bM*cm+bE*ce;var row=function(name,m,e,c){return '<tr><td>'+name+'</td><td>'+f.format(m)+' '+T.hr+'</td><td>'+f.format(e)+' '+T.hr+'</td><td><strong>'+f.format(c)+' €</strong></td></tr>';};var verdict=aC<bC?T.va.replace('{x}',f.format(bC-aC)):(bC<aC?T.vb.replace('{x}',f.format(aC-bC)):T.eq);document.getElementById('fn-out').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+T.order+'</th><th>'+T.mh+'</th><th>'+T.eh+'</th><th>'+T.cost+'</th></tr></thead><tbody>'+row(T.a,aM,aE,aC)+row(T.b,bM,bE,bC)+'</tbody></table></div><p style="margin-bottom:0">'+verdict+' '+T.saves.replace('{y}',f.format(aM-bM))+' '+T.fin.replace('{z}',f.format(n*pm*pe))+'</p>';}['fn-n','fn-h','fn-cm','fn-ce','fn-pm','fn-pe'].forEach(function(i){document.getElementById(i).addEventListener('input',u);});u();})();</script>
+
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-nonbillable-workflow.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-nonbillable-workflow.svg" alt="Auslöser – ein überlastetes Team; drei Optionen: Direktor übernimmt ein Projekt, Interimsmanager, Stelle ausschreiben. Die Stellenkarte mit öffentlichem und internem Teil. Dann die Stufen: Screening, Manager-Review, technische Interviews, Managergespräche, Kunde (optionale Stufen gestrichelt); die Reihenfolge von technischem und Managergespräch tauscht Zeit gegen Geld; am Ende Angebot oder Absage mit Begründung" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.3. Vom überlasteten Team zum Angebot: wie eine Non-billable-Stelle entsteht und bearbeitet wird. Redaktionelles Diagramm (Beschriftung englisch).</figcaption></figure>
+
+<p><strong>Sind fünf Stufen zu viel?</strong> Screening, TI, noch ein TI, Manager – schon vier. Dazu der Kunde – fünf. Nicht jeder will das durchstehen. Versteht man aber, dass es um <strong>non-billable</strong> geht – Jahre, sogar Jahrzehnte im Unternehmen, mit wechselnden Projekten und nicht nur technischer, sondern auch Management-, Marketing- und Vertriebsbeteiligung –, lohnt sich die Geduld.</p>
+<blockquote>
+<p><strong>Aus der Praxis des Dozenten.</strong> In seinem aktuellen Unternehmen gab es <strong>sieben Interviewstufen</strong>. Nach der dritten ging er nach eigenen Worten nur noch aus sportlichem Interesse hin – wie wird das enden? Es endete damit, dass er seit fünf Jahren dort arbeitet und es ihm gefällt: vielfältige, dynamische Aufgaben, gute Linienmanager und recht viel Entscheidungsfreiheit.</p>
+</blockquote>
+<h2>6. Geld: Wer zuerst den Preis nennt</h2>
+<p><strong>Die Gehaltsspanne steht im internen Teil der Stelle</strong> – sie in der Anzeige zu veröffentlichen, findet der Dozent seltsam. Die alte Basarregel: <strong>Wer zuerst den Preis nennt, hat verloren.</strong> Ob Ziege, Auto oder Sack Kartoffeln – die Regeln sind dieselben. Und dann öffnet man eine Stelle, und die Spanne steht gleich da. „Leute, gebt ihr sofort auf?“</p>
+<p>Schon im Screening fragt die Recruiterin, die die Spanne kennt, nach Ihren Erwartungen. Mögliche Antworten:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Was der Kandidat sagt</th>
+<th>Wie das Unternehmen es liest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Ich erwarte so viel“</td>
+<td>Direkt; Risiko, weniger zu nennen, als man bekäme</td>
+</tr>
+<tr>
+<td>„Aktuell bekomme ich 6“</td>
+<td>Klüger und nützlicher: HR versteht, dass die Person nicht unter ~8 wechselt (Beispiel)</td>
+</tr>
+<tr>
+<td>„Weiß ich noch nicht, lassen Sie uns reden“</td>
+<td>Ebenfalls eine gute Antwort</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Warum das Unternehmen es früh wissen will.</strong> Will die Person 8 und Sie können 5 zahlen, sagt sie ab – nachdem Sie Ihre Zeit, die des Experten und die von HR investiert haben. Alles Geld. Holen Sie sich also früh wenigstens eine grobe Schätzung.</p>
+<p><strong>Es geht auch umgekehrt.</strong> Die Spanne ist 4–7, und der Kandidat sagt: „Ich will zwei.“ Schauen Sie, wer das ist. Manchmal ist es ein unglaublich starker Mensch, der jahrelang in einem postsowjetischen Betrieb oder an einer Universität saß, enorm viel weiß, aber die Marktpreise nicht kennt. Dann eine noble Geste: „Will zwei – geben wir zweieinhalb.“ Das vergisst die Person ihr Leben lang nicht, auch nach zehn Jobwechseln. Oder die Person schätzt sich realistisch ein, und zwei ist ihr Maximum. Die Stelle muss zu den Erwartungen passen und die Erwartungen zur Stelle.</p>
+<p><strong>Das Angebot ist der Moment, in dem die Zahl fällt.</strong> Sind alle Stufen durch, schickt HR dem Manager eine Freigabe-Mail: Hier ist der Kandidat, wir können einen Start etwa am 28.02. anbieten. Hat der Kandidat nie Erwartungen genannt, bieten wir das untere Ende der Spanne. Hat er bei 4–7 die 6 genannt, bieten wir ehrlich 6. Man kann etwas weniger versuchen, aber der Dozent tut das nicht.</p>
+<p><strong>Der Kandidat lehnt ab – „zu wenig“.</strong> Dann muss er eine Zahl nennen: „Ich will 6,5.“ Sie öffnen wieder die Notizen – Ihre und die der Experten – und entscheiden, ob er es wert ist. Wenn ja: Angebot neu schreiben.</p>
+<blockquote>
+<p><strong>Aus der Praxis des Dozenten.</strong> Ein Ingenieur verlangte <strong>mehr als das obere Ende</strong> der Spanne – und wurde eingestellt. Er legte sich ins Zeug wie verrückt: wurde Lead, bekam eine Gehaltserhöhung, dem Kunden wurde mehr berechnet, die Marge war sehr ordentlich. Dank seiner Arbeit wurden zusätzliche Stellen eröffnet und ein Team aufgebaut – der Gesamt-ROI des Unternehmens stieg deutlich. Moral: Spüren Sie, dass jemand wirklich stark ist, und liegt die Summe (fast) in der Spanne, geben Sie sie. Eine Zeit lang ist die Marge geringer, auf Jahressicht kann es Gewinn werden.</p>
+</blockquote>
+<p><strong>Woher das Geld für Non-billable kommt.</strong> Es wird keinem Kunden berechnet, also stammt es aus einer von zwei Quellen:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Quelle</th>
+<th>Wie der Betrag entsteht</th>
+<th>Was Kandidaten tun sollten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Budget der Einheit</strong> (quartalsweise)</td>
+<td>Der Direktor fragt den HR-Lead nach dem Marktmedian, etwa für einen Senior Engineering Manager: „Median 8, Spanne 7–10“ – und setzt seine eigene Spanne, z. B. 6–8</td>
+<td>Innerhalb der Spanne verhandeln</td>
+</tr>
+<tr>
+<td><strong>Strategic Group</strong> – die Eigentümer (neuer Geschäftsbereich)</td>
+<td>Nennen nur eine Obergrenze, etwa „bis 20K im Monat“ – sie wird selten überschritten</td>
+<td>Die Stelle zeigt trotzdem „den Median“. Ist die Rolle Programmmanager oder Solution-Architekt für ein neues Geschäft, <strong>scheuen Sie sich nicht, ein ordentliches Gehalt zu verlangen</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mit der Frist ist es genauso.</strong> Bei billable ist sie nicht änderbar: Sie stammt aus dem Kundenvertrag. Annehmen – oder es ist nicht Ihr Kunde bzw. Ihr Unternehmen. Bei non-billable: bitte kommunizieren und verhandeln.</p>
+<blockquote>
+<p><strong>Redaktionelle Anmerkung 1 – die EU ändert die Spielregeln.</strong> Die Richtlinie (EU) 2023/970 zur Entgelttransparenz (Artikel 5) verpflichtet Arbeitgeber, Bewerbern das Einstiegsentgelt oder dessen Spanne mitzuteilen – in der Stellenanzeige oder vor dem Gespräch – und <strong>verbietet Fragen nach der bisherigen Vergütung</strong>. Die Umsetzungsfrist lief am 7. Juni 2026 ab; bis Jahresende hatten nur wenige Mitgliedstaaten sie abgeschlossen (darunter Italien, die Slowakei, Litauen und Malta), doch die Richtung ist klar. „Wir veröffentlichen keine Spanne“ und „Wie viel verdienen Sie jetzt?“ werden für Einstellungen in der EU rechtlich riskant. Nennt ein Kandidat sein Gehalt <strong>von sich aus</strong>, ist das seine Entscheidung. Ukrainische Arbeitgeber fallen nicht direkt unter die Richtlinie, ihre europäischen Kunden und Niederlassungen schon.</p>
+<p><strong>Redaktionelle Anmerkung 2 – zu „wer zuerst den Preis nennt“.</strong> Die Verhandlungsforschung ist sich nicht einig: Studien zeigen, dass das erste Angebot oft als <strong>Anker</strong> wirkt und das Ergebnis zugunsten dessen verschiebt, der es macht (Galinsky &amp; Mussweiler, 2001). Der Rat des Dozenten funktioniert gut, wenn man den Markt nicht kennt; kennt man ihn, darf man die eigene Zahl ruhig zuerst nennen und begründen.</p>
+</blockquote>
+<h2>7. Wie das Gespräch selbst aufgebaut ist</h2>
+<p>Am Ende der Einheit fasste der Dozent die Struktur zusammen, die er in der Simulation nach eigenem Eingeständnis übersprungen hatte – er „schaltete nicht vom Lehr- in den Business-Modus um“.</p>
+<ol>
+<li><strong>Vorstellung.</strong> Der Interviewer stellt sich vor: Name, Rolle, Unternehmen, wie lange dort, Verantwortung, frühere Erfahrung. Der Dozent etwa: Engineering Manager, zuvor Solution-Architekt und Lead; parallel Dozent (Associate Professor), promoviert, Habilitand an der KPI. Dann bittet er den Kandidaten, von sich zu erzählen und hervorzuheben, was ihm wichtig ist. <strong>Halten Sie die Zeit symmetrisch</strong>: so lange, wie der Interviewer sprach, spricht der Kandidat. Asymmetrie spielt gegen Sie.</li>
+<li><strong>Warum wir hier sind.</strong> Respektieren Sie die Zeit der Person und erklären Sie offen: Das Unternehmen hat bereits einen Kunden – oder will ihn gewinnen. Beschreiben Sie <strong>Format und Dauer</strong>: Vollzeit mindestens ein Jahr, Teilzeit mindestens zwei. Bei Teilzeit die Durchschnittsstunden: „im Schnitt 4, minimal 0, maximal 20“. Wochenenden, Dienstreisen, erforderliche Freigaben.</li>
+<li><strong>Risiken.</strong> Ist das Projekt speziell – Militär, Gesundheitswesen oder etwas anderes mit Risiko –, sagen Sie es sofort. Erstens will die Person dieses Risiko vielleicht nicht. Zweitens spielt sie vielleicht „für die andere Mannschaft“ – dann müssen Sie überlegen, ob Sie mit ihr zu tun haben wollen.</li>
+<li><strong>Gespräch.</strong> Der Dozent rät, es nicht „Vorstellungsgespräch“ zu nennen: Es ist ein Gespräch.</li>
+<li><strong>Q&amp;A.</strong> Geben Sie dem Kandidaten Gelegenheit zu fragen.</li>
+<li><strong>Pünktlich enden.</strong></li>
+</ol>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-interview-timeline.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-interview-timeline.svg" alt="Zeitleiste eines 75-minütigen technischen Interviews: 10 Minuten Eröffnung (symmetrische Vorstellung und Anlass), dann die Blöcke des Leitfadens – Erfahrung 10, UAV-Typen und Hardware 10, Regelung 15, Filter 10, Flight Stack 10, Tests 5 – und zum Schluss 5 Minuten Q&amp;A" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.4. Anatomie eines technischen Interviews. Redaktionelles Beispiel: Struktur vom Ende der Einheit plus Zeitblöcke aus dem Leitfaden des Dozenten (Beschriftung englisch).</figcaption></figure>
+
+<h2>8. Der Interviewleitfaden: der Spickzettel eines Profis</h2>
+<p>Während der Simulation öffnete der Dozent sein eigenes Dokument – <strong>„UAV / Robotics Engineer: Leitfaden für ein technisches Interview“</strong>, 60 Minuten (UAV-Architekturen · Regelungstechnik · Zustandsschätzung · PX4 / ArduPilot · MATLAB / Simulink · C/C++ / Python). Das Dokument ist ukrainisch.</p>
+<figure class="diagram lecture-figure lecture-figure-small"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-interview-guide.webp"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-interview-guide.webp" alt="Erste Seite des Leitfadens „UAV / Robotics Engineer – Leitfaden für ein technisches Interview“ (ukrainisch): Ablauf mit Zeitblöcken, Bewertungsskala von 0 bis 5 und die ersten Fragen des Abschnitts Erfahrung mit erwarteten Antworten, Bewertungskästchen und Notizfeld" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.5. Der Interviewleitfaden des Dozenten (Ausschnitt aus der Aufzeichnung).</figcaption></figure>
+
+<p>So ist er aufgebaut:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Zeit</th>
+<th>Beispielfragen (aus dem Leitfaden)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reale Erfahrung</td>
+<td>10 Min.</td>
+<td>Ihr schwierigstes UAV-Projekt und Ihre persönliche Verantwortung; Stufen von den Anforderungen bis zum Flug; das schwierigste Problem, das Sie selbst eingegrenzt haben</td>
+</tr>
+<tr>
+<td>UAV-Typen + HW-Architektur</td>
+<td>10 Min.</td>
+<td>Multirotor, Starrflügler, Hubschrauber, Tiltrotor, Tailsitter, Hybrid-VTOL; Unterschiede der Dynamikmodelle; warum ein Quadrocopter nicht 6 DoF unabhängig regeln kann; was bei Motorausfall passiert; Wahl von Motor, ESC, Propeller, Akku, Sensoren, Autopilot</td>
+</tr>
+<tr>
+<td>Regelung und Modellierung</td>
+<td>15 Min.</td>
+<td>P/PI/PD/PID; Kaskadenregelung; Stabilitätsreserven; Anti-Windup; LQR, LQG, MPC; adaptive Regelung; Gain Scheduling; Sliding Mode; Jitter im Regelkreis</td>
+</tr>
+<tr>
+<td>Filter / Zustandsschätzung</td>
+<td>10 Min.</td>
+<td>Tiefpass/Hochpass; Notch gegen Motorvibrationen; Komplementärfilter; Kalman – Prädiktion und Update; was Q und R bedeuten</td>
+</tr>
+<tr>
+<td>Flight Stack / C++ / Python</td>
+<td>10 Min.</td>
+<td>Was Sie in PX4 oder ArduPilot geändert haben; 6-DoF-Modell in Simulink; MIL, SIL, SITL, HIL; deterministisches Timing in Firmware</td>
+</tr>
+<tr>
+<td>Tests und ingenieurmäßiges Denken</td>
+<td>5 Min.</td>
+<td>Fälle: Roll-Schwingung nach Erhöhung von Kp; Vibrationen in der IMU; langsame Gier-Drift</td>
+</tr>
+</tbody>
+</table></div>
+<p>Drei Details machen ein solches Dokument zum Arbeitswerkzeug:</p>
+<ul>
+<li>zu jeder Frage eine Zeile <strong>„Erwartet“</strong>: Schlüsselwörter einer guten Antwort (beim Komplementärfilter – „hoch- / niederfrequente Information, Drift“). Der Interviewer muss nicht alles im Kopf haben – und schwimmt nicht;</li>
+<li>eine <strong>Skala 0–5</strong>: 0 – keine belegten Kenntnisse; 1 – oberflächlich; 2 – grundlegend; 3 – ausreichend; 4 – sicher; 5 – Experte; dazu ein Notizfeld;</li>
+<li><strong>drei Zauberfragen zu jedem Block</strong>: „Was haben Sie <strong>persönlich</strong> gemacht? Warum <strong>so</strong>? Wie haben Sie es <strong>überprüft</strong>?“</li>
+</ul>
+<h2 id="simulation">9. Simulation: ein Interview live</h2>
+<p>Der Dozent schlug ein Rollenspiel vor – und ein Freiwilliger meldete sich, ein Ingenieur für unbemannte Systeme. Unten eine verdichtete Nacherzählung mit Kommentar, kein Protokoll.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Gesprächsverlauf</th>
+<th>Was hier passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Der Interviewer fragt, ob man sich duzen darf. Der Kandidat stimmt zu, rutscht aber mehrmals ins „Sie“</td>
+<td>Die Abstimmung über den Ton senkt die Anspannung. Ausrutscher sind normal</td>
+</tr>
+<tr>
+<td>„Woher kommst du?“ – „Ich wohne in Kyjiw, stamme aus …“</td>
+<td>Aufwärmen. (Siehe redaktionelle Anmerkung unten)</td>
+</tr>
+<tr>
+<td>„Warum suchst du: Geld oder läuft etwas schief?“ – „Über meinen aktuellen Job kann ich nichts sagen. Ich suche beruflichen Aufstieg, Finanzen spielen auch eine Rolle“</td>
+<td>Ehrlich, kurz, keine Kritik am Arbeitgeber – eine gute Antwort</td>
+</tr>
+<tr>
+<td>„Erzähl von deinem anspruchsvollsten UAV-Projekt“ – „Details darf ich nicht nennen: NDA. Ich kann meine Hard Skills durchgehen“</td>
+<td>Typisch in der Verteidigung. Richtig ist, nicht zu drängen, sondern zu Skill-Fragen überzugehen</td>
+</tr>
+<tr>
+<td>„Starrflügler, Drehflügler, Multikopter oder leichter als Luft?“ – eine allgemeine Antwort</td>
+<td>Der Interviewer engt die Frage ein, um Konkretes zu bekommen</td>
+</tr>
+<tr>
+<td>„An welchen Lebenszyklusphasen arbeitest du meist?“ – „An allen außer dem eigentlichen Testen und der Komponentenauswahl“</td>
+<td>Klare Antwort; gibt dem Interviewer eine Karte für die nächsten Fragen</td>
+</tr>
+<tr>
+<td>Diagnose, Validierung von System- und Softwareanforderungen</td>
+<td>Der Kandidat beschreibt seinen Prüfprozess; Begriffe geraten durcheinander – die Nervosität ist spürbar</td>
+</tr>
+<tr>
+<td>„Wie unterscheidet sich die Dynamikbeschreibung von Multirotor und Starrflügler?“</td>
+<td>Eine Frage aus dem Leitfaden; Antwort – „unterscheidet sich erheblich“, ohne Modelle. Hier wäre die Bewertung niedrig</td>
+</tr>
+<tr>
+<td>„Hast du fehlertolerante Systeme entworfen – Reaktion auf Motorausfall?“ – „Ja: Rückkehr zum Startpunkt, Tests mit abgeschalteter Komponente; an Fehlertoleranz denkt heute jeder“</td>
+<td>Gute Antwort mit Beispielen</td>
+</tr>
+<tr>
+<td><strong>Mitten im technischen Block:</strong> „Was sind deine Gehaltsvorstellungen?“ – „Ich schlage vor, den technischen Teil abzuschließen und am Ende darauf zurückzukommen“</td>
+<td><strong>„Bravo!“</strong> – so das Urteil des Dozenten. Erst Wert zeigen, dann über Geld reden (Abschnitt 6)</td>
+</tr>
+<tr>
+<td>„Nach welchen Kriterien wählst du IMU, GNSS, Barometer, Magnetometer?“ – „Das Schwierigste ist, alles zu einem System zu verbinden, daher nimmt man oft verbreitete, günstigere Lösungen“</td>
+<td>Der Interviewer fasst zusammen: „Ich habe gehört: Schnittstellen, Protokolle und Kosten – richtig?“ Eine gute Technik, das Verständnis zu bestätigen</td>
+</tr>
+<tr>
+<td>„Hast du mit PID, LQR, LQG, MPC gearbeitet? Was ist der konzeptionelle Unterschied zwischen LQR und PID?“ – „Ich habe LQR-Erfahrung, den Unterschied kann ich schwer erklären“</td>
+<td>Der Kandidat zeigt ehrlich eine Lücke. <strong>Ein anständiger Interviewer gibt die Antwort selbst</strong> – als Anerkennung für die investierte Zeit (Abschnitt 10)</td>
+</tr>
+<tr>
+<td>„Wie unterscheidet sich ein Komplementärfilter vom Kalman-Filter?“ – „Mit Kalman habe ich gearbeitet, mit dem anderen nicht“</td>
+<td>Interviewer: „Ich glaube, doch – du hast es nur nicht so genannt: Gyroskop und Beschleunigungssensor zu verbinden, ist der klassische Komplementärfilter“</td>
+</tr>
+<tr>
+<td>„Wie wichtig ist dir, dass Produkte Dual-Use sein können?“ – „Hauptsache, das Produkt erfüllt seine Aufgabe; der Rest liegt beim Endnutzer.“ „Und wenn der Endnutzer der Aggressorstaat ist?“ – „Nein, das ist mir nicht egal; aber die Produkte sind so konfiguriert, dass sie in falschen Händen schwer nutzbar sind“</td>
+<td>Eine Wertefrage, entscheidend für Verteidigungsprojekte. Die erste Antwort war ausweichend – die Nachfrage hat das offengelegt</td>
+</tr>
+<tr>
+<td>„Deine schwierigste Teamerfahrung?“ – „Kollegen, die nicht zuhören wollen.“ „Woher weißt du, dass das Problem bei ihnen lag und nicht bei dir?“ – „Ich schließe nicht aus, dass es auch an mir lag; Ziel ist nicht, Freunde zu werden, sondern die Ziele zu erreichen“</td>
+<td>Klassischer Reflexionstest: Der Interviewer nimmt die Antwort nicht für bare Münze</td>
+</tr>
+<tr>
+<td>„Erfahrung mit ausländischen Unternehmen?“ – „Jedes ukrainische Unternehmen ist heute international, aber für ein nicht-ukrainisches habe ich nicht gearbeitet“</td>
+<td>Ehrlich</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Siehe unten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wie der Interviewer abschloss.</strong> Er bedankte sich und gab ein kurzes persönliches Feedback mit dem Hinweis, dass die Entscheidung über HR läuft: Kenntnisse im Luftfahrzeugentwurf – interessant und stark; in Regelungstechnik und Adaption eventuell Lücken; die Soft Skills zeigten sich in diesem Gespräch nicht ganz – ein weiteres Gespräch wäre gut. Und er fragte, ob der Kandidat Fragen habe.</p>
+<p><strong>Ein Fehler, den der Dozent selbst einräumte:</strong> Er übersprang die Eröffnung – Vorstellung, „warum wir hier sind“ und Format. Die vollständige Struktur steht in Abschnitt 7.</p>
+<blockquote>
+<p><strong>Redaktionelle Anmerkung – zu persönlichen Fragen.</strong> Beim Aufwärmen in der Simulation fielen „Woher kommst du?“ und „Ledig oder verheiratet?“. Im echten Gespräch sollte man darauf verzichten: Familienstand und Herkunft haben mit der Stelle nichts zu tun, und Bewerber haben ein Recht auf Privatsphäre. In der Ukraine verbietet Art. 25 des Arbeitsgesetzbuchs, bei der Einstellung Angaben u. a. zu Herkunft und Meldeadresse zu verlangen, und das Gesetz über die Grundsätze der Verhütung und Bekämpfung von Diskriminierung nennt Familienstand, ethnische und soziale Herkunft sowie Wohnort ausdrücklich als Diskriminierungsmerkmale. In der EU (in Deutschland etwa nach dem AGG) laden solche Fragen zu einer Diskriminierungsbeschwerde ein. Zum Aufwärmen eignen sich Arbeitsfragen besser: „Woran arbeitest du gerade, und was ist daran am spannendsten?“</p>
+</blockquote>
+<h2>10. Technische Nachbesprechung: Was eine gute Antwort gewesen wäre</h2>
+<p>Weiß der Kandidat etwas nicht, sollte der Interviewer die Antwort geben. Hier, was der Dozent erklärte – und was sich ergänzen lässt.</p>
+<p><strong>PID, LQR, LQG, MPC sind keine Konkurrenten, sondern Schichten.</strong> So fasste es der Dozent zusammen: Jeder deckt sein Segment der Regelung ab.</p>
+<ul>
+<li><strong>PID</strong> regelt eine einzelne Größe: Schub oder Drehzahl eines Motors, eine Drehrate. Er reagiert fast sofort; der D-Anteil braucht den vorherigen Abtastwert und verstärkt Rauschen.</li>
+<li><strong>LQR</strong> (linear-quadratischer Regler) arbeitet eine Abstraktionsebene höher: Er hat ein Dynamikmodell des ganzen Fluggeräts und regelt dessen Zustand – nicht die Drehzahl eines Propellers, sondern die Bewegung des Fluggeräts.</li>
+<li><strong>LQG und MPC</strong> kommen bei mehrgrößiger Bahnregelung und wechselnden Flugbedingungen und Parametern ins Spiel.</li>
+<li><strong>MPC</strong> braucht Rechenzeit und reagiert verzögert.</li>
+</ul>
+<p>Ein Vergleich aus dem Leitfaden des Dozenten:</p>
+<figure class="diagram lecture-figure lecture-figure-small"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-controller-comparison.webp"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-controller-comparison.webp" alt="Eine Seite (ukrainisch), die PID, LQR und MPC nach MIMO und Kopplung, Beschränkungen, Rechenaufwand, Einstellung und Nichtlinearität vergleicht" loading="lazy"/></a><figcaption class="diagram-note">Abb. 19.6. PID, LQR und MPC im Leitfaden des Dozenten (Ausschnitt aus der Aufzeichnung).</figcaption></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>PID</th>
+<th>LQR</th>
+<th>MPC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIMO / Kopplung</td>
+<td>Getrennte Kreise; Kopplung schwieriger</td>
+<td>Über Systemmatrizen berücksichtigt</td>
+<td>Berücksichtigt Kopplung und prädizierte Dynamik</td>
+</tr>
+<tr>
+<td>Beschränkungen</td>
+<td>Sättigung + Anti-Windup</td>
+<td>Externe Logik; Basis-LQR beschränkt nicht</td>
+<td>Explizite Grenzen für u, Δu, x</td>
+</tr>
+<tr>
+<td>Rechenaufwand</td>
+<td>Gering</td>
+<td>Zur Laufzeit gering</td>
+<td>Hängt von Horizont, Modell und Solver ab</td>
+</tr>
+<tr>
+<td>Einstellung</td>
+<td>Kp, Ki, Kd; Filterung</td>
+<td>Matrizen Q/R; Modell und Zustandsschätzung</td>
+<td>Q/R, Horizont, Beschränkungen, Solver</td>
+</tr>
+<tr>
+<td>Nichtlinearität</td>
+<td>Lokales Verhalten, Tuning</td>
+<td>Lokale Linearisierung</td>
+<td>Lineares oder nichtlineares MPC</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Redaktionelle Anmerkung.</strong> Zwei Feinheiten gegen Verwirrung. <strong>LQG = LQR + Kalman-Filter</strong>: Der Regler erhält einen geschätzten statt gemessenen Zustand (das Separationsprinzip erlaubt den getrennten Entwurf) – genau so steht es im Leitfaden. <strong>Die Verzögerung von MPC ist rechnerisch</strong>: MPC „sammelt keine Daten“, sondern löst in jedem Schritt ein Optimierungsproblem über den Prädiktionshorizont unter Beschränkungen und wendet nur den ersten Stellwert an. Seine Kosten sind Solverzeit pro Takt, seine Stärke sind explizite Beschränkungen. LQR wird dagegen offline berechnet; im Flug ist er nur eine Matrix K mal Zustandsvektor.</p>
+</blockquote>
+<p><strong>Komplementärfilter und Kalman.</strong> Ein Gyroskop ist über kurze Intervalle genau, aber das Integral seiner Messwerte <strong>driftet</strong>. Ein Beschleunigungssensor driftet nicht, ist aber <strong>verrauscht</strong> und reagiert auf Vibration und Beschleunigung. Ein Komplementärfilter nimmt die hochfrequente Information vom Gyroskop und die niederfrequente vom Beschleunigungssensor:</p>
+<p>θ̂ₖ = α · (θ̂ₖ₋₁ + ωₖ · Δt) + (1 − α) · θ_acc,ₖ</p>
+<p>Ein Kalman-Filter tut dasselbe optimal: Er hat ein Modell und Kovarianzen von Prozess- (Q) und Messrauschen (R) und berechnet in jedem Schritt das Gewicht – ein zeitveränderliches „α“. Bewegen Sie α und sehen Sie den Kompromiss zwischen Drift und Rauschen:</p>
+<div class="cf-widget" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Komplementärfilter: α verschieben</strong> (synthetisches Signal: Gyroskop mit 2 °/s Bias, Beschleunigungssensor mit Rauschen und 8-Hz-Vibration)</p><canvas id="cf-canvas" width="900" height="300" style="width:100%;height:auto;display:block;border:1px solid rgba(127,127,127,.35)" role="img" aria-label="Diagramm von wahrem Winkel, reiner Gyro-Integration, Winkel aus dem Beschleunigungssensor und Ausgang des Komplementärfilters über sechs Sekunden"></canvas><label style="display:block;margin-top:12px;text-transform:none;letter-spacing:normal;font-size:1em">α = <span id="cf-av"></span><input id="cf-a" type="range" min="0.8" max="0.995" step="0.005" value="0.96" style="display:block;width:100%;margin-top:6px"/></label><p style="margin:8px 0 0;font-size:.92em"><span style="background:#fff;color:#1a1a1a;padding:0 3px">━</span> <span>wahrer Winkel</span> · <span style="background:#fff;color:#8a8a8a;padding:0 3px">╍</span> <span>nur Gyroskop (Drift)</span> · <span style="background:#fff;color:#c4c4c4;padding:0 3px">━</span> <span>nur Beschleunigungssensor (Rauschen)</span> · <span style="background:#fff;color:#1f5fbf;padding:0 3px">━</span> <span>Komplementärfilter</span></p><p id="cf-out" aria-live="polite" style="margin-bottom:0"></p></div><script>(function(){var cv=document.getElementById('cf-canvas'),ctx=cv.getContext('2d'),sl=document.getElementById('cf-a'),out=document.getElementById('cf-out'),av=document.getElementById('cf-av');
+var N=600,dt=0.01,s=7;function rnd(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function g(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var th=[],w=[],acc=[];for(var k=0;k<N;k++){var t=k*dt;th.push(25*Math.sin(0.9*t)+10*Math.sin(2.3*t));}
+for(k=0;k<N;k++){var t2=k*dt;var dth=(k>0?(th[k]-th[k-1])/dt:0);w.push(dth+2.0+0.6*g());acc.push(th[k]+4*g()+3*Math.sin(2*Math.PI*8*t2));}
+function draw(){var a=parseFloat(sl.value);av.textContent=a.toFixed(3);var gy=[th[0]],fu=[th[0]];for(var k=1;k<N;k++){gy.push(gy[k-1]+w[k]*dt);fu.push(a*(fu[k-1]+w[k]*dt)+(1-a)*acc[k]);}
+var W=cv.width,H=cv.height,pad=34;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#ddd';ctx.lineWidth=1;ctx.font='12px IBM Plex Sans, Arial, sans-serif';ctx.fillStyle='#555';
+[-40,-20,0,20,40].forEach(function(v){var y=H/2-v*(H-2*pad)/100;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.fillText(v+'°',2,y+4);});
+function line(arr,col,lw,dash){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();for(var k=0;k<N;k++){var x=pad+k*(W-pad-8)/(N-1),y=H/2-arr[k]*(H-2*pad)/100;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.setLineDash([]);}
+line(acc,'#c4c4c4',1);line(gy,'#8a8a8a',1.6,[6,4]);line(th,'#1a1a1a',1.4);line(fu,'#1f5fbf',2.4);
+function rms(a){var e=0;for(var k=0;k<N;k++)e+=(a[k]-th[k])*(a[k]-th[k]);return Math.sqrt(e/N).toFixed(1);}
+out.innerHTML=T.rms+' '+T.acc+': <strong>'+rms(acc)+'°</strong> · '+T.gyro+': <strong>'+rms(gy)+'°</strong> · '+T.fused+': <strong>'+rms(fu)+'°</strong>';}
+var T={"rms":"RMS-Fehler —","acc":"Beschleunigungssensor","gyro":"Gyroskop","fused":"Filter"};sl.addEventListener('input',draw);draw();})();</script>
+
+<h2>11. In der Prüfungsphase</h2>
+<p>Am Ende fragten Studierende nach der Prüfungsphase. Es wird eine <strong>Einzelaufgabe zum Entwurf eines Unternehmens</strong> geben – sehr ähnlich der zweiten Überprüfung (siehe <a href="lecture-17.html#assessment-2">Einheit 17</a>), aber mit Beispielen. Sie erzeugen <strong>Ihr eigenes</strong> Unternehmen; die Beispiele betreffen genau das Erzeugen des eigenen Unternehmens.</p>
+<h2>Praktische Aufgabe (redaktionell)</h2>
+<p>Setzen Sie den Kurspfad „Unternehmen → Kunde → Proposal → Team“ fort.</p>
+<ol>
+<li>Wählen Sie in Ihrem Unternehmen eine <strong>Non-billable</strong>-Rolle: Architekt im Kompetenzbüro, Associate Manager, Leitung eines neuen Geschäftsbereichs.</li>
+<li>Füllen Sie die <strong>Stellenkarte</strong> aus: öffentlicher Teil (Titel, Absatz, Anforderungen, Aufgaben) und interner Teil (Grund, Spanne, Bonus, Projektkategorie A–E, 10 Fragen für HR).</li>
+<li>Konfigurieren Sie den <strong>Workflow</strong>: wie viele Stufen, wer sie führt, in welcher Reihenfolge technisches und Managergespräch – und warum (Zeit oder Geld?). Prüfen Sie Ihre Wahl mit dem Rechner in Abschnitt 5.</li>
+<li>Schreiben Sie einen <strong>Interviewleitfaden</strong> für 45–60 Minuten: Blöcke mit Zeitangabe, je drei Fragen mit „Erwartet“-Zeile und Skala 0–5.</li>
+<li>Führen Sie mit einer Kommilitonin oder einem Kommilitonen eine <strong>Simulation</strong> durch: eine Person interviewt, die andere ist Kandidat. Der Interviewer muss sich symmetrisch vorstellen, „warum wir hier sind“ erklären, keine persönlichen Fragen stellen, Antworten auf unbekannte Fragen geben und pünktlich enden. Rollen tauschen.</li>
+</ol>
+<h2>Praktische Schlussfolgerungen</h2>
+<ul>
+<li>Billable ist eine Batterie: eine Funktion, die Umsatz erzeugt; Hard/Soft ≈ 70/30. Non-billable ist ein Akku: eine Person für Jahre; Hard/Soft ≈ 60/40 … 50/50; längere Auswahl.</li>
+<li>Non-billable sind die Offiziere des Unternehmens: C-Level, Direktoren, viele Manager, Kompetenzbüros, Marketing und Vertrieb.</li>
+<li>Die Billable-Frist spiegelt den Kundenvertrag; die Asymmetrie 2:1 ist Verhandlungsergebnis, keine List. Die Non-billable-Frist stammt aus internen Regeln – und die sind verhandelbar.</li>
+<li>Eine Non-billable-Stelle entsteht aus Überlastung: Der Feuerwehr-Direktor und der geliehene Manager sind Übergänge, die Stelle ist die Lösung.</li>
+<li>Die Stellenkarte hat einen öffentlichen Teil (Titel, Absatz, Anforderungen, Aufgaben) und einen internen (Grund, Spanne, Bonus, Kategorie A–E, 10 Fragen).</li>
+<li>Wer die Stelle eröffnet, konfiguriert den Workflow. Die Reihenfolge Manager ↔ Experte tauscht Zeit gegen Geld. Experten getrennt, Manager gern gemeinsam.</li>
+<li>Wer zuerst den Preis nennt, verliert (aber denken Sie an den Ankereffekt und die EU-Richtlinie). Einer starken Person, die wenig verlangt, gebührt eine noble Geste; einer starken, die mehr verlangt, sollte man es manchmal geben.</li>
+<li>Geld für Non-billable kommt aus dem Budget der Einheit (Median von HR) oder von der Strategic Group (Obergrenze). Im zweiten Fall: verhandeln.</li>
+<li>Gespräch: symmetrische Vorstellung, warum wir hier sind, Format und Risiken, Gespräch, Q&amp;A, pünktlich. Weiß der Kandidat etwas nicht, gibt der Interviewer die Antwort.</li>
+<li>Interviewleitfaden: Blöcke mit Zeit, „Erwartet“, Skala 0–5 und drei Fragen: Was haben Sie persönlich gemacht, warum so, wie überprüft?</li>
+</ul>
+<h2>Fragen zur Selbstkontrolle</h2>
+<ol>
+<li>Wie unterscheiden sich billable und non-billable darin, wer zahlt und wann das Geld zurückkommt?</li>
+<li>Bedeutet Teilzeit immer weniger Stunden? Nennen Sie das Beispiel aus der Vorlesung.</li>
+<li>Wer gehört im Unternehmen meist zu non-billable, und warum nennt der Dozent sie Offiziere?</li>
+<li>Erklären Sie die Metapher von Batterie und Akku. Was ist lagom?</li>
+<li>Warum wiegen Hard Skills im Billable-Gespräch schwerer?</li>
+<li>Woher kommt die Frist eines Billable-Ingenieurs? Was passiert, wenn sie länger oder kürzer ist als die des Kunden?</li>
+<li>Warum entsteht die Asymmetrie der Fristen, und wie erklärt man sie einem Kandidaten?</li>
+<li>Welche Fristen sind für Direktor, C-Level und Engineering Management typisch? Warum will das Unternehmen auf seiner Seite eine kurze Frist?</li>
+<li>Welche drei Optionen hat der Direktor eines überlasteten Teams? Warum ist ein geliehener Manager nur vorübergehend?</li>
+<li>Was gehört in den öffentlichen Teil einer Stelle und was nur in den internen?</li>
+<li>Wozu dient die Projektkategorie A–E?</li>
+<li>Welche Anforderungen gelten für die 10 HR-Fragen? Nennen Sie zwei eigene.</li>
+<li>Was macht der KI-Assistent im Workflow des Dozenten – und was nicht?</li>
+<li>Welchen Rang muss ein technischer Interviewer haben?</li>
+<li>Warum sollten Experten sich kein Gespräch teilen, Manager aber schon?</li>
+<li>Wie hängt die Reihenfolge Manager ↔ Experte mit Zeit und Geld zusammen?</li>
+<li>Welche drei Antworten auf die Frage nach den Erwartungen nannte der Dozent? Welche Frage ist in der EU nach der Richtlinie 2023/970 verboten?</li>
+<li>Was tun, wenn ein Kandidat weit weniger als die Spanne verlangt? Weit mehr?</li>
+<li>Wie unterscheidet sich das Budget der Einheit von einer Entscheidung der Strategic Group?</li>
+<li>Beschreiben Sie den Aufbau eines Gesprächs. Was tut ein anständiger Interviewer, wenn der Kandidat eine Antwort nicht weiß?</li>
+<li>Wie unterscheidet sich LQR von PID? Was ist LQG? Woher kommt die Verzögerung von MPC?</li>
+<li>Was verbindet ein Komplementärfilter, und wie beeinflusst α Drift und Rauschen?</li>
+</ol>
+<h2>Wie es weitergeht</h2>
+<p><strong>Prognose der Redaktion</strong>, keine Ankündigung: Der Kurs nähert sich der Prüfungsphase. Am wahrscheinlichsten – Vorbereitung auf die Einzelaufgabe zum Entwurf des eigenen Unternehmens mit Beispielen und Wiederholung der Kette „Unternehmen → Lead → Proposal → Anforderungen und Architektur → Plan → Team“.</p>
+<h2>Geprüfte Links</h2>
+<ul>
+<li>Richtlinie (EU) 2023/970 zur Entgelttransparenz, Artikel 5 – Entgeltinformationen vor der Beschäftigung: <a href="https://eur-lex.europa.eu/eli/dir/2023/970/oj" rel="noopener" target="_blank">https://eur-lex.europa.eu/eli/dir/2023/970/oj</a></li>
+<li>Arbeitsgesetzbuch der Ukraine, Art. 25 – Verbot, bei Abschluss des Arbeitsvertrags bestimmte Angaben und Dokumente zu verlangen (ukrainisch): <a href="https://zakon.rada.gov.ua/laws/show/322-08" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/322-08</a></li>
+<li>Gesetz der Ukraine über die Grundsätze der Verhütung und Bekämpfung von Diskriminierung (ukrainisch): <a href="https://zakon.rada.gov.ua/laws/show/5207-17" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/5207-17</a></li>
+<li>Galinsky A. D., Mussweiler T. First offers as anchors: the role of perspective-taking and negotiator focus. Journal of Personality and Social Psychology, 2001, 81(4), 657–669: <a href="https://doi.org/10.1037/0022-3514.81.4.657" rel="noopener" target="_blank">https://doi.org/10.1037/0022-3514.81.4.657</a></li>
+<li>PX4: Reglerdiagramme (Kaskade Rate / Attitude / Velocity / Position): <a href="https://docs.px4.io/main/en/flight_stack/controller_diagrams.html" rel="noopener" target="_blank">https://docs.px4.io/main/en/flight_stack/controller_diagrams.html</a></li>
+<li>Greenhouse – das vom Dozenten erwähnte Bewerbermanagementsystem: <a href="https://www.greenhouse.com/" rel="noopener" target="_blank">https://www.greenhouse.com/</a></li>
+</ul></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Lehre</b><p style="margin-top:8px">Lehrmaterialien von Dmytro Humennyi.</p><a class="footer-about" href="../../about.html">Über den Autor →</a></div>
+<div class="footer-links"><b>Kurs</b><a href="index.html">Kursübersicht</a><a href="lecture-17.html">Einheit 17</a><a href="lecture-18.html">Einheit 18</a><a href="lecture-19.html">Einheit 19</a></div>
+<div class="footer-links"><b>Kontext</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">KPI · Software Engineering in der Energietechnik</a><a href="index.html">Alle Lehrmaterialien</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Datenschutz</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../../assets/js/locale.js"></script><script defer src="../../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../../assets/js/site-nav.js?v=20261219-mnav1"></script></body></html>

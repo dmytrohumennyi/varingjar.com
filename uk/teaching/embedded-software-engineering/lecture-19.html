@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="uk";var TARGETS={"en":"../../../teaching/embedded-software-engineering/lecture-19.html","uk":"lecture-19.html","de":"../../../de/teaching/embedded-software-engineering/lecture-19.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Найм non-billable і внутрішня кухня співбесіди — Væringjar II</title><meta content="Батарейка й акумулятор, notice як дзеркало договору з клієнтом, як народжується non-billable позиція, картка вакансії, workflow «час чи гроші», хто перший називає ціну — і симуляція технічного інтерв’ю з посібником інтерв’юера." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-19.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-19.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-19.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-19.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/lecture-19.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Найм non-billable і внутрішня кухня співбесіди" property="og:title"/><meta content="Батарейка й акумулятор, notice як дзеркало договору з клієнтом, як народжується non-billable позиція, картка вакансії, workflow «час чи гроші», хто перший називає ціну — і симуляція технічного інтерв’ю з посібником інтерв’юера." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-19.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Найм non-billable і внутрішня кухня співбесіди" name="twitter:title"/><meta content="Батарейка й акумулятор, notice як дзеркало договору з клієнтом, як народжується non-billable позиція, картка вакансії, workflow «час чи гроші», хто перший називає ціну — і симуляція технічного інтерв’ю з посібником інтерв’юера." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261219-mnav1" rel="stylesheet"/>
+</head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../idea.html">Ідея</a><a href="../../research.html">Результати</a><a class="active" href="index.html">Навчання</a><a href="../../collaboration.html">Співпраця</a><a href="../../about.html">Про автора</a></div>
+<div aria-label="Language" class="lang-switch"><a data-lang="en" href="../../../teaching/embedded-software-engineering/lecture-19.html?lang=en" hreflang="en" lang="en">EN</a><a aria-current="page" class="active" data-lang="uk" href="lecture-19.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../../../de/teaching/embedded-software-engineering/lecture-19.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Навчання / Заняття 19 · 08.12.2026</div><h1>Найм non-billable і внутрішня кухня співбесіди</h1><p class="lead reader-lead">Батарейка й акумулятор, notice як дзеркало договору з клієнтом, як народжується non-billable позиція, картка вакансії, workflow «час чи гроші», хто перший називає ціну — і симуляція технічного інтерв’ю з посібником інтерв’юера.</p><div class="reader-badges"><span>08.12.2026</span><span>Заняття 19 / 19</span><span>01:33:32</span><span>Лекція з симуляцією</span></div><div class="hero-actions"><a class="btn btn-ghost" href="index.html">Огляд курсу →</a><a class="btn btn-ghost" href="#simulation">Симуляція інтерв’ю ↓</a><a class="btn btn-primary" href="#full-notes">Читати повний конспект ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / МОДУЛЬ 05 · REQUIREMENTS &amp; ARCHITECTURE / 19 · 08.12.2026</div><div class="course-context-nav"><a class="previous" href="lecture-18.html">Попереднє · 18</a><span class="current">19</span><span class="next">Сесія (прогноз)</span></div></div></section><section class="reader-section"><div class="container"><div class="eyebrow">Хронологія курсу</div><h2>Інженерний конспект</h2><p class="reader-intro">Батарейка й акумулятор, notice як дзеркало договору з клієнтом, як народжується non-billable позиція, картка вакансії, workflow «час чи гроші», хто перший називає ціну — і симуляція технічного інтерв’ю з посібником інтерв’юера.</p><div class="reader-grid"><article class="reader-card"><span class="reader-num">01</span><h3>Батарейка й акумулятор</h3></article><article class="reader-card"><span class="reader-num">02</span><h3>Notice і вакансія</h3></article><article class="reader-card"><span class="reader-num">03</span><h3>Workflow і гроші</h3></article><article class="reader-card"><span class="reader-num">04</span><h3>Симуляція інтерв’ю</h3></article></div></div></section><section class="full-lecture-notes" id="full-notes"><div class="container lecture-notes-shell"><div class="eyebrow">Повний конспект заняття</div><h2>Повний конспект заняття</h2><p class="lecture-notes-intro">Повний авторський конспект за транскриптом і відеозаписом від 8 грудня. Два кадри — з посібника викладача для інтерв’ю; решта схем, калькулятор і демонстрація фільтра — редакторські. Студента-добровольця не названо.</p><div class="lecture-notes-source"><a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-notes/R19-2026-12-08.md">Повний конспект Markdown →</a> <a class="btn btn-ghost" href="../../../teaching/embedded-software-engineering/source-transcripts/2026-12-08.md">Оригінальний транскрипт →</a></div><article class="lecture-article lecture-notes-content" lang="uk"><h1>Заняття 19. Найм non-billable і внутрішня кухня співбесіди: батарейка й акумулятор, notice, вакансія, гроші й симуляція інтерв’ю</h1>
+<blockquote>
+<p><strong>8 грудня 2026 · лекція з симуляцією · 1 год 29 хв.</strong> Матеріал підготовлено за автоматичним транскриптом і відеозаписом заняття <code>IgorSikorskyKPI_L14_08122026.mp4</code>. Більшу частину заняття викладач розповідав без демонстрації екрана; під час симуляції співбесіди він показав власний посібник для технічного інтерв’ю — два кадри з нього наведено нижче. Решта схем, калькулятор і інтерактивний фільтр — <strong>редакторські</strong>: вони впорядковують сказане, але не відтворюють слайдів. Це відредагований навчальний конспект, а не стенограма: очевидні помилки розпізнавання виправлено (наприклад, «бівебл», «Non-Bealable» → billable, non-billable; «грінхаус» → Greenhouse; «Gini» → Djinni; «UAB» → UAV; «IP» → PID; «L2G» → LQG; «DNCC» → GNSS). Студента-добровольця в симуляції не названо; особисті повідомлення наприкінці заняття не публікуються. Досвід роботи в компаніях — <strong>особиста практика викладача</strong>. Редакторські уточнення позначено окремо.</p>
+</blockquote>
+<h2>0. Організаційне</h2>
+<ul>
+<li>Тиждень тому (<a href="lecture-18.html">заняття 18</a>) розібрали класичну модель — найм <strong>billable</strong>, людини в проєкт клієнта. Сьогодні — друга половина: <strong>non-billable</strong>, кости на процес найму й розвиток бізнесу, і «внутрішня кухня» співбесіди.</li>
+<li>Під час заняття в Києві оголосили повітряну тривогу <strong>жовтого рівня</strong>. Викладач нагадав: за ризику — від’єднуйтеся й переходьте в безпечне місце; конспект і відео будуть.</li>
+</ul>
+<h2>1. Батарейка й акумулятор</h2>
+<p>Сервісна компанія продає <strong>людський час</strong>. Час — ресурс, ресурс коштує грошей, і ми виставляємо клієнту рахунок за витрачені години. Звідси два способи бути в компанії.</p>
+<p><strong>Billable</strong> — людина, за послуги якої ми виставляємо рахунок третій компанії. Модель роботи не важлива:</p>
+<ul>
+<li><strong>full-time</strong> — домовлена ставка за годину, день, тиждень чи місяць, мінімум 8-годинний день; овертайм, вихідні й свята компенсуються окремо;</li>
+<li><strong>part-time</strong> — погодинна оплата й нерегламентований графік. Part-time — не завжди «менше»: в команді викладача є інженер на part-time, який під час піврічного релізу місяць працює по 20 годин на добу.</li>
+</ul>
+<p><strong>Non-billable</strong> — людина надає сервіс, ми їй платимо, але <strong>не виставляємо цей час клієнтові</strong> й не чекаємо швидкого повернення. Це інвестиція в довгу стратегічну ціль. До non-billable зазвичай належить кістяк компанії:</p>
+<ul>
+<li>C-level — CEO, CIO, CFO, CTO: вони по суті і є компанією;</li>
+<li>директори й багато менеджерів — вони «висять» на внутрішніх бюджетах;</li>
+<li>офіси компетенцій (Software Office, Technical Office тощо): solution-, system-, software-, hardware-архітекти;</li>
+<li>маркетинг і продажі.</li>
+</ul>
+<p>Викладач називає їх <strong>офіцерами</strong> компанії: вони будують внутрішні процеси й забезпечують її ріст. Billable — здебільшого інженерно-менеджерська сила, сервіс якої продають назовні.</p>
+<p><strong>Метафора, яка все пояснює.</strong> Billable-інженер для компанії — <strong>батарейка</strong>: її вставили в годинник, вона віддала заряд, її викинули. Звучить жорстко, але правда зазвичай жорстка: коли ми наймаємо billable, ми дивимося на людину як на <strong>функцію</strong>, що генерує виручку, і нам байдуже до багатьох її властивостей, доки вона цю виручку генерує. Компанії пробують пом’якшити удар — шукають людині інший проєкт, — але бізнес є бізнес: вичерпаний ресурс не утримують.</p>
+<p>Non-billable — <strong>акумулятор</strong>. Людина розряджається на роботі, а лінійний менеджер дає їй змогу зарядитися — і знову в бій. Якщо цикл заряду-розряду збалансований (у Скандинавії кажуть <strong>lagom</strong>), людина може працювати в компанії роками й десятиліттями й стає її невіддільною частиною.</p>
+<p>Звідси різна вага навичок на співбесіді:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Billable</th>
+<th>Non-billable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Метафора</td>
+<td>Батарейка</td>
+<td>Акумулятор</td>
+</tr>
+<tr>
+<td>Кого шукаємо</td>
+<td>Функцію, що генерує виручку</td>
+<td>Людину, яка підтримуватиме чи створюватиме процеси</td>
+</tr>
+<tr>
+<td>Hard / soft на співбесіді</td>
+<td>≈ 70 / 30</td>
+<td>≈ 60 / 40, а то й 50 / 50</td>
+</tr>
+<tr>
+<td>Горизонт</td>
+<td>Тривалість проєкту</td>
+<td>Роки, десятиліття</td>
+</tr>
+<tr>
+<td>Відбір</td>
+<td>Класичний, кілька етапів</td>
+<td>Складніший, більше фаз</td>
+</tr>
+<tr>
+<td>Коли людина «розрядилася»</td>
+<td>Звільнення</td>
+<td>Відновлення й новий цикл</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-battery-accumulator.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-battery-accumulator.svg" alt="Ліворуч: заряд billable-інженера лінійно падає до кінця проєкту, після чого людину звільняють. Праворуч: заряд non-billable-працівника циклічно падає й відновлюється роками. Внизу: вага hard/soft навичок на співбесіді — 70/30 для billable і 60/40, аж до 50/50, для non-billable" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.1. Батарейка й акумулятор: дві моделі залученості й різна вага hard і soft skills на співбесіді. Схема редакції за поясненнями викладача (написи англійською).</figcaption></figure>
+
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> <strong>Lagom</strong> (швед.) — «саме стільки, скільки треба»: ні забагато, ні замало. У робочому контексті так описують баланс навантаження й відпочинку.</p>
+</blockquote>
+<h2>2. Notice period: дзеркало договору з клієнтом</h2>
+<p>Під час найму є <strong>випробувальний термін</strong> і <strong>notice period</strong> — за скільки ви попередите компанію про звільнення і за скільки компанія попередить вас.</p>
+<p><strong>Billable.</strong> Notice інженера буквально <strong>копіюють із договору з клієнтом</strong>. Якщо в договорі ми пообіцяли клієнтові попереджати про заміну чи звільнення інженера за 2 місяці, саме ці 2 місяці ми вимагатимемо від інженера. Причина — гроші, з обох боків:</p>
+<ul>
+<li>якщо notice інженера <strong>довший</strong> за клієнтський — дельту доведеться компенсувати нам;</li>
+<li>якщо <strong>коротший</strong> — ми порушимо договір, і клієнт накладе штраф.</li>
+</ul>
+<p>Буває пом’якшення: якщо клієнт не проти відпустити інженера раніше, ми теж відпустимо.</p>
+<p>Зворотний бік — notice від компанії до інженера. Він теж береться з договору: якщо клієнт має попередити нас, скажімо, за місяць, то цей місяць іде в договір з інженером. Звідси <strong>асиметрія</strong>: 2 місяці від вас, 1 місяць від компанії.</p>
+<blockquote>
+<p><strong>Порада кандидатам.</strong> Не сприймайте цю асиметрію як хитрість компанії. Це результат довгих переговорів з клієнтом — те, що вдалося вибити. <strong>Порада інтерв’юерам:</strong> витратьте дві хвилини й поясніть кандидатові, звідки ці терміни. Людина не повинна думати, що компанія хитра.</p>
+</blockquote>
+<p><strong>Non-billable.</strong> Третього гравця немає: є людина й компанія. Notice визначають <strong>внутрішні правила</strong> — звід регламентів, що постійно змінюється. Типові орієнтири, які навів викладач:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Notice від людини</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Директор</td>
+<td>≈ півроку</td>
+</tr>
+<tr>
+<td>C-level (CIO, CTO, CFO)</td>
+<td>півроку — 9 місяців</td>
+</tr>
+<tr>
+<td>Інженерний менеджмент</td>
+<td>3–4 місяці</td>
+</tr>
+</tbody>
+</table></div>
+<p>Логіка компанії проста: <strong>від людини — якомога довше</strong> (щоб встигнути знайти заміну), <strong>до людини — якомога коротше</strong>. Довгий notice з боку компанії означає, що людина отримує зарплату, але вже шукає нову роботу й віддає старій дедалі менше.</p>
+<p><strong>Особистий рецепт викладача.</strong> Внутрішні правила компанії, до якої ви ще навіть не належите, — слабкий аргумент. Викладач, за його словами, все життя ігнорує такі правила і при наймі, і в роботі та оперує лише потребами проєкту й, коли можна, своїми. Він не закликає робити так само, але пояснює логіку: внутрішні процеси динамічні — чому б вам не стати тригером їх змін? Якщо компанія вас цінує і ви не у фінансовій безвиході, можна <strong>ніжно, але наполегливо</strong> стояти на ключових вимогах — наприклад, на notice. Компанія сприйме це позитивно: хто вміє захищати свої інтереси, той захищатиме й інтереси компанії.</p>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-notice-mirror.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-notice-mirror.svg" alt="Угорі: клієнт, компанія й інженер. Компанія попереджає клієнта за 2 місяці, клієнт компанію — за 1 місяць; ті самі числа переходять у договір з інженером: інженер попереджає за 2 місяці, компанія інженера — за 1. Внизу: для non-billable notice задають внутрішні правила — директор близько 6 місяців, C-level 6–9, інженерний менеджмент 3–4 — і їх можна обговорювати" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.2. Notice для billable — дзеркало договору з клієнтом; для non-billable — внутрішні правила, які можна обговорювати. Схема редакції (написи англійською).</figcaption></figure>
+
+<h2>3. Як народжується non-billable позиція</h2>
+<p>Викладач розіграв типову історію.</p>
+<p>Є підрозділ, у ньому, скажімо, <strong>20 проєктів</strong>. Частину веде директор, частину — менеджери в його прямому підпорядкуванні. Гребуть разом, гребуть капітально, корабель пливе. Потім проєктів більшає, складність росте, і на черговому мітингу директор розуміє: <strong>команда загинається</strong>. Люди класні, потужні, відчайдушно гребуть — але виснажуються. Люди не залізні. Якщо нічого не робити, почнуться факапи.</p>
+<p>Що може зробити директор:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Варіант</th>
+<th>Що відбувається</th>
+<th>Чим погано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Взяти проєкт на себе</strong></td>
+<td>Знімає навантаження з найвтомленішого менеджера</td>
+<td>Директор перетворюється на пожежника й не розвиває бізнес</td>
+</tr>
+<tr>
+<td><strong>B. Позичити тимчасового менеджера</strong></td>
+<td>Якщо в компанії є офіс із пулом менеджерів, одного можна взяти на час</td>
+<td>Це не «свій» менеджер, його заберуть; частина костів іде повз бюджет директора — вгору або в цей офіс</td>
+</tr>
+<tr>
+<td><strong>C. Відкрити вакансію</strong></td>
+<td>Associate-менеджер або ще один менеджер</td>
+<td>Довше, але це постійне рішення</td>
+</tr>
+</tbody>
+</table></div>
+<p>Чому варіант B — лише тимчасовий, пояснює гроші. Кожен директор має <strong>свій бюджет</strong> — те, що він заробляє з клієнтів. Частина грошей іде вгору, частина лишається: це фінансова піраміда, яка є в будь-якій компанії. Позичений менеджер «відкушує» частину цього бюджету. Як тимчасове рішення — норм, як постійне — ні. Тож грамотний директор (або сам менеджер, який «догрібся до дна») відкриває вакансію.</p>
+<h2>4. Картка вакансії: що бачать усі й що бачить лише HR</h2>
+<p>Де створюють вакансію, залежить від зрілості компанії: на старті — <strong>таблиця Excel</strong> з основними критеріями; у сильнішій компанії — <strong>Greenhouse</strong>, типове середовище для обробки кандидатів; або просто <strong>тікет у внутрішній Jira</strong> на hiring-менеджмент. Працює все.</p>
+<p><strong>Публічна частина</strong> — те, що з’явиться на сайті компанії, у LinkedIn, на Djinni:</p>
+<ol>
+<li><strong>Назва</strong> — коротко й лаконічно: «Engineering Manager, Embedded» або «Engineering Manager, Military Aerospace».</li>
+<li><strong>Один абзац</strong> — хто ця людина і що від неї очікують. Коротко: довгі тексти й «віршування» в технічній сфері ніхто не любить. Наприклад: 8+ років досвіду, прикладні знання з аеродинаміки, hardware engineering, низькорівневого ПЗ (C/C++, Rust), скриптів на Python, AI-augmented development і testing. Далі — <strong>навіщо</strong>: розширення команди чи заміна, і <strong>на який проєкт</strong>: український чи зарубіжний, внутрішній чи клієнтський, скільки в ньому інженерів.</li>
+<li><strong>Вимоги</strong> — частково повторюють абзац, але окремими пунктами: роки досвіду, технічна освіта, практичний досвід (Windows, C++, Simulink, MATLAB, hardware development, Altium, основи механічного інжинірингу, SolidWorks).</li>
+<li><strong>Обов’язки</strong> — найбільший блок, близько двох абзаців: очолити команду, забезпечити реліз, комунікувати з клієнтом, вести Scrum-рутину, взаємодіяти з маркетингом, можливо — розвивати новий напрям.</li>
+</ol>
+<p><strong>Внутрішня частина</strong> — ніколи не публікується:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Приклад із лекції</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Причина</td>
+<td>Заміна / розширення команди / новий бізнес — одна галочка з трьох</td>
+</tr>
+<tr>
+<td>Діапазон зарплати</td>
+<td>Від 4,5 до 8,5 тис. € — HR починають з нижньої межі, «а там як буде»</td>
+</tr>
+<tr>
+<td>Бонус за швидкість</td>
+<td>Галочка й сума: наприклад, 2 тис. € з першого дня, якщо кандидат швидко вийде й онбордиться</td>
+</tr>
+<tr>
+<td>Категорія проєкту</td>
+<td>A, B, C, D, E за бізнес-критичністю: A — суперкритичний, E — «дно». HR так розуміють, наскільки сильним має бути кандидат</td>
+</tr>
+<tr>
+<td>10 простих питань</td>
+<td>З варіантами відповіді, щоб HR поставив їх на першій зустрічі</td>
+</tr>
+<tr>
+<td>Workflow кандидата</td>
+<td>Етапи, які пройде людина (розділ 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Про 10 питань.</strong> Вони мають бути такими, щоб HR міг записати відповідь не розуміючи техніки. Приклади викладача: «Яку найбільшу кількість шарів друкованої плати ви трасували?» — «Чотирнадцять». «Чи прокладали акустичні тракти в схематиці й на PCB?» — «Так» або «ні». Деталі на цьому етапі не цікаві: потрібне так/ні або число.</p>
+<h2 id="workflow">5. Workflow: конвеєр, який ви конфігуруєте самі</h2>
+<p>Той, хто відкриває вакансію, <strong>визначає, як кандидата «процеситиме» HR-департамент</strong>.</p>
+<p><strong>Етап 1 — скринінг.</strong> HR виходить на кандидата (це, як каже викладач, «тяжко-тяжко»), домагається першого дзвінка й з’ясовує дві речі: чи цікава кандидатові позиція і чи цікавий він нам. Результат скринінгу — зокрема, відповіді на ті самі 10 питань.</p>
+<p><strong>Етап 2 — вижимка для менеджера (опційно).</strong> Можна налаштувати, щоб HR завжди надсилали звіт про скринінг зі своєю рекомендацією («рекомендуємо / не рекомендуємо»). Зараз це легко робить AI-асистент — особливо якщо дати йому свої критерії. Викладач не просить у AI рішення: йому потрібна стисла анотація розмови HR із кандидатом. Цього достатньо, щоб вирішити, чи варто виділяти час на CV. «Життя бере мене, — пояснює він, — і інвестувати час у читання всіх CV підряд немає змоги». Читаються лише перспективні; далі — пошук аномалій (див. <a href="lecture-18.html">заняття 18</a>). Немає аномалій — галочка в Greenhouse: рухаємося далі.</p>
+<p><strong>Етап 3 і далі — конфігурується.</strong></p>
+<ul>
+<li><strong>Технічне інтерв’ю (TI)</strong> — якщо ви не технічний експерт або хочете зняти з себе частину роботи. Інтерв’юер — <strong>рівного або вищого класу</strong>, ніж той, на який претендує кандидат: сеньйора C++ співбесідує лід, архітект або щонайменше сеньйор, але точно не мідл. Наприкінці експерт заповнює форму: рекомендації, ризики, сильні й слабкі сторони з коментарями. Компанії, про процеси яких знає викладач, поки обережні з AI й наполягають, щоб висновок писав сам експерт, а не автоматична вижимка.</li>
+<li><strong>Кілька TI</strong> — якщо треба перевірити кілька компетенцій: одне інтерв’ю з C++, друге — із Simulink/MATLAB. Технічні експерти <strong>не люблять ділити один дзвінок</strong>: двоє архітектів на одному мітингу «штовхаються боками».</li>
+<li><strong>Інтерв’ю з менеджером</strong> — а ось менеджери разом працюють нормально. Наприклад, ви берете собі associate-менеджера, але ваша команда — це команда вашого директора, тож він теж може долучитися: лінійний менеджер і директор на одному дзвінку.</li>
+<li><strong>Клієнт</strong> — рідко, але буває: «мені з ним комунікувати щодня».</li>
+</ul>
+<p><strong>Порядок «менеджер ↔ експерт» — це вибір між часом і грошима.</strong> Якщо спершу йде TI, частина кандидатів відсіється, і до вас дійде менше людей — ви економите <strong>свій час</strong>. Якщо оплата експерта лягає на кости вашого проєкту, вигідніше першим бути вам: ви фільтруєте, і до експерта доходить менше людей — ви економите <strong>гроші</strong>. Що вам зараз менш болісно втратити — час чи гроші? Від цього й налаштовуйте workflow.</p>
+<div class="funnel-calc" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Хто фільтрує першим: менеджер чи експерт?</strong> (умовні числа; рахує браузер, нічого не надсилається)</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label style="display:flex;flex-direction:column;justify-content:space-between">Кандидатів дійшло до інтерв’ю<input id="fn-n" type="number" min="0" step="1" value="10" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Тривалість інтерв’ю, год<input id="fn-h" type="number" min="0" step="0.25" value="1.5" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Година менеджера, €<input id="fn-cm" type="number" min="0" step="5" value="40" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Година експерта, €<input id="fn-ce" type="number" min="0" step="5" value="60" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Проходять після менеджера, %<input id="fn-pm" type="number" min="0" step="5" value="40" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label><label style="display:flex;flex-direction:column;justify-content:space-between">Проходять після експерта, %<input id="fn-pe" type="number" min="0" step="5" value="50" style="display:block;width:100%;margin-top:6px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit"/></label></div><div id="fn-out" aria-live="polite"></div></div><script>(function(){var f=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:1});var T={"hr":"год","order":"Порядок","mh":"Години менеджера","eh":"Години експерта","cost":"Вартість","a":"A · спершу менеджер","b":"B · спершу експерт","va":"A дешевший на {x} €.","vb":"B дешевший на {x} €.","eq":"Обидва порядки коштують однаково.","saves":"B економить менеджерові {y} год.","fin":"Фіналістів у будь-якому разі: {z}."};function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)?x:0;}function u(){var n=v('fn-n'),h=v('fn-h'),cm=v('fn-cm'),ce=v('fn-ce'),pm=Math.min(v('fn-pm'),100)/100,pe=Math.min(v('fn-pe'),100)/100;var aM=n*h,aE=n*pm*h,bE=n*h,bM=n*pe*h;var aC=aM*cm+aE*ce,bC=bM*cm+bE*ce;var row=function(name,m,e,c){return '<tr><td>'+name+'</td><td>'+f.format(m)+' '+T.hr+'</td><td>'+f.format(e)+' '+T.hr+'</td><td><strong>'+f.format(c)+' €</strong></td></tr>';};var verdict=aC<bC?T.va.replace('{x}',f.format(bC-aC)):(bC<aC?T.vb.replace('{x}',f.format(aC-bC)):T.eq);document.getElementById('fn-out').innerHTML='<div class="table-scroll"><table><thead><tr><th>'+T.order+'</th><th>'+T.mh+'</th><th>'+T.eh+'</th><th>'+T.cost+'</th></tr></thead><tbody>'+row(T.a,aM,aE,aC)+row(T.b,bM,bE,bC)+'</tbody></table></div><p style="margin-bottom:0">'+verdict+' '+T.saves.replace('{y}',f.format(aM-bM))+' '+T.fin.replace('{z}',f.format(n*pm*pe))+'</p>';}['fn-n','fn-h','fn-cm','fn-ce','fn-pm','fn-pe'].forEach(function(i){document.getElementById(i).addEventListener('input',u);});u();})();</script>
+
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-nonbillable-workflow.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-nonbillable-workflow.svg" alt="Тригер — перевантажена команда; три варіанти: директор бере проєкт, тимчасовий менеджер, відкрити вакансію. Картка вакансії з публічною й внутрішньою частинами. Далі етапи: скринінг, огляд менеджера, технічні інтерв’ю, інтерв’ю з менеджерами, клієнт (опційні етапи пунктиром); порядок технічного й менеджерського інтерв’ю — компроміс між часом і грошима; на виході — офер або відмова з поясненням" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.3. Від перевантаженої команди до оферу: як народжується й обробляється non-billable вакансія. Схема редакції (написи англійською).</figcaption></figure>
+
+<p><strong>П’ять етапів — це багато?</strong> Скринінг, TI, ще одне TI, менеджер — уже чотири. Додайте клієнта — п’ять. Далеко не кожен захоче таке пережити. Але якщо людина розуміє, що йдеться про <strong>non-billable</strong> — про роки, а то й десятиліття в компанії, з різними проєктами й не лише інженерною, а й менеджерською, маркетинговою, сейлзовою залученістю, — потерпіти можна.</p>
+<blockquote>
+<p><strong>Історія з практики викладача.</strong> У його поточну компанію було <strong>сім етапів</strong> інтерв’ю. Після третього він, за його словами, ходив уже зі спортивного інтересу — чим це скінчиться. Скінчилося тим, що він працює там п’ять років і йому подобається: різні, динамічні види залученості, вдалі лінійні менеджери й досить висока свобода ухвалення рішень.</p>
+</blockquote>
+<h2>6. Гроші: хто перший назвав ціну</h2>
+<p><strong>Діапазон зарплати записують у внутрішню частину вакансії</strong> — і, на думку викладача, публікувати його в оголошенні дивно. Старе, як світ, правило базару: <strong>хто перший назвав ціну, той програв</strong>. Купуєте ви козу, автомобіль чи мішок картоплі — правила ті самі. А тут відкриваєш вакансію, а там одразу діапазон. «Хлопці, ви що, одразу здаєтеся?»</p>
+<p>Тож уже на скринінгу HR, яка знає діапазон, запитає про ваші очікування. Варіанти відповіді:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Що каже кандидат</th>
+<th>Як це читає компанія</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Очікую стільки-то»</td>
+<td>Пряма відповідь; ризик назвати менше, ніж могли б дати</td>
+</tr>
+<tr>
+<td>«На поточній роботі отримую 6»</td>
+<td>Хитріше й корисніше: HR розуміє, що людина не перейде дешевше, ніж за ~8 (для прикладу)</td>
+</tr>
+<tr>
+<td>«Поки не знаю, давайте поговоримо, там буде видно»</td>
+<td>Теж хороша відповідь</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Чому компанії це важливо знати рано.</strong> Якщо людина хоче 8, а ви готові платити 5, вона відмовиться — а ви вже витратили свій час, час експерта й час HR. Це все гроші. Тому витягніть хоч якийсь орієнтир на початку.</p>
+<p><strong>Буває й навпаки.</strong> Діапазон 4–7, а кандидат каже: «Хочу два». Подивіться, хто це. Інколи це неймовірно сильна людина, яка роками сиділа в пострадянській конторі чи університеті, знає «дофігіще», але не знає ринкових цін. Можна зробити благородний жест: «хоче два — даймо два з половиною». Людина запам’ятає це на все життя, навіть коли змінить роботу десять разів. А може бути, що людина реалістично оцінює себе і два — це її максимум. Вакансія має відповідати очікуванням, а очікування — вакансії.</p>
+<p><strong>Офер — момент, коли сума нарешті звучить.</strong> Коли всі етапи пройдено, HR надсилає менеджерові на погодження лист: ось кандидат, можемо запропонувати старт, скажімо, 28.02. Якщо кандидат так і не назвав очікувань — ставимо нижню межу діапазону. Якщо назвав 6 при діапазоні 4–7 — чесно даємо 6. Можна спробувати дати трохи менше, але викладач так не робить.</p>
+<p><strong>Кандидат відмовився — «замало».</strong> Тоді він мусить назвати суму: «хочу 6,5». Ви знову відкриваєте нотатки — свої й експертів — і вирішуєте, чи він цього вартий. Вартий — переписуєте офер.</p>
+<blockquote>
+<p><strong>Історія з практики викладача.</strong> Інженер просив <strong>більше за верхню межу</strong> діапазону — і його взяли. Він «фігачив капець»: виріс до ліда, йому підняли зарплату, з клієнта взяли більше, маржа вийшла дуже непоганою. А завдяки його роботі відкрили додаткові вакансії й набрали команду — сумарний ROI компанії суттєво зріс. Мораль: якщо відчуваєте, що людина справді сильна, і сума в межах (чи майже в межах) діапазону — дайте. Ви певний час матимете меншу маржу, але на горизонті року це може стати прибутком.</p>
+</blockquote>
+<p><strong>Звідки беруться гроші на non-billable.</strong> Їх не виставляють клієнтові, тож вони приходять з одного з двох джерел:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Джерело</th>
+<th>Як визначають суму</th>
+<th>Що робити кандидату</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Бюджет юніту</strong> (раз на квартал)</td>
+<td>Директор питає HR-ліда про медіану ринку для позиції — наприклад, Senior Engineering Manager: «Медіана 8, діапазон 7–10» — і ставить свій діапазон, скажімо, 6–8</td>
+<td>Торгуватися в межах діапазону</td>
+</tr>
+<tr>
+<td><strong>Strategic group</strong> — власники компанії (новий напрям)</td>
+<td>Кажуть лише верхню межу, наприклад «до 20K на місяць» — і її рідко перебивають</td>
+<td>Вакансія все одно покаже «медіану». Якщо позиція — програм-менеджер чи solution-архітект під новий бізнес, <strong>не соромтеся просити нормальну зарплату</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notice — так само.</strong> Для billable його не змінити: він іде з договору з клієнтом. Приймаєте — добре, ні — значить, це не ваш клієнт чи не ваша компанія. Для non-billable — будь ласка, комунікуйте й домовляйтеся.</p>
+<blockquote>
+<p><strong>Редакторське уточнення 1 — ЄС уже змінює правила гри.</strong> Директива ЄС 2023/970 про прозорість оплати праці (стаття 5) зобов’язує роботодавця повідомити кандидатові початкову зарплату або її діапазон — в оголошенні або до співбесіди — і <strong>забороняє питати про зарплату на попередніх місцях роботи</strong>. Строк транспозиції в національне право минув 7 червня 2026 року; на кінець року його завершили лише кілька держав (зокрема Італія, Словаччина, Литва, Мальта), але напрям очевидний. Тож практика «не публікуємо діапазон» і питання «скільки ви отримуєте зараз» для найму в країнах ЄС стають юридично ризикованими. Якщо кандидат <strong>сам</strong> розповідає про поточну зарплату — це його вибір. Українські роботодавці під директиву напряму не підпадають, але європейські клієнти й офіси — підпадають.</p>
+<p><strong>Редакторське уточнення 2 — про «хто перший назвав ціну».</strong> Переговорна наука тут неоднозначна: дослідження показують, що перша пропозиція часто працює як <strong>якір</strong> і зсуває результат на користь того, хто її назвав (Galinsky &amp; Mussweiler, 2001). Порада викладача добре працює, коли ви не знаєте ринку; якщо знаєте — сміливо називайте свою суму першими й обґрунтовуйте її.</p>
+</blockquote>
+<h2>7. Як влаштована сама співбесіда</h2>
+<p>Наприкінці заняття викладач підсумував структуру, яку в симуляції він, за власним визнанням, пропустив — «не встиг переключитися з режиму викладання в режим бізнесу».</p>
+<ol>
+<li><strong>Знайомство.</strong> Інтерв’юер представляється: ім’я, роль, компанія, скільки років тут, за що відповідає, попередній досвід. Наприклад, сам викладач: інженерний менеджер, до того solution-архітект і лід; паралельно — доцент, кандидат наук, докторант КПІ. Потім просить кандидата розповісти про себе й підсвітити те, що той вважає важливим. <strong>Зберігайте симетрію часу</strong>: скільки говорив інтерв’юер, стільки — кандидат. Асиметрія грає проти вас.</li>
+<li><strong>Чому ми тут.</strong> Поважайте час людини й поясніть прозоро: у компанії вже є клієнт — або компанія хоче його здобути. Опишіть <strong>формат і тривалість</strong> залучення: full-time мінімум на рік, part-time мінімум на два. Для part-time — скільки годин у середньому: «у середньому 4, мінімум 0, максимум 20». Чи будуть вихідні, відрядження, потрібні допуски.</li>
+<li><strong>Ризики.</strong> Якщо проєкт специфічний — military, healthcare чи інший з ризиками, — скажіть одразу. По-перше, людина може не захотіти цього ризику. По-друге, вона може «грати за іншу команду» — і тоді вже вам треба подумати, чи мати з нею справу.</li>
+<li><strong>Розмова.</strong> Викладач радить не називати її «співбесідою»: це розмова.</li>
+<li><strong>Q&amp;A.</strong> Дайте кандидатові змогу запитати.</li>
+<li><strong>Закінчіть вчасно.</strong></li>
+</ol>
+<figure class="diagram lecture-figure"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-interview-timeline.svg"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-interview-timeline.svg" alt="Смуга часу 75-хвилинного технічного інтерв’ю: відкриття 10 хвилин (симетричне знайомство й пояснення, навіщо зустріч), далі блоки посібника — досвід 10, типи UAV і hardware 10, керування 15, фільтри 10, flight stack 10, тестування 5, і наприкінці Q&amp;A 5 хвилин" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.4. Анатомія технічного інтерв’ю. Приклад редакції: структура з кінця заняття плюс часові блоки з посібника викладача (написи англійською).</figcaption></figure>
+
+<h2>8. Посібник інтерв’юера: як виглядає «шпаргалка» професіонала</h2>
+<p>Під час симуляції викладач відкрив власний документ — <strong>«UAV / Robotics Engineer: посібник для проведення технічного інтерв’ю»</strong> на 60 хвилин (UAV architectures · control systems · state estimation · PX4 / ArduPilot · MATLAB / Simulink · C/C++ / Python).</p>
+<figure class="diagram lecture-figure lecture-figure-small"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-interview-guide.webp"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-interview-guide.webp" alt="Перша сторінка посібника «UAV / Robotics Engineer — посібник для проведення технічного інтерв’ю»: порядок проведення з часовими блоками, шкала оцінювання від 0 до 5 і перші питання розділу «Досвід» з очікуваними відповідями, клітинками для оцінки й полем для нотаток" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.5. Посібник викладача для технічного інтерв’ю (кадр із запису заняття).</figcaption></figure>
+
+<p>Як він побудований:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Час</th>
+<th>Приклади питань (із посібника)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Реальний досвід</td>
+<td>10 хв</td>
+<td>Найскладніший UAV-проєкт і ваша персональна відповідальність; етапи від вимог до польоту; найскладніша проблема, яку ви локалізували особисто</td>
+</tr>
+<tr>
+<td>Типи UAV + архітектура HW</td>
+<td>10 хв</td>
+<td>Multirotor, fixed-wing, гелікоптер, tiltrotor, tailsitter, hybrid VTOL; чим відрізняються моделі динаміки; чому квадрокоптер не може незалежно керувати 6 DoF; що станеться за відмови мотора; вибір мотора, ESC, пропелера, батареї, сенсорів, автопілота</td>
+</tr>
+<tr>
+<td>Регулятори й моделювання</td>
+<td>15 хв</td>
+<td>P/PI/PD/PID; каскадне керування; запаси стійкості; anti-windup; LQR, LQG, MPC; adaptive control; gain scheduling; sliding mode; jitter у циклі регулятора</td>
+</tr>
+<tr>
+<td>Фільтри / state estimation</td>
+<td>10 хв</td>
+<td>LPF/HPF; notch від вібрацій моторів; complementary; Kalman — prediction і update; що означають Q і R</td>
+</tr>
+<tr>
+<td>Flight stack / C++ / Python</td>
+<td>10 хв</td>
+<td>Що модифікували в PX4 чи ArduPilot; 6-DoF модель у Simulink; MIL, SIL, SITL, HIL; детермінований таймінг у firmware</td>
+</tr>
+<tr>
+<td>Тестування й інженерне мислення</td>
+<td>5 хв</td>
+<td>Кейси: коливання по roll після збільшення Kp; вібрації в IMU; повільний дрейф по yaw</td>
+</tr>
+</tbody>
+</table></div>
+<p>Три деталі, які роблять такий документ робочим інструментом:</p>
+<ul>
+<li>біля кожного питання — <strong>«Очікуємо»</strong>: ключові слова правильної відповіді (наприклад, для complementary-фільтра — «високочастотна / низькочастотна інформація, drift»). Інтерв’юер не мусить пам’ятати все — і не «плаває»;</li>
+<li><strong>шкала 0–5</strong>: 0 — немає підтверджених знань; 1 — поверхово; 2 — базово; 3 — достатньо; 4 — впевнено; 5 — експертно; плюс поле для нотаток;</li>
+<li><strong>три чарівні запитання до кожного блоку</strong>: «Що ви зробили <strong>особисто</strong>? Чому <strong>так</strong>? Як <strong>перевірили</strong>?»</li>
+</ul>
+<h2 id="simulation">9. Симуляція: інтерв’ю в прямому ефірі</h2>
+<p>Викладач запропонував студентам рольову гру — і доброволець знайшовся, інженер з безпілотних систем. Нижче — стислий переказ із розбором, а не стенограма.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Хід розмови</th>
+<th>Що тут відбувається</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Інтерв’юер питає, чи можна на «ти». Кандидат погоджується, але ще кілька разів збивається на «ви»</td>
+<td>Домовленість про тон знімає напругу. Збиватися — нормально</td>
+</tr>
+<tr>
+<td>«Звідки ти?» — «Живу в Києві, родом із …»</td>
+<td>Розігрів. (Див. редакторське уточнення нижче)</td>
+</tr>
+<tr>
+<td>«Чому шукаєш роботу: фінанси чи щось не так на поточній?» — «Про поточну роботу сказати не можу. Шукаю кар’єрного росту, маю на увазі й фінанси»</td>
+<td>Чесна, коротка, без критики роботодавця — хороша відповідь</td>
+</tr>
+<tr>
+<td>«Розкажи про найбільш челенджевий UAV-проєкт» — «Деталі розкривати не можу: NDA. Можу пройтися по hard skills»</td>
+<td>Типово для оборонки. Правильна реакція інтерв’юера — не тиснути, а перейти до питань про навички</td>
+</tr>
+<tr>
+<td>«Фіксоване крило, гвинтокрил, мультикоптер чи легший за повітря?» — відповідь загальна</td>
+<td>Інтерв’юер звужує питання, щоб отримати конкретику</td>
+</tr>
+<tr>
+<td>«На які етапи життєвого циклу ти здебільшого працюєш?» — «На всі, крім прямого тестування й вибору компонентів»</td>
+<td>Чітка відповідь; дає інтерв’юерові карту для наступних питань</td>
+</tr>
+<tr>
+<td>Діагностика, валідація системних і софтверних вимог</td>
+<td>Кандидат описує свій процес контролю; терміни плутаються — помітно хвилювання</td>
+</tr>
+<tr>
+<td>«Чим відрізняється опис динаміки multirotor і fixed-wing?»</td>
+<td>Питання з посібника; відповідь — «суттєво відрізняється», без моделей. Тут оцінка буде невисокою</td>
+</tr>
+<tr>
+<td>«Проєктував відмовостійкі системи — реакцію на відмову мотора?» — «Так, повернення додому, тестування з непрацюючим компонентом; про відмовостійкість сьогодні думають усі»</td>
+<td>Хороша відповідь з прикладами</td>
+</tr>
+<tr>
+<td><strong>Посеред технічного блоку:</strong> «А які твої фінансові очікування?» — «Пропоную закінчити технічну частину, а в кінці повернутися до цього»</td>
+<td><strong>«Молодець!»</strong> — так оцінив викладач. Спершу покажіть цінність, потім говоріть про гроші (розділ 6)</td>
+</tr>
+<tr>
+<td>«За якими критеріями підбираєш IMU, GNSS, барометр, магнітометр?» — «Головне — подружити все в одну систему, тому часто беруть популярні й дешевші рішення»</td>
+<td>Інтерв’юер перефразовує: «Я почув: інтерфейси, протоколи й кости — так?» Хороший прийом — підтвердити, що зрозумів правильно</td>
+</tr>
+<tr>
+<td>«Працював з PID, LQR, LQG, MPC? Яка концептуальна різниця між LQR і PID?» — «Маю досвід з LQR, тож на різницю відповісти важко»</td>
+<td>Кандидат чесно показує прогалину. <strong>Нормальний інтерв’юер сам дає відповідь</strong> — це данина людині за витрачений час (розділ 10)</td>
+</tr>
+<tr>
+<td>«Чим комплементарний фільтр відрізняється від Калмана?» — «З Калманом працював, з іншим — ні»</td>
+<td>Інтерв’юер: «Думаю, працював, просто не називав так: коли поєднуєш гіроскоп і акселерометр — це класичний комплементарний фільтр»</td>
+</tr>
+<tr>
+<td>«Наскільки для тебе принципово, що вироби можуть мати подвійне призначення?» — «Головне, щоб виріб виконував задачу, далі — розсуд кінцевого користувача». «А якщо кінцевий користувач — держава-агресор?» — «Ні, не все одно; але є особливості конфігурації, змусити виріб працювати в чужих руках непросто»</td>
+<td>Питання про цінності, критичне для оборонних проєктів. Перша відповідь була ухильною — уточнювальне питання це виявило</td>
+</tr>
+<tr>
+<td>«Найскладніший досвід командної роботи?» — «Колеги, які не хочуть тебе чути». «А звідки знаєш, що проблема в них, а не в тобі?» — «Не виключаю, що й у мені; головне — не подружитися, а досягти цілей»</td>
+<td>Класична перевірка рефлексії: інтерв’юер не приймає відповідь за чисту монету</td>
+</tr>
+<tr>
+<td>«Досвід із закордонними компаніями?» — «Кожна українська компанія тепер міжнародна, але з неукраїнською не працював»</td>
+<td>Чесно</td>
+</tr>
+<tr>
+<td>Фідбек</td>
+<td>Див. нижче</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Як закінчив інтерв’юер.</strong> Подякував і дав швидкий особистий фідбек, пояснивши, що рішення передасть HR: знання з проєктування повітряних суден — цікаві й сильні; у теорії автоматичного керування й адаптації, можливо, є прогалини; soft skills у цій розмові розкрилися не повністю — добре б поговорити ще. І запитав, чи є в кандидата питання.</p>
+<p><strong>Помилка, яку викладач визнав сам:</strong> він пропустив вступ — знайомство, «чому ми тут» і формат. Повну структуру дивіться в розділі 7.</p>
+<blockquote>
+<p><strong>Редакторське уточнення — про особисті питання.</strong> У симуляції на розігріві прозвучали «звідки ти?» і «сам чи одружений?». У реальній співбесіді від таких питань краще відмовитися: сімейний стан і походження не пов’язані з роботою, а кандидат має право на приватність. В Україні ст. 25 КЗпП забороняє вимагати під час прийняття на роботу відомості, зокрема, про походження та реєстрацію місця проживання, а закон «Про засади запобігання та протидії дискримінації в Україні» серед ознак дискримінації прямо називає сімейний стан, етнічне й соціальне походження та місце проживання. У країнах ЄС такі питання — пряма дорога до скарги на дискримінацію. Для розігріву краще працюють питання про роботу: «Над чим зараз працюєш і що в цьому найцікавіше?»</p>
+</blockquote>
+<h2>10. Технічний розбір: що варто було відповісти</h2>
+<p>Інтерв’юер має дати відповідь, якщо кандидат не знає. Ось що пояснив викладач — і що варто додати.</p>
+<p><strong>PID, LQR, LQG, MPC — не конкуренти, а шари.</strong> Так підсумував викладач: кожен закриває свій сегмент керування.</p>
+<ul>
+<li><strong>PID</strong> — керує одним параметром: тягою чи обертами окремого мотора, кутовою швидкістю. Віддає керування майже миттєво; диференціальна складова потребує попереднього відліку й підсилює шум.</li>
+<li><strong>LQR</strong> (лінійно-квадратичний регулятор) працює на рівень абстракції вище: має модель динаміки всього апарата й керує його станом — не швидкістю одного гвинта, а рухом апарата.</li>
+<li><strong>LQG і MPC</strong> — коли йдеться про керування по траєкторії з багатьма параметрами, змінні умови польоту й параметри апарата.</li>
+<li><strong>MPC</strong> вимагає машинного часу й реагує з запізненням.</li>
+</ul>
+<p>Порівняльна таблиця з посібника викладача:</p>
+<figure class="diagram lecture-figure lecture-figure-small"><a href="../../../assets/img/teaching/embedded-software-engineering/l19-controller-comparison.webp"><img src="../../../assets/img/teaching/embedded-software-engineering/l19-controller-comparison.webp" alt="Сторінка порівняння PID, LQR і MPC за критеріями: MIMO і взаємозв’язки, обмеження, вартість обчислень, налаштування, нелінійність" loading="lazy"/></a><figcaption class="diagram-note">Рис. 19.6. PID, LQR і MPC у посібнику викладача (кадр із запису заняття).</figcaption></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Критерій</th>
+<th>PID</th>
+<th>LQR</th>
+<th>MPC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIMO / взаємозв’язки</td>
+<td>Окремі контури; взаємозв’язки складніші</td>
+<td>Враховує через матриці системи</td>
+<td>Враховує зв’язки й прогнозовану динаміку</td>
+</tr>
+<tr>
+<td>Обмеження</td>
+<td>Saturation + anti-windup</td>
+<td>Зовнішня логіка; базовий LQR не обмежує</td>
+<td>Можна явно задати межі на u, Δu, x</td>
+</tr>
+<tr>
+<td>Обчислення</td>
+<td>Низькі</td>
+<td>Низькі під час виконання</td>
+<td>Залежать від горизонту, моделі й solver</td>
+</tr>
+<tr>
+<td>Налаштування</td>
+<td>Kp, Ki, Kd; фільтрація</td>
+<td>Матриці Q/R; модель і оцінка стану</td>
+<td>Q/R, горизонт, обмеження, solver</td>
+</tr>
+<tr>
+<td>Нелінійність</td>
+<td>Локальна поведінка, tuning</td>
+<td>Локальна лінеаризація</td>
+<td>Linear або nonlinear MPC</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Редакторське уточнення.</strong> Два нюанси, щоб не заплутатися. <strong>LQG = LQR + фільтр Калмана</strong>: регулятор отримує не виміряний, а оцінений стан (принцип розділення дає змогу проєктувати їх окремо) — саме так і сказано в посібнику. <strong>Запізнення MPC — обчислювальне</strong>: MPC не «накопичує дані», а на кожному кроці розв’язує задачу оптимізації на горизонті прогнозу з урахуванням обмежень і застосовує лише перше керування. Тому його вартість — час solver на кожен такт, а сила — явні обмеження. LQR натомість розраховують заздалегідь, і в польоті це просто множення вектора стану на матрицю K.</p>
+</blockquote>
+<p><strong>Комплементарний фільтр і Калман.</strong> Гіроскоп точний на коротких інтервалах, але інтеграл його показів <strong>дрейфує</strong>. Акселерометр не дрейфує, але <strong>шумить</strong> і реагує на вібрації та прискорення. Комплементарний фільтр бере високочастотну інформацію з гіроскопа й низькочастотну з акселерометра:</p>
+<p>θ̂ₖ = α · (θ̂ₖ₋₁ + ωₖ · Δt) + (1 − α) · θ_acc,ₖ</p>
+<p>Калман робить те саме оптимально: має модель, коваріації шуму процесу (Q) й вимірювань (R) і на кожному кроці сам обчислює вагу — «коефіцієнт α», що змінюється в часі. Покрутіть α і подивіться, як виглядає компроміс між дрейфом і шумом:</p>
+<div class="cf-widget" style="border:1px solid var(--line);padding:16px 18px;margin:24px 0"><p style="margin-top:0"><strong>Комплементарний фільтр: покрутіть α</strong> (синтетичний сигнал: гіроскоп із bias 2 °/с, акселерометр із шумом і вібрацією 8 Гц)</p><canvas id="cf-canvas" width="900" height="300" style="width:100%;height:auto;display:block;border:1px solid rgba(127,127,127,.35)" role="img" aria-label="Графік справжнього кута, інтегрування лише гіроскопа, кута з акселерометра й виходу комплементарного фільтра за шість секунд"></canvas><label style="display:block;margin-top:12px;text-transform:none;letter-spacing:normal;font-size:1em">α = <span id="cf-av"></span><input id="cf-a" type="range" min="0.8" max="0.995" step="0.005" value="0.96" style="display:block;width:100%;margin-top:6px"/></label><p style="margin:8px 0 0;font-size:.92em"><span style="background:#fff;color:#1a1a1a;padding:0 3px">━</span> <span>справжній кут</span> · <span style="background:#fff;color:#8a8a8a;padding:0 3px">╍</span> <span>лише гіроскоп (дрейф)</span> · <span style="background:#fff;color:#c4c4c4;padding:0 3px">━</span> <span>лише акселерометр (шум)</span> · <span style="background:#fff;color:#1f5fbf;padding:0 3px">━</span> <span>комплементарний фільтр</span></p><p id="cf-out" aria-live="polite" style="margin-bottom:0"></p></div><script>(function(){var cv=document.getElementById('cf-canvas'),ctx=cv.getContext('2d'),sl=document.getElementById('cf-a'),out=document.getElementById('cf-out'),av=document.getElementById('cf-av');
+var N=600,dt=0.01,s=7;function rnd(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function g(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var th=[],w=[],acc=[];for(var k=0;k<N;k++){var t=k*dt;th.push(25*Math.sin(0.9*t)+10*Math.sin(2.3*t));}
+for(k=0;k<N;k++){var t2=k*dt;var dth=(k>0?(th[k]-th[k-1])/dt:0);w.push(dth+2.0+0.6*g());acc.push(th[k]+4*g()+3*Math.sin(2*Math.PI*8*t2));}
+function draw(){var a=parseFloat(sl.value);av.textContent=a.toFixed(3);var gy=[th[0]],fu=[th[0]];for(var k=1;k<N;k++){gy.push(gy[k-1]+w[k]*dt);fu.push(a*(fu[k-1]+w[k]*dt)+(1-a)*acc[k]);}
+var W=cv.width,H=cv.height,pad=34;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#ddd';ctx.lineWidth=1;ctx.font='12px IBM Plex Sans, Arial, sans-serif';ctx.fillStyle='#555';
+[-40,-20,0,20,40].forEach(function(v){var y=H/2-v*(H-2*pad)/100;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.fillText(v+'°',2,y+4);});
+function line(arr,col,lw,dash){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();for(var k=0;k<N;k++){var x=pad+k*(W-pad-8)/(N-1),y=H/2-arr[k]*(H-2*pad)/100;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.setLineDash([]);}
+line(acc,'#c4c4c4',1);line(gy,'#8a8a8a',1.6,[6,4]);line(th,'#1a1a1a',1.4);line(fu,'#1f5fbf',2.4);
+function rms(a){var e=0;for(var k=0;k<N;k++)e+=(a[k]-th[k])*(a[k]-th[k]);return Math.sqrt(e/N).toFixed(1);}
+out.innerHTML=T.rms+' '+T.acc+': <strong>'+rms(acc)+'°</strong> · '+T.gyro+': <strong>'+rms(gy)+'°</strong> · '+T.fused+': <strong>'+rms(fu)+'°</strong>';}
+var T={"rms":"Середньоквадратична похибка —","acc":"акселерометр","gyro":"гіроскоп","fused":"фільтр"};sl.addEventListener('input',draw);draw();})();</script>
+
+<h2>11. На сесії</h2>
+<p>Наприкінці студенти запитали про сесію. Буде <strong>самостійна робота з проєктування компанії</strong> — дуже схожа на завдання до другої атестації (див. <a href="lecture-17.html#assessment-2">заняття 17</a>), але з прикладами. Компанію генеруєте <strong>власну</strong>; приклади стосуються саме генерування власної компанії.</p>
+<h2>Практичне завдання (від редакції)</h2>
+<p>Продовжте курсовий шлях «компанія → клієнт → proposal → команда».</p>
+<ol>
+<li>Оберіть у своїй компанії одну <strong>non-billable</strong> роль: архітект офісу компетенцій, associate-менеджер, керівник нового напряму.</li>
+<li>Заповніть <strong>картку вакансії</strong>: публічна частина (назва, абзац, вимоги, обов’язки) і внутрішня (причина, діапазон, бонус, категорія проєкту A–E, 10 питань для HR).</li>
+<li>Налаштуйте <strong>workflow</strong>: скільки етапів, хто проводить, у якому порядку технічне й менеджерське інтерв’ю — і чому (час чи гроші?). Перевірте вибір у калькуляторі з розділу 5.</li>
+<li>Напишіть <strong>посібник інтерв’юера</strong> на 45–60 хвилин: блоки з часом, по 3 питання в кожному з полем «Очікуємо» й шкалою 0–5.</li>
+<li>Проведіть <strong>симуляцію</strong> з одногрупником: один — інтерв’юер, другий — кандидат. Інтерв’юер мусить: зробити симетричне знайомство, пояснити «чому ми тут», жодного особистого питання, дати відповідь на питання, яких кандидат не знав, і закінчити вчасно. Поміняйтеся ролями.</li>
+</ol>
+<h2>Практичні висновки</h2>
+<ul>
+<li>Billable — батарейка: функція, що генерує виручку; hard/soft ≈ 70/30. Non-billable — акумулятор: людина на роки; hard/soft ≈ 60/40 … 50/50; відбір довший.</li>
+<li>Non-billable — офіцери компанії: C-level, директори, багато менеджерів, офіси компетенцій, маркетинг і продажі.</li>
+<li>Notice для billable — дзеркало договору з клієнтом; асиметрія 2:1 — результат переговорів, а не хитрість. Для non-billable — внутрішні правила, і їх можна обговорювати.</li>
+<li>Non-billable позиція народжується з перевантаження: директор-пожежник і позичений менеджер — тимчасові рішення, вакансія — постійне.</li>
+<li>Картка вакансії має публічну частину (назва, абзац, вимоги, обов’язки) і внутрішню (причина, діапазон, бонус, категорія A–E, 10 питань).</li>
+<li>Workflow конфігурує той, хто відкриває вакансію. Порядок менеджер ↔ експерт — вибір між часом і грошима. Експерти — окремими дзвінками, менеджери — можна разом.</li>
+<li>Хто перший назвав ціну — той програв (але пам’ятайте про ефект якоря і директиву ЄС). Сильній людині, яка просить мало, — благородний жест; сильній, яка просить більше, — інколи варто дати.</li>
+<li>Гроші на non-billable — з бюджету юніту (медіана від HR) або від strategic group (верхня межа). У другому випадку — торгуйтеся.</li>
+<li>Інтерв’ю: симетричне знайомство, чому ми тут, формат і ризики, розмова, Q&amp;A, вчасно. Не знає кандидат — відповідь дає інтерв’юер.</li>
+<li>Посібник інтерв’юера: блоки з часом, «Очікуємо», шкала 0–5, і три питання: що зробили особисто, чому так, як перевірили.</li>
+</ul>
+<h2>Питання для самоперевірки</h2>
+<ol>
+<li>Чим billable відрізняється від non-billable з погляду того, хто платить і коли повертаються гроші?</li>
+<li>Чи завжди part-time означає менше годин? Наведіть приклад із лекції.</li>
+<li>Кого в компанії зазвичай відносять до non-billable і чому викладач називає їх офіцерами?</li>
+<li>Поясніть метафору батарейки й акумулятора. Що таке lagom?</li>
+<li>Чому на співбесіді billable вага hard skills вища, ніж на non-billable?</li>
+<li>Звідки береться notice billable-інженера? Що станеться, якщо він буде довшим або коротшим за клієнтський?</li>
+<li>Чому виникає асиметрія notice і як її пояснити кандидатові?</li>
+<li>Які типові notice для директора, C-level і інженерного менеджменту? Чому компанія хоче короткий notice зі свого боку?</li>
+<li>Які три варіанти має директор перевантаженої команди? Чому позичений менеджер — лише тимчасове рішення?</li>
+<li>Що входить у публічну частину вакансії, а що — лише у внутрішню?</li>
+<li>Навіщо категорія проєкту A–E?</li>
+<li>Які вимоги до 10 питань для HR? Наведіть два свої приклади.</li>
+<li>Що робить AI-асистент у workflow викладача — і чого він не робить?</li>
+<li>Якого рівня має бути технічний інтерв’юер?</li>
+<li>Чому експертів краще не ставити на один дзвінок, а менеджерів — можна?</li>
+<li>Як порядок «менеджер ↔ експерт» пов’язаний із часом і грошима?</li>
+<li>Які три відповіді на питання про очікування на скринінгу назвав викладач? Яку з них заборонено питати в ЄС за директивою 2023/970?</li>
+<li>Що робити, якщо кандидат просить набагато менше за діапазон? А більше?</li>
+<li>Чим бюджет юніту відрізняється від рішення strategic group?</li>
+<li>Опишіть структуру співбесіди. Що робить нормальний інтерв’юер, коли кандидат не знає відповіді?</li>
+<li>Чим LQR відрізняється від PID? Що таке LQG? Звідки запізнення MPC?</li>
+<li>Що поєднує комплементарний фільтр і як параметр α впливає на дрейф і шум?</li>
+</ol>
+<h2>Що далі</h2>
+<p><strong>Прогноз редакції</strong>, а не анонс: курс підходить до сесії. Найімовірніше — підготовка до самостійної роботи з проєктування власної компанії з прикладами й повторення ланцюжка «компанія → лід → proposal → вимоги й архітектура → план → команда».</p>
+<h2>Перевірені посилання</h2>
+<ul>
+<li>Директива (ЄС) 2023/970 про прозорість оплати праці, стаття 5 — інформація про оплату до працевлаштування: <a href="https://eur-lex.europa.eu/eli/dir/2023/970/oj" rel="noopener" target="_blank">https://eur-lex.europa.eu/eli/dir/2023/970/oj</a></li>
+<li>Кодекс законів про працю України, ст. 25 — заборона вимагати під час укладення трудового договору деякі відомості та документи: <a href="https://zakon.rada.gov.ua/laws/show/322-08" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/322-08</a></li>
+<li>Закон України «Про засади запобігання та протидії дискримінації в Україні»: <a href="https://zakon.rada.gov.ua/laws/show/5207-17" rel="noopener" target="_blank">https://zakon.rada.gov.ua/laws/show/5207-17</a></li>
+<li>Galinsky A. D., Mussweiler T. First offers as anchors: the role of perspective-taking and negotiator focus // Journal of Personality and Social Psychology. 2001. 81(4). P. 657–669: <a href="https://doi.org/10.1037/0022-3514.81.4.657" rel="noopener" target="_blank">https://doi.org/10.1037/0022-3514.81.4.657</a></li>
+<li>PX4: архітектура контролерів (каскад rate / attitude / velocity / position): <a href="https://docs.px4.io/main/en/flight_stack/controller_diagrams.html" rel="noopener" target="_blank">https://docs.px4.io/main/en/flight_stack/controller_diagrams.html</a></li>
+<li>Greenhouse — система обробки кандидатів (ATS), яку згадав викладач: <a href="https://www.greenhouse.com/" rel="noopener" target="_blank">https://www.greenhouse.com/</a></li>
+</ul></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Викладання</b><p style="margin-top:8px">Авторські навчальні матеріали Дмитра Гуменного.</p><a class="footer-about" href="../../about.html">Про автора →</a></div>
+<div class="footer-links"><b>Курс</b><a href="index.html">Огляд курсу</a><a href="lecture-17.html">Заняття 17</a><a href="lecture-18.html">Заняття 18</a><a href="lecture-19.html">Заняття 19</a></div>
+<div class="footer-links"><b>Контекст</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">КПІ · кафедра ІПЗЕ</a><a href="index.html">Усі навчальні матеріали</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Конфіденційність</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../../assets/js/locale.js"></script><script defer src="../../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../../assets/js/site-nav.js?v=20261219-mnav1"></script></body></html>

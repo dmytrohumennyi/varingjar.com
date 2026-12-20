@@ -4,7 +4,7 @@ Rebuilt from primary transcripts on 2026-09-28 by explicit author request.
 
 ## Preservation rule
 
-Sessions 01–06 are frozen after this reconstruction; sessions 07–18 were appended under the same rule and are frozen as published (revisions 2026-10-28, 2026-11-11, 2026-11-18 and 2026-12-04). Future lecture uploads **append** new sessions. Existing sessions are not shortened, paraphrased, regenerated or silently corrected. If a later correction is necessary, add a dated erratum rather than rewriting history.
+Sessions 01–06 are frozen after this reconstruction; sessions 07–19 were appended under the same rule and are frozen as published (revisions 2026-10-28, 2026-11-11, 2026-11-18, 2026-12-04 and 2026-12-20). Future lecture uploads **append** new sessions. Existing sessions are not shortened, paraphrased, regenerated or silently corrected. If a later correction is necessary, add a dated erratum rather than rewriting history.
 
 ## Source chain
 
@@ -28,6 +28,7 @@ Sessions 01–06 are frozen after this reconstruction; sessions 07–18 were app
 | 16 | 11.11.2026 | [R16-2026-11-11.md](R16-2026-11-11.md) | [raw](../source-transcripts/2026-11-11.md) |
 | 17 | 17.11.2026 | [R17-2026-11-17.md](R17-2026-11-17.md) | [raw](../source-transcripts/2026-11-17.md) |
 | 18 | 01.12.2026 | [R18-2026-12-01.md](R18-2026-12-01.md) | [raw](../source-transcripts/2026-12-01.md) (student names redacted in the assessment-results passage) |
+| 19 | 08.12.2026 | [R19-2026-12-08.md](R19-2026-12-08.md) | [raw](../source-transcripts/2026-12-08.md) (volunteer’s name and home town redacted; a personal announcement about another student removed) |
 
 ## Update protocol for every new upload
 
