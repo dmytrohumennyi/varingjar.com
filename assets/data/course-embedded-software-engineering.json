@@ -3,7 +3,7 @@
   "version": "2026-12-20",
   "structure": "module-grouped",
   "publishedLectures": 19,
-  "nextLecture": 20,
+  "nextLecture": null,
   "modules": [
     {
       "id": "01",
@@ -30,5 +30,8 @@
       "status": "planned"
     }
   ],
-  "note": "Add future lectures to the appropriate module. The UI groups lectures by module; the top course map never expands into a 50-item timeline."
+  "note": "Add future lectures to the appropriate module. The UI groups lectures by module; the top course map never expands into a 50-item timeline.",
+  "status": "completed",
+  "assessment": "assessment.html",
+  "additionalMaterial": "field-report.html"
 }

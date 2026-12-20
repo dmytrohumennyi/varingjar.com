@@ -3,6 +3,7 @@
  * Google Apps Script, прив'язаний до Google Таблиці. Інструкція — tools/exams/README.md.
  * Конфігурація кожної сесії (білети, час, вікно складання) читається з сайту: assets/data/exams/<id>.json.
  * Для кожної сесії — свій аркуш «Журнал · <id>», для кожного курсу — «Список · <курс>».
+ * Також приймає відгуки на матеріали (action "feedback") — аркуш «Відгуки» і лист з автоматичною темою.
  *
  * Захист:
  *  - особа: одноразовий код на email студента; необов'язковий список студентів (аркуш «Список»);
@@ -56,6 +57,7 @@ function doPost(e) {
     lock.waitLock(20000);
     const d = JSON.parse(e.postData.contents || '{}');
     const now = new Date();
+    if (d.action === 'feedback') return feedback_(d, now);
     let cfg; try { cfg = exam_(d.exam); } catch (x) { return err_('Невідома або недоступна сесія складання.'); }
     const TICKETS = cfg.tickets, TIME_LIMIT_MIN = Number(cfg.time_limit_min || 60), ALLOWED_DOMAINS = cfg.allowed_domains || [];
     if (cfg.open_from && now < new Date(cfg.open_from)) return err_('Складання ще не відкрито. Початок: ' + fmt_(new Date(cfg.open_from)));
@@ -141,6 +143,30 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+}
+
+/** Відгук на навчальний матеріал: лист викладачеві з автоматичною темою + рядок в аркуші «Відгуки». */
+function feedback_(d, now) {
+  if (d.website) return out_({ ok: true });                       // пастка для ботів
+  const course = clean_(d.course, 80), material = clean_(d.material, 160), topic = clean_(d.topic, 80), page = clean_(d.page, 300);
+  const name = clean_(d.name, 120), group = clean_(d.group, 20), email = clean_(d.email, 120).toLowerCase();
+  const rating = Math.min(5, num_(d.rating)), text = clean_(d.text, 6000, true);
+  if (!course || !material) return err_('Невідомий матеріал.');
+  if (text.trim().length < 20) return err_('Напишіть відгук щонайменше з 20 символів.');
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err_('Перевірте email або залиште поле порожнім.');
+  const cache = CacheService.getScriptCache(), who = 'fb:' + (email || norm_(name) || 'anon'), day = 'fb:day:' + Utilities.formatDate(now, 'Europe/Kyiv', 'yyyyMMdd');
+  const nWho = Number(cache.get(who) || 0), nDay = Number(cache.get(day) || 0);
+  if (nWho >= 5 || nDay >= 300) return err_('Забагато відгуків за короткий час. Спробуйте пізніше.');
+  cache.put(who, String(nWho + 1), 3600); cache.put(day, String(nDay + 1), 86400);
+  sh_('Відгуки', ['Час', 'Курс', 'Матеріал', 'Тема', 'Оцінка', 'ПІБ', 'Група', 'Email', 'Відгук', 'Сторінка'])
+    .appendRow([now, course, material, topic, rating || '', name, group, email, text, page]);
+  const subject = '[Відгук · ' + course + '] ' + material + (topic ? ' · ' + topic : '') + (rating ? ' · ' + rating + '/5' : '') + (group ? ' · ' + group : '');
+  const body = 'Курс: ' + course + '\nМатеріал: ' + material + '\nТема відгуку: ' + (topic || '—') + '\nОцінка: ' + (rating ? rating + ' / 5' : '—') +
+    '\nВід: ' + (name || 'анонімно') + (group ? ', ' + group : '') + (email ? ', ' + email : '') + '\nЧас: ' + fmt_(now) + '\nСторінка: ' + (page || '—') + '\n\n' + text + '\n';
+  const msg = { to: NOTIFY_EMAIL, subject: subject, body: body };
+  if (email) msg.replyTo = email;
+  MailApp.sendEmail(msg);
+  return out_({ ok: true });
 }
 
 function roster_(course, name, group, email) {
