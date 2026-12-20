@@ -15,6 +15,7 @@
  */
 const SITE = 'https://varingjar.com';           // звідки брати конфігурацію сесій: SITE/assets/data/exams/<id>.json
 const NOTIFY_EMAIL = 'dhumennyi@edu.kpi.ua';     // куди надсилати відповіді
+const SHEET_ID = '';                             // ID Google Таблиці (якщо скрипт не прив’язаний до таблиці)
 const CODE_TTL_MIN = 15, CODE_MAX_SENDS = 3, CODE_MAX_TRIES = 5;
 const SIMILARITY_FLAG = 0.35;                    // поріг схожості відповідей (0–1)
 const CODES = 'Коди';
@@ -46,7 +47,7 @@ function setup(examId) {
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('SECRET')) p.setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid());
   MailApp.sendEmail(NOTIFY_EMAIL, 'Залік: бекенд налаштовано — ' + cfg.id,
-    'Таблиця: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '\nСесія: ' + cfg.title + '\nБілетів: ' + cfg.tickets.length +
+    'Таблиця: ' + book_().getUrl() + '\nСесія: ' + cfg.title + '\nБілетів: ' + cfg.tickets.length +
     '\nЩоб допускати лише своїх студентів, заповніть аркуш «' + rosterName_(cfg.course) + '» (ПІБ, група, за бажання email).');
 }
 function doGet() { return out_({ ok: true, service: 'vj-exam' }); }
@@ -170,7 +171,7 @@ function feedback_(d, now) {
 }
 
 function roster_(course, name, group, email) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(rosterName_(course));
+  const sh = book_().getSheetByName(rosterName_(course));
   if (!sh) return 'off';
   const v = sh.getDataRange().getValues().slice(1).filter(r => String(r[0]).trim());
   if (!v.length) return 'off';
@@ -221,8 +222,12 @@ function receipt_(exam, email, ticket, when, a) {
   const secret = PropertiesService.getScriptProperties().getProperty('SECRET') || 'prvpz';
   return hash_(secret + '|' + exam + '|' + email + '|' + ticket + '|' + when.toISOString() + '|' + a.join('\u241e')).slice(0, 10).toUpperCase();
 }
+function book_() {
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID') || SHEET_ID;
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
 function sh_(name, head) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = book_();
   let sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); }
   return sh;
