@@ -42,7 +42,9 @@ function journal_(id) {
   if (h.join('|') !== HEAD.join('|')) sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
   return sh;
 }
-function iso_(ms) { return new Date(Number(ms)).toISOString(); }
+function tsw_(ms) { return 't' + Math.round(ms); }   // мітка часу як текст: таблиця не перетворює її на дату
+function tsr_(v) { return v instanceof Date ? v.getTime() : Number(String(v).replace(/^t/, '')); }
+function iso_(v) { return new Date(tsr_(v)).toISOString(); }
 function txt_(d) { return "'" + fmt_(d); }   // дата як текст — щоб таблиця не перетворювала її у своєму поясі
 function rosterName_(course) { return 'Список · ' + course; }
 
@@ -100,7 +102,7 @@ function doPost(e) {
       const t = pool[rand_(pool.length)];
       const deadline = new Date(now.getTime() + TIME_LIMIT_MIN * 60000);
       const r = HEAD.map(() => ''); r[C['Email']] = email; r[C['ПІБ']] = name; r[C['Група']] = group; r[C['Білет']] = t.n;
-      r[C['Видано']] = txt_(now); r[C['Дедлайн']] = txt_(deadline); r[C['Видано, мс']] = now.getTime(); r[C['Дедлайн, мс']] = deadline.getTime();
+      r[C['Видано']] = txt_(now); r[C['Дедлайн']] = txt_(deadline); r[C['Видано, мс']] = tsw_(now.getTime()); r[C['Дедлайн, мс']] = tsw_(deadline.getTime());
       r[C['Токен']] = token; r[C['Повторних входів']] = 0;
       sh.appendRow(r);
       return out_({ ok: true, status: 'new', ticket: t.n, token: token, issuedAt: now.toISOString(), deadline: deadline.toISOString() });
@@ -113,12 +115,12 @@ function doPost(e) {
       if (Number(d.ticket) !== Number(row[C['Білет']])) return err_('Дані не збігаються з виданим білетом.');
       const a = (Array.isArray(d.answers) ? d.answers : []).slice(0, 6).map((x, i) => clean_(x, i === 5 ? 12000 : 8000, true));
       while (a.length < 6) a.push('');
-      const link = clean_(d.link, 500), m = d.meta || {}, late = now.getTime() > Number(row[C['Дедлайн, мс']]);
+      const link = clean_(d.link, 500), m = d.meta || {}, late = now.getTime() > tsr_(row[C['Дедлайн, мс']]);
       const typed = Number(m.typed || 0), total = a.join('').length;
       const sim = similarity_(rows, idx, a);
       const receipt = receipt_(cfg.id, email, row[C['Білет']], now, a);
       const vals = {
-        'Надіслано': txt_(now), 'Надіслано, мс': now.getTime(), 'Прострочено': late ? 'так' : '', 'Відповідь 1': a[0], 'Відповідь 2': a[1], 'Відповідь 3': a[2], 'Відповідь 4': a[3], 'Відповідь 5': a[4],
+        'Надіслано': txt_(now), 'Надіслано, мс': tsw_(now.getTime()), 'Прострочено': late ? 'так' : '', 'Відповідь 1': a[0], 'Відповідь 2': a[1], 'Відповідь 3': a[2], 'Відповідь 4': a[3], 'Відповідь 5': a[4],
         'Практичне': a[5], 'Посилання': link, 'Виходів із вкладки': num_(m.blur), 'Поза вкладкою, с': num_(m.away), 'Спроб вставити': num_(m.paste),
         'Спроб копіювати': num_(m.copy), 'Набрано / довжина': typed + ' / ' + total, 'Схожість': sim.text, 'Квитанція': receipt, 'Браузер': clean_(m.ua, 200)
       };
@@ -193,10 +195,10 @@ function sendCode_(ckey, email, name, title, now) {
   const sh = sh_(CODES, ['Ключ', 'Хеш коду', 'Діє до, мс', 'Спроб', 'Надіслано кодів', 'Вікно з, мс']), v = sh.getDataRange().getValues();
   let i = v.findIndex((r, k) => k > 0 && r[0] === ckey);
   let sends = 0, win = now.getTime();
-  if (i > 0 && now.getTime() - Number(v[i][5]) < 3600000) { sends = Number(v[i][4]); win = Number(v[i][5]); }
+  if (i > 0 && now.getTime() - tsr_(v[i][5]) < 3600000) { sends = Number(v[i][4]); win = tsr_(v[i][5]); }
   if (sends >= CODE_MAX_SENDS) return err_('Забагато запитів коду. Спробуйте пізніше або зверніться до викладача.');
   const code = String(100000 + rand_(900000));
-  const rec = [ckey, hash_(ckey + ':' + code), now.getTime() + CODE_TTL_MIN * 60000, 0, sends + 1, win];
+  const rec = [ckey, hash_(ckey + ':' + code), tsw_(now.getTime() + CODE_TTL_MIN * 60000), 0, sends + 1, tsw_(win)];
   if (i > 0) sh.getRange(i + 1, 1, 1, 6).setValues([rec]); else sh.appendRow(rec);
   MailApp.sendEmail({ to: email, subject: title + ': код для складання — ' + code,
     body: name + ', ваш код: ' + code + '\nДіє ' + CODE_TTL_MIN + ' хвилин. Нікому його не передавайте.\nЯкщо ви не запитували код, просто проігноруйте цей лист.' });
@@ -207,7 +209,7 @@ function checkCode_(ckey, code, now) {
   const i = v.findIndex((r, k) => k > 0 && r[0] === ckey);
   if (i < 1 || !v[i][1]) return 'Спершу отримайте код на email.';
   if (Number(v[i][3]) >= CODE_MAX_TRIES) return 'Забагато невдалих спроб. Отримайте новий код.';
-  if (!(Number(v[i][2]) > now.getTime())) return 'Код прострочено. Отримайте новий.';
+  if (!(tsr_(v[i][2]) > now.getTime())) return 'Код прострочено. Отримайте новий.';
   if (hash_(ckey + ':' + code.trim()) !== v[i][1]) { sh.getRange(i + 1, 4).setValue(Number(v[i][3]) + 1); return 'Неправильний код.'; }
   sh.getRange(i + 1, 2, 1, 3).setValues([['', v[i][2], 0]]);
   return true;
@@ -231,8 +233,10 @@ function receipt_(exam, email, ticket, when, a) {
   return hash_(secret + '|' + exam + '|' + email + '|' + ticket + '|' + when.toISOString() + '|' + a.join('\u241e')).slice(0, 10).toUpperCase();
 }
 function book_() {
-  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID') || SHEET_ID;
-  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('SHEET_ID') || SHEET_ID;
+  const ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  if (p.getProperty('TZ_SET') !== ss.getId()) { ss.setSpreadsheetTimeZone('Europe/Kiev'); p.setProperty('TZ_SET', ss.getId()); }
+  return ss;
 }
 function sh_(name, head) {
   const ss = book_();
