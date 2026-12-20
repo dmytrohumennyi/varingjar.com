@@ -1,0 +1,39 @@
+.assess .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:640px){.assess .table-scroll table{min-width:560px}}
+.assess .ticket{border:1px solid var(--line);padding:16px 20px;margin:0 0 16px;break-inside:avoid;page-break-inside:avoid}
+.assess .ticket h3{margin:0 0 8px}
+.assess .tk-q{margin:0 0 10px;padding-left:1.4em}.assess .tk-q li{margin:6px 0}
+.assess .tk-prac{margin:0;padding-top:10px;border-top:1px dashed var(--line)}
+.assess .tk-ref{font-size:.85em;white-space:nowrap;opacity:.8}
+.assess .tk-pts{font-size:.85em;border:1px solid var(--line);padding:0 6px;margin-left:4px;white-space:nowrap}
+.assess .tk-pts::after{content:" бал."}
+html[lang=en] .assess .tk-pts::after{content:" pt"}html[lang=de] .assess .tk-pts::after{content:" P."}
+.draw{border:1px solid var(--line);padding:18px 20px;margin:24px 0}
+.draw .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.draw label{display:flex;flex-direction:column;gap:6px}
+.draw input[type=text],.draw input[type=number],.draw select{width:100%;padding:7px 9px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit}
+.draw select option{color:#111}
+.draw .chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:normal}
+.draw button{font:inherit;padding:9px 14px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.draw button.primary{background:var(--text);color:var(--bg,#000)}
+.draw button:disabled{opacity:.4;cursor:not-allowed}
+.draw .big{font-size:2.6rem;font-weight:700;letter-spacing:.02em;margin:14px 0 4px;min-height:1.2em}
+.draw .drawn{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.draw .drawn ol{padding-left:1.4em}.draw .drawn li{margin:8px 0}
+.draw .score{width:4.2em!important;display:inline-block!important;margin-left:8px;padding:3px 6px!important}
+.draw .res{font-size:1.1em;margin:12px 0}
+.draw .timer{font-variant-numeric:tabular-nums;font-size:1.4em;font-weight:600}
+.draw .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media print{.site-header,.site-footer,.page-hero .hero-actions,.course-context-v3,.no-print,.draw{display:none!important}
+ body{background:#fff!important;color:#000!important}.assess .ticket{border:1px solid #000;color:#000}.assess a{color:#000;text-decoration:none}
+ .assess .tk-q li,.assess .tk-prac{color:#000}}
+
+.draw .ex-q{display:block;margin:18px 0;text-transform:none;letter-spacing:normal;font-size:1em}
+.draw .ex-q>span{display:block;margin-bottom:8px;line-height:1.5}
+.draw textarea,.draw input[type=url]{width:100%;padding:9px 10px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit;line-height:1.5;resize:vertical}
+.draw .ex-note,.draw .ex-warn{border:1px solid var(--line);padding:12px 14px;margin:0 0 14px}
+.draw .ex-small{font-size:.88em;opacity:.8;margin:10px 0 0}
+.ex-msg{margin:12px 0 0}.ex-err{color:#e5484d}
+.assess blockquote strong{font-weight:700}
+.draw .ex-q,.draw .ex-q>span{font-size:1rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.55}
+.draw label.chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:.95rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.5}.draw label.chk input{width:auto;margin-top:4px;flex:0 0 auto}

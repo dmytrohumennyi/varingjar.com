@@ -1,0 +1,34 @@
+{
+ "id": "prvpz-2026-winter",
+ "course": "prvpz",
+ "title": "ПРВПЗ — залік, зимова сесія 2026/2027",
+ "bank": "banks/prvpz.json",
+ "tickets": 25,
+ "seed": 20270111,
+ "points": {
+  "theory_each": 5,
+  "practical": 15,
+  "pass": 60,
+  "max_total": 100
+ },
+ "time_limit_min": 60,
+ "open_from": "",
+ "open_to": "",
+ "allowed_domains": [],
+ "page": {
+  "dir": "teaching/embedded-software-engineering",
+  "file": "assessment.html",
+  "shell": "lecture-19.html",
+  "source": "pages/prvpz",
+  "langs": {
+   "en": "",
+   "uk": "uk/",
+   "de": "de/"
+  }
+ },
+ "groups": [
+  "ТВ-41",
+  "ТВ-42",
+  "ТВ-43"
+ ]
+}

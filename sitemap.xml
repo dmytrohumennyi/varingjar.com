@@ -629,6 +629,21 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/teaching/embedded-software-engineering/lecture-19.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/teaching/embedded-software-engineering/lecture-19.html"/>
   </url>
+  <url><loc>https://varingjar.com/teaching/embedded-software-engineering/assessment.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/teaching/embedded-software-engineering/assessment.html"/>
+  </url>
+  <url><loc>https://varingjar.com/uk/teaching/embedded-software-engineering/assessment.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/teaching/embedded-software-engineering/assessment.html"/>
+  </url>
+  <url><loc>https://varingjar.com/de/teaching/embedded-software-engineering/assessment.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://varingjar.com/uk/teaching/embedded-software-engineering/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://varingjar.com/de/teaching/embedded-software-engineering/assessment.html"/>
+  </url>
 <!-- RESEARCH-DOCS-SITEMAP:START -->
   <url>
     <xhtml:link rel="alternate" hreflang="en" href="https://varingjar.com/knowledge/start-here.html"/>

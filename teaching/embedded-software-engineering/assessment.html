@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><script id="theme-prepaint">(function(){try{var k='varingjarTheme',s=null,c=null,q=null;try{s=localStorage.getItem(k);}catch(e){}try{var m=document.cookie.match(/(?:^|;\s*)varingjarTheme=(light|dark)(?:;|$)/);c=m?m[1]:null;}catch(e){}try{var x=new URL(location.href).searchParams.get('theme');if(x==='light'||x==='dark')q=x;}catch(e){}var f=location.protocol==='file:';var t=(f&&q)||((s==='light'||s==='dark')?s:null)||c||q||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><script id="locale-bootstrap">(function(){try{var CURRENT="en";var TARGETS={"en":"assessment.html","uk":"../../uk/teaching/embedded-software-engineering/assessment.html","de":"../../de/teaching/embedded-software-engineering/assessment.html"};var SUP=['en','uk','de'];function valid(x){return SUP.indexOf(x)>=0;}function save(x){try{localStorage.setItem('varingjarLanguage',x);}catch(e){}try{document.cookie='varingjarLanguage='+x+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}function fromCookie(){try{var m=document.cookie.match(/(?:^|;\s*)varingjarLanguage=(en|uk|de)(?:;|$)/);return m?m[1]:null;}catch(e){return null;}}var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}var s=null;if(valid(q)){s=q;save(q);}else{try{s=localStorage.getItem('varingjarLanguage');}catch(e){}if(!valid(s))s=fromCookie();}var l=null;if(valid(s)){l=s;}else if(CURRENT==='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=/^uk(?:-|$)/.test(b)?'uk':(/^de(?:-|$)/.test(b)?'de':'en');}if(l&&l!==CURRENT&&TARGETS[l]){var u=new URL(TARGETS[l],location.href);if(valid(q))u.searchParams.set('lang',l);try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')u.searchParams.set('theme',t);}catch(e){}location.replace(u.href);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18416808811">
+</script>
+<script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'AW-18416808811');
+   </script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Assessment and Exam Tickets — Væringjar II</title><meta content="How the final grade is formed, what a ticket is worth and how answers are scored — and the electronic exam itself: a random ticket, one written answer sent straight to the lecturer. All 25 tickets are open for preparation." name="description"/>
+<link href="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3" rel="icon" type="image/png"/><link href="../../assets/css/site-main.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="../../assets/css/site-layout.css?v=20261111-vj1" rel="stylesheet"/>
+<link href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html" rel="canonical"/><link href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html" hreflang="en" rel="alternate"/><link href="https://varingjar.com/uk/teaching/embedded-software-engineering/assessment.html" hreflang="uk" rel="alternate"/><link href="https://varingjar.com/de/teaching/embedded-software-engineering/assessment.html" hreflang="de" rel="alternate"/><link href="https://varingjar.com/teaching/embedded-software-engineering/assessment.html" hreflang="x-default" rel="alternate"/><meta content="Væringjar II" property="og:site_name"/><meta content="Assessment and Exam Tickets" property="og:title"/><meta content="How the final grade is formed, what a ticket is worth and how answers are scored — and the electronic exam itself: a random ticket, one written answer sent straight to the lecturer. All 25 tickets are open for preparation." property="og:description"/><meta content="website" property="og:type"/><meta content="https://varingjar.com/teaching/embedded-software-engineering/assessment.html" property="og:url"/><meta content="https://varingjar.com/assets/img/vaeringjar-emblem.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Assessment and Exam Tickets" name="twitter:title"/><meta content="How the final grade is formed, what a ticket is worth and how answers are scored — and the electronic exam itself: a random ticket, one written answer sent straight to the lecturer. All 25 tickets are open for preparation." name="twitter:description"/><link href="../../assets/css/strict-template.css?v=20261111-vj1" rel="stylesheet"/><script id="wide-view-prepaint">(function(){try{localStorage.removeItem('varingjarWideView')}catch(e){}try{sessionStorage.removeItem('varingjarWideView')}catch(e){}try{document.cookie='varingjarWideView=;path=/;max-age=0'}catch(e){}}());</script><script defer src="../../assets/js/wide-view.js?v=20261021-wide-v2"></script><style id="lecture-figure-style">.lecture-notes-content figure.lecture-figure{margin:28px 0;padding:0;max-width:100%}.lecture-notes-content figure.lecture-figure a{display:block;border:0;background:#fff;padding:10px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}.lecture-notes-content figure.lecture-figure img{display:block;width:100%;height:auto;margin:0 auto}.lecture-notes-content figure.lecture-figure-small{max-width:560px}.lecture-notes-content figure.lecture-figure-wide{width:min(1180px,calc(100vw - 48px));max-width:none}.lecture-notes-content figure.lecture-figure figcaption{margin-top:10px}.lecture-notes-content .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.lecture-notes-content .table-scroll table{min-width:600px;width:600px;max-width:none!important;table-layout:auto}}</style><link href="../../assets/css/vj-theme.css?v=20261219-mnav1" rel="stylesheet"/>
+<style id="exam-style">.assess .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:640px){.assess .table-scroll table{min-width:560px}}
+.assess .ticket{border:1px solid var(--line);padding:16px 20px;margin:0 0 16px;break-inside:avoid;page-break-inside:avoid}
+.assess .ticket h3{margin:0 0 8px}
+.assess .tk-q{margin:0 0 10px;padding-left:1.4em}.assess .tk-q li{margin:6px 0}
+.assess .tk-prac{margin:0;padding-top:10px;border-top:1px dashed var(--line)}
+.assess .tk-ref{font-size:.85em;white-space:nowrap;opacity:.8}
+.assess .tk-pts{font-size:.85em;border:1px solid var(--line);padding:0 6px;margin-left:4px;white-space:nowrap}
+.assess .tk-pts::after{content:" бал."}
+html[lang=en] .assess .tk-pts::after{content:" pt"}html[lang=de] .assess .tk-pts::after{content:" P."}
+.draw{border:1px solid var(--line);padding:18px 20px;margin:24px 0}
+.draw .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.draw label{display:flex;flex-direction:column;gap:6px}
+.draw input[type=text],.draw input[type=number],.draw select{width:100%;padding:7px 9px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit}
+.draw select option{color:#111}
+.draw .chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:normal}
+.draw button{font:inherit;padding:9px 14px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.draw button.primary{background:var(--text);color:var(--bg,#000)}
+.draw button:disabled{opacity:.4;cursor:not-allowed}
+.draw .big{font-size:2.6rem;font-weight:700;letter-spacing:.02em;margin:14px 0 4px;min-height:1.2em}
+.draw .drawn{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.draw .drawn ol{padding-left:1.4em}.draw .drawn li{margin:8px 0}
+.draw .score{width:4.2em!important;display:inline-block!important;margin-left:8px;padding:3px 6px!important}
+.draw .res{font-size:1.1em;margin:12px 0}
+.draw .timer{font-variant-numeric:tabular-nums;font-size:1.4em;font-weight:600}
+.draw .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media print{.site-header,.site-footer,.page-hero .hero-actions,.course-context-v3,.no-print,.draw{display:none!important}
+ body{background:#fff!important;color:#000!important}.assess .ticket{border:1px solid #000;color:#000}.assess a{color:#000;text-decoration:none}
+ .assess .tk-q li,.assess .tk-prac{color:#000}}
+
+.draw .ex-q{display:block;margin:18px 0;text-transform:none;letter-spacing:normal;font-size:1em}
+.draw .ex-q>span{display:block;margin-bottom:8px;line-height:1.5}
+.draw textarea,.draw input[type=url]{width:100%;padding:9px 10px;background:transparent;color:inherit;border:1px solid var(--line);font:inherit;line-height:1.5;resize:vertical}
+.draw .ex-note,.draw .ex-warn{border:1px solid var(--line);padding:12px 14px;margin:0 0 14px}
+.draw .ex-small{font-size:.88em;opacity:.8;margin:10px 0 0}
+.ex-msg{margin:12px 0 0}.ex-err{color:#e5484d}
+.assess blockquote strong{font-weight:700}
+.draw .ex-q,.draw .ex-q>span{font-size:1rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.55}
+.draw label.chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:.95rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.5}.draw label.chk input{width:auto;margin-top:4px;flex:0 0 auto}
+</style></head><body class="site-page teaching-page reader-page strict-template-v1 strict-template-v2"><header class="site-header"><nav aria-label="Primary navigation" class="nav">
+<a class="brand" href="../../index.html"><span aria-hidden="true" class="brand-mark"><img alt="" class="brand-emblem" src="../../assets/img/vaeringjar-emblem.png?v=20260904-emblem-local3"/></span><span class="brand-copy">VÆRINGJAR II<small>POWERED BY DMYTRO HUMENNYI</small></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<div class="nav-links"><a href="../../idea.html">Idea</a><a href="../../research.html">Results</a><a class="active" href="index.html">Teaching</a><a href="../../collaboration.html">Collaborate</a><a href="../../about.html">About</a></div>
+<div aria-label="Language" class="lang-switch"><a aria-current="page" class="active" data-lang="en" href="assessment.html?lang=en" hreflang="en" lang="en">EN</a><a data-lang="uk" href="../../uk/teaching/embedded-software-engineering/assessment.html?lang=uk" hreflang="uk" lang="uk">UA</a><a data-lang="de" href="../../de/teaching/embedded-software-engineering/assessment.html?lang=de" hreflang="de" lang="de">DE</a></div></nav></header><main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">Teaching / Assessment · exam session</div><h1>Assessment and Exam Tickets</h1><p class="lead reader-lead">How the final grade is formed, what a ticket is worth and how answers are scored — and the electronic exam itself: a random ticket, one written answer sent straight to the lecturer. All 25 tickets are open for preparation.</p><div class="reader-badges"><span>25 tickets</span><span>5 + 1 per ticket</span><span>40 points per ticket</span><span>max 100 total</span></div><div class="hero-actions"><a class="btn btn-ghost" href="#rules">Rules ↓</a><a class="btn btn-ghost" href="#tickets">All tickets ↓</a><a class="btn btn-primary" href="#take-exam">Take the exam ↓</a></div></div></section><section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">Embedded Software Engineering / ASSESSMENT · prvpz-2026-winter</div><div class="course-context-nav"><a class="previous" href="index.html">Course overview</a></div></div></section><section class="full-lecture-notes"><div class="container lecture-notes-shell"><article class="lecture-article lecture-notes-content assess" lang="en"><h2 id="system">1. Assessment system</h2>
+<p>The final grade has two parts, and together they <strong>never exceed 100 points</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Points</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semester rating</strong></td>
+<td>up to 100</td>
+<td>Attendance and work in class, independent work (second assessment), bonus points from the final meeting. Already entered in KPI Campus</td>
+</tr>
+<tr>
+<td><strong>Exam ticket</strong></td>
+<td>up to 40</td>
+<td>A written electronic answer to one random ticket: 5 theory questions and 1 practical task</td>
+</tr>
+<tr>
+<td><strong>Final</strong></td>
+<td>up to 100</td>
+<td><strong>Final = min(100; semester rating + ticket points)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>60 or more in the semester</strong> — the pass is already earned. Students may take a ticket <strong>voluntarily</strong> to raise the grade.</li>
+<li><strong>Below 60</strong> — at the session you <strong>top up the missing points</strong> by answering a ticket.</li>
+<li>Ticket points are <strong>added</strong> to the semester rating, but the total is capped at 100: arriving with 85 and scoring 30 gives 100, not 115.</li>
+<li>A ticket is worth at most 40. With a semester rating <strong>below 20</strong>, even a perfect answer cannot reach 60 — contact the lecturer in advance.</li>
+</ul>
+<p><strong>Examples.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Semester</th>
+<th>Ticket</th>
+<th>Calculation</th>
+<th>Final</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>53</td>
+<td>12</td>
+<td>53 + 12</td>
+<td>65</td>
+<td>pass (satisfactory)</td>
+</tr>
+<tr>
+<td>57</td>
+<td>2</td>
+<td>57 + 2</td>
+<td>59</td>
+<td>fail — 1 point short</td>
+</tr>
+<tr>
+<td>72</td>
+<td>20</td>
+<td>72 + 20</td>
+<td>92</td>
+<td>pass (very good)</td>
+</tr>
+<tr>
+<td>85</td>
+<td>30</td>
+<td>85 + 30 = 115 → 100</td>
+<td>100</td>
+<td>pass (excellent)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scale</strong> (KPI rating system):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Points</th>
+<th>Grade</th>
+<th>Pass/fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>95–100</td>
+<td>excellent</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>85–94</td>
+<td>very good</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>75–84</td>
+<td>good</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>65–74</td>
+<td>satisfactory</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>60–64</td>
+<td>sufficient</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>below 60</td>
+<td>unsatisfactory</td>
+<td>fail</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="price">2. Ticket value and answer accuracy</h2>
+<p>A ticket is worth <strong>40 points</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Part of the ticket</th>
+<th>Count</th>
+<th>Points each</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theory questions (one from each of the 5 course blocks)</td>
+<td>5</td>
+<td>0–5</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Practical task</td>
+<td>1</td>
+<td>0–15</td>
+<td>15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>40</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How the accuracy of a theory answer is scored (0–5):</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Points</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5</strong></td>
+<td>Precise and complete, course terms used correctly, an example from a session or the student's own company</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Correct, with minor inaccuracies or without an example</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>The essence is there, but one key part is missing or there is a significant inaccuracy</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Fragmentary: some correct points, terms mixed up</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Only general words related to the topic</td>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>No answer, or the answer is wrong</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How the practical task is scored (0–15):</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+<th>What is checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>0–5</td>
+<td>The right course approach or artefact is chosen (HARA table, capacity calculation, vacancy card, etc.)</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>0–5</td>
+<td>Numbers are correct, the artefact is complete and usable</td>
+</tr>
+<tr>
+<td>Justification</td>
+<td>0–5</td>
+<td>The student explains why the solution is as it is and links it to practice or their own company</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Content</strong> is assessed, not length: a short precise answer beats a long general one. Answers copied verbatim from the notes or generated by AI score 0.</p>
+<h2 id="rules">3. Exam rules</h2>
+<blockquote>
+<p><strong>Only one answer is accepted — the first.</strong> Resubmission is impossible. If the points are not enough, the next attempt is <strong>only at the next exam session</strong>.</p>
+</blockquote>
+<ol>
+<li><strong>The format is electronic and written.</strong> The exam takes place in the form below on this page; answers are emailed to the lecturer automatically.</li>
+<li><strong>Your details and code.</strong> Enter your full name, group and the email you use at the university. A <strong>one-time code</strong> (valid for 15 minutes) is sent to that email — without it the ticket will not open. The answer is credited in KPI Campus by these details, so check them. If the lecturer has uploaded the group list, only listed students can get a ticket.</li>
+<li><strong>A random ticket.</strong> After you enter the code, the server randomly picks one of the 25 tickets (Google's random generator; tickets are dealt evenly to keep repeats within a group to a minimum). You cannot choose or change the ticket.</li>
+<li><strong>The ticket is locked to you.</strong> Reloading, another browser or device show <strong>the same</strong> ticket (by email and by name plus group), and every re-entry is logged. The answer can be submitted only from the last window where the ticket was opened.</li>
+<li><strong>Time — 60 minutes</strong> from receiving the ticket, counted by the server, not your computer. A later answer is accepted but marked as late; the lecturer may lower the grade.</li>
+<li><strong>A draft is kept</strong> in your browser while you write, but only the "Submit answer" button sends it.</li>
+<li><strong>On your own.</strong> No help from other people and no AI assistants. The course notes are open for preparation, but you write the answer in your own words.</li>
+<li><strong>Confirmation.</strong> After submitting you see a message and a <strong>receipt code</strong> on screen and receive a receipt email with a copy of your answer. Keep the code: it confirms the answer was accepted exactly as sent.</li>
+<li><strong>The result</strong> appears in KPI Campus after grading. If you disagree, send the lecturer a reasoned justification.</li>
+<li><strong>The date and hours</strong> are in the lecturer's announcement. Outside that window the form does not open.</li>
+</ol>
+<h3 id="integrity">Integrity and protection against cheating</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>What the system does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Someone takes the exam for you</td>
+<td>A one-time code to your email; if available, a check against the group list</td>
+</tr>
+<tr>
+<td>A second attempt or "redrawing" the ticket</td>
+<td>Ticket, session token and answer are locked to you on the server; only the first answer is accepted; re-entries are counted</td>
+</tr>
+<tr>
+<td>Sharing answers</td>
+<td>Random tickets without repeats while free ones remain; an automatic similarity check against other students' answers</td>
+</tr>
+<tr>
+<td>Copying ready-made text or AI</td>
+<td>Pasting into answer fields is disabled; paste and copy attempts, leaving the page and time away, and the share of hand-typed text are recorded</td>
+</tr>
+<tr>
+<td>Forging an answer or receipt</td>
+<td>Answers are stored on the lecturer's server; each accepted answer has a cryptographically signed receipt code</td>
+</tr>
+</tbody>
+</table></div>
+<p>These data are a signal, not a verdict. If in doubt, the lecturer <strong>may invite you to a short oral check</strong> (5–10 minutes) on your ticket's questions. Failing to confirm independent work means 0 points for the ticket.</p>
+<h2 id="prepare">4. How to prepare</h2>
+<ul>
+<li><strong>Prepare from the whole list.</strong> There will be no other questions, but which of the 25 tickets you get is decided by the generator, so you need to know them all. The exam is held in Ukrainian, so the tickets are given in the language of instruction.</li>
+<li>Each question links to the session where the topic was covered. Notes for all 19 sessions are on the <a href="index.html">course page</a>.</li>
+<li>Each ticket has one question from each block:</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Topic</th>
+<th>Sessions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Embedded systems, the team and business models</td>
+<td>1–2, 5</td>
+</tr>
+<tr>
+<td>B</td>
+<td>From unknown company to client: lead, trade show, discovery, RFI/RFQ, proposal</td>
+<td>3–4, 7–12</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Standards, requirements, architecture, phases, pricing and risk</td>
+<td>5–6, 13–14</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Delivery: Kanban, Scrum, Trello, Jira, sprint planning</td>
+<td>15–17</td>
+</tr>
+<tr>
+<td>E</td>
+<td>People: billable and non-billable hiring, vacancy, interview, offer</td>
+<td>18–19</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Practical tasks</strong> are best done on the example of <strong>your own company</strong> from the second assessment (<a href="lecture-17.html#assessment-2">session 17</a>) — that shows both the method and the link to practice.</li>
+<li>Self-check: if you can write an answer with an example in 5–7 minutes, you are ready for 4–5 points. The whole ticket has 60 minutes, so practise writing concisely.</li>
+</ul>
+<h2 id="take-exam">5. The exam</h2>
+<div class="draw" id="exam" data-exam="prvpz-2026-winter" data-src="../../assets/data/exams/prvpz-2026-winter.json">
+<div id="ex-closed" class="ex-note" hidden><strong>The form is not open yet.</strong> It will open on the exam day announced by the lecturer. Meanwhile, prepare from all tickets below.</div>
+<form id="ex-start" autocomplete="on" novalidate>
+<p style="margin-top:0">Enter your details and get a one-time code by email. After you enter the code, the server draws your ticket and starts the 60-minute timer.</p>
+<div class="row">
+<label>Full name<input id="ex-name" name="name" type="text" required maxlength="120" placeholder="Surname First name Patronymic"/></label>
+<label>Group<select id="ex-group" name="group"><option>ТВ-41</option><option>ТВ-42</option><option>ТВ-43</option></select></label>
+<label>University email<input id="ex-email" name="email" type="email" required maxlength="120" placeholder="name@edu.kpi.ua"/></label>
+</div>
+<label class="chk" style="margin-top:12px"><input id="ex-honest" type="checkbox"/> I will answer on my own, without other people’s help or AI assistants, and I understand that only my first answer is accepted.</label>
+<p class="ex-small">Your name, group, email and answers go only to the lecturer (email and an exam log) for grading.</p>
+<div class="btns"><button type="submit" class="primary" id="ex-go">Email me a code</button></div>
+<div id="ex-step2" hidden><div class="row" style="margin-top:12px"><label>Code from the email<input id="ex-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"/></label></div>
+<div class="btns"><button type="button" class="primary" id="ex-open">Open ticket</button><button type="button" id="ex-again">Change details</button></div></div>
+</form>
+<p id="ex-msg" class="ex-msg" aria-live="polite"></p>
+<div id="ex-ticket" hidden></div>
+</div><script type="application/json" id="exam-i18n">{"loc": "en-GB", "ticket": "Ticket", "prac": "Practical task", "issued": "Issued", "deadline": "Deadline", "left": "Time left", "link": "Link to a drawing or photo for the practical task (optional — Google Drive, open to view):", "once": "Only your first submission is accepted. After pressing the button you cannot change or resend your answer; a resit is possible only at the next exam session.", "send": "Submit answer (once)", "needName": "Enter your full name (surname and first name at least).", "needEmail": "Enter a valid email.", "needHonest": "Confirm that you will answer on your own.", "drawing": "Drawing a ticket…", "fail": "Something went wrong. Try again.", "net": "No connection to the server. Check the internet and try again — your draft is saved.", "already": "Your answer was already accepted on {t}. Only the first answer counts; a resit is possible at the next exam session.", "existing": "This ticket was already issued to you on {t}; the timer continues from that moment.", "late": "time is up — submit now", "emptyWarn": "{n} answer(s) are empty.", "confirm": "Submit your answer? It can be sent only once.", "sending": "Sending…", "done": "Your answer was accepted on {t}. A receipt with a copy has been sent to your email. The result will appear in KPI Campus.", "lateNote": "It was submitted after the 60-minute limit and is marked as late.", "sendCode": "Email me a code", "codeLbl": "Code from the email", "open": "Open ticket", "codeSent": "A code was sent to {e}. Check the spam folder too. The code is valid for 15 minutes.", "needCode": "Enter the 6-digit code from the email.", "integrity": "Leaving the page and time away, and attempts to paste or copy text are recorded during the exam. Pasting into answer fields is disabled.", "pasteBlocked": "Pasting is disabled — write the answer yourself.", "receipt": "Receipt code", "again": "Change details"}</script><script src="../../assets/js/exam-config.js"></script><script defer src="../../assets/js/exam-client.js?v=20261220"></script>
+
+<h2 id="tickets">6. Tickets</h2>
+<article class="ticket" id="ticket-1"><h3>Ticket 1</h3><ol class="tk-q"><li>З яких ролей складається інженерна команда вбудованого проєкту, окрім трьох основних потоків? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Що таке RFI і як на нього відповідати? Що таке «подвійне дно» в RFI? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Чому Fixed Price на виробничу частину embedded-проєкту небезпечний? Що таке гібридний контракт? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Чому архітектуру роблять до формування команди й вибору інструментів? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>«Хто перший назвав ціну, той програв»: як відповідати на питання про очікування і що змінює директива ЄС 2023/970? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Оцінка в story points.</strong> Команда з 6 осіб оцінила сторі: 3, 5, 5, 8, 13, 5 SP (1 SP = 2 дні). Що ви робите з крайніми значеннями, яку оцінку приймаєте і чому округлюєте вгору? Чи влізе ця сторі в спринт з ємністю 15 SP і планом на 80 %, якщо там уже 9 SP? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-2"><h3>Ticket 2</h3><ol class="tk-q"><li>Чому вбудовану систему не можна розглядати як «просто software»? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Які три обов’язкові артефакти має інженерна компанія перед виставкою і що має робити QR-код на картці? <a class="tk-ref" href="lecture-07.html">Session 7</a> <span class="tk-pts">5</span></li><li>Чому бізнес-аналітик спочатку робить декомпозицію, а не пише вимоги? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Які аргументи на користь планування на 80 % ємності можна навести замовникові? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Як побудований посібник інтерв’юера: блоки, «Очікуємо», шкала 0–5 і три питання до кожного блоку? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Delivery chain і BOM.</strong> Опишіть фізичний delivery chain виробу вашої компанії від схеми до серійної поставки й позначте ланки, що можуть потрапити на критичний шлях. Наведіть приклад, коли дешевша BOM дає дорожчу систему. <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-3"><h3>Ticket 3</h3><ol class="tk-q"><li>Які три engineering streams утворюють ядро embedded-команди і чим відрізняються обов’язки HW-, FW- і Mech-інженерів? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Як referral переносить довіру між компаніями? Що робити, якщо referral немає? <a class="tk-ref" href="lecture-03.html">Session 3</a> <span class="tk-pts">5</span></li><li>Чим process assessment model (Automotive SPICE) відрізняється від product safety standard? Які capability levels має ASPICE? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Чим Trello відрізняється від Jira для інженерного проєкту? Чому відсутність правил переходів у Trello небезпечна? <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">5</span></li><li>Що має бути в офері? Чим gross відрізняється від net? Чому відмова має бути з поясненням? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Non-billable картка вакансії.</strong> Для ролі associate-менеджера або архітекта офісу компетенцій складіть картку вакансії: публічна частина (назва, абзац, вимоги, обов’язки) і внутрішня (причина, діапазон, бонус, категорія проєкту A–E, 5 питань для HR). <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-4"><h3>Ticket 4</h3><ol class="tk-q"><li>Що таке фізичний delivery chain вбудованого виробу і з яких кроків він складається? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Чому discovery «болю» клієнта має передувати technology pitch? <a class="tk-ref" href="lecture-03.html">Session 3</a> <span class="tk-pts">5</span></li><li>Які три рівні збірки є у фізичному виробі і чому власна роль assembly вигідна компанії? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Навіщо планувати офлайн на фізичній дошці, якщо є Jira? Що таке PI Planning у SAFe? <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">5</span></li><li>Які вимоги до «10 питань» для рекрутера на першому контакті? Наведіть три приклади. <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Traceable estimate.</strong> Складіть оцінку PoC невеликої плати керування: людино-години за ролями і non-human resources (обладнання, компоненти, прототипи, сертифікація, логістика). Покажіть, як кожен рядок оцінки простежується до вимоги чи задачі. <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-5"><h3>Ticket 5</h3><ol class="tk-q"><li>Яка властивість робить вбудоване ПЗ відмінним від довільної desktop- чи web-програми? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Навіщо вести всю переписку до договору в одному email-ланцюжку і чому перший лист пише «знайоме обличчя»? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Які фази має проєкт вбудованої системи і який outcome кожної фази для замовника? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Чому після кожної зміни статусу варто лишати коментар? Чим небезпечний перехід In Progress → Done з автоматичним merge? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Як локація впливає на рейт-карту? Що відповісти клієнтові, який хоче «польську команду за українськими рейтами»? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: HARA для PoC.</strong> Для PoC робота-маніпулятора (або продукту вашої компанії з другої атестації) складіть таблицю з 4 ризиків: опис, контроль, severity і probability (1–5), рівень ризику, межі low / medium / high, action plan. Які ризики беремо в PoC? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-6"><h3>Ticket 6</h3><ol class="tk-q"><li>Яку функцію виконує CAN-трансивер і чому гальванічну розв’язку не слід ототожнювати з CAN? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Яке питання допомагає перейти від загального інтересу клієнта до рівня firmware, HAL, middleware чи application? <a class="tk-ref" href="lecture-11.html">Session 11</a> <span class="tk-pts">5</span></li><li>Чому Fixed Price дорожчий за Time &amp; Material за той самий обсяг робіт? Які ризики лишаються у виконавця за T&amp;M? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Що таке precondition і чому все, що треба зробити до старту проєкту, закидають у backlog? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Які поля має вакансія і що з цього майже ніколи не публікують? Що таке «зоопарк» must have? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Billable-вакансія.</strong> Візьміть одну роль з proposal вашої компанії й напишіть вакансію: назва, локація, must have (не більше 6 пунктів), що робитиме, nice to have, trial. Зарплатний діапазон визначте, але поясніть, чому не публікуєте. Додайте 5 питань для рекрутера з відповідями так/ні або числом. <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-7"><h3>Ticket 7</h3><ol class="tk-q"><li>Чому найнижча ціна BOM не завжди означає найнижчу вартість системи? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Чим погоджена зустріч відрізняється від надісланого календарного інвайту? Навіщо agenda? <a class="tk-ref" href="lecture-11.html">Session 11</a> <span class="tk-pts">5</span></li><li>Чим T&amp;M відрізняється від T&amp;M з верхньою межею («з шапочкою»)? Чому PoC можна брати у Fixed Price? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Що має містити description тікета і що таке definition of done? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Кого в компанії відносять до non-billable і чому їх називають «офіцерами»? Чи завжди part-time означає менше годин? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Декомпозиція продукту в Jira.</strong> Декомпозуйте продукт вашої компанії: 1 епік → 3 сторі → по 2–3 таски. Для епіку й бага перелічіть потрібні поля. Напишіть description і definition of done для однієї сторі. <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-8"><h3>Ticket 8</h3><ol class="tk-q"><li>Чому периферійний контролер у MCU ще не дорівнює готовому фізичному інтерфейсу? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Де проходить межа між доказом спроможності й безкоштовним engineering для потенційного клієнта? <a class="tk-ref" href="lecture-04.html">Session 4</a> <span class="tk-pts">5</span></li><li>Які non-human resources треба врахувати в оцінці embedded-проєкту і що робить estimate traceable? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Як у Jira встановити залежність між тікетами і що таке наслідування залежностей? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Звідки береться потреба в людині? Які три ситуації проходять за одним workflow найму? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Гібридний контракт і збірка.</strong> Для виробу вашої компанії розділіть роботи: що робите самі, що віддаєте вендору, за якою моделлю (FP / T&amp;M) і чому. Які з трьох рівнів збірки тримаєте в себе? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-9"><h3>Ticket 9</h3><ol class="tk-q"><li>Хто в компанії відповідає за supply chain виробу і на якому етапі його треба залучати? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Які формати участі в професійній події розглянуто в курсі і чому подія — ще й джерело market intelligence? <a class="tk-ref" href="lecture-03.html">Session 3</a> <span class="tk-pts">5</span></li><li>Яким має бути requirement? Що означає atomic requirement і чому вимога без методу верифікації слабка? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Що таке PMBOK і навіщо менеджерові сертифікація? Коли SAFe виправданий, а коли його рутини не окупаються? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Скільки етапів співбесіди — норма і що перевіряє кожен? Чому європейські клієнти рідко перевіряють технічні навички? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Way of work для замовника.</strong> Розкладіть проєкт вашої компанії на фази R&amp;D → PoC → MVP → робочі пакети → фіналізація. Для кожної фази вкажіть outcome для замовника, а для gates G1 і G2 — критерій переходу й можливі рішення. <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-10"><h3>Ticket 10</h3><ol class="tk-q"><li>Чим ESD відрізняється від EMC? Яку роль відіграє екранування? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Навіщо version control для pre-sale документів? Як змінюється номер версії proposal між рецензіями й відправками? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Що таке конус невизначеності і як фаза R&amp;D на нього впливає? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Як декомпозувати продукт (наприклад, активну підвіску) на епіки, сторі й таски? Які поля потрібні епіку, а які — багу? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Як народжується non-billable позиція? Які три варіанти має директор перевантаженої команди? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Підготовка до виставки.</strong> Ваша компанія їде на реальну конференцію 2027 року. Складіть чекліст: хто їде і з якими ролями, які артефакти беремо, що є KPI зустрічі, що робимо протягом дня після контакту і протягом тижня. <a class="tk-ref" href="lecture-09.html">Session 9</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-11"><h3>Ticket 11</h3><ol class="tk-q"><li>Чому право на IP не можна визначати лише зі слова «outsourcing»? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Чим RFQ відрізняється від RFI і RFC? Чому RFQ існує окремо від RFC після старту проєкту? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Чим T&amp;M і Fixed Price відрізняються з комерційного погляду? Чому legal / liability risk не визначається лише моделлю ціни? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Що таке workflow у Jira і як його налаштувати? Чому у workflow для багів залишили Hold? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Що входить у публічну, а що — у внутрішню частину картки вакансії? Навіщо категорія проєкту A–E? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Перший архітектурний ескіз.</strong> Намалюйте перший architecture sketch продукту вашої компанії: основні блоки, інтерфейси, зовнішні системи. Покажіть на V-model, як одна системна вимога пов’язана з тестом, що її перевіряє. <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-12"><h3>Ticket 12</h3><ol class="tk-q"><li>Хто такий servant manager / servant leader і чому ця модель працює в інженерній команді? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Що Proposal інтегрує з попередніх етапів pre-sale? З яких розділів складається технічна пропозиція? <a class="tk-ref" href="lecture-08.html">Session 8</a> <span class="tk-pts">5</span></li><li>Чим outcome R&amp;D відрізняється від outcome PoC? Чим PoC відрізняється від MVP? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Чому перший спринт може бути довшим за наступні? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Що таке маржа і чому в компанії є її нижня межа? Коли компанія свідомо йде в мінус і хто це вирішує? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Структура proposal.</strong> Складіть зміст технічної пропозиції для продукту вашої компанії: розділи, reference basis (стандарти), ролі команди, way of work, комерційна модель. Як нумеруватимете версії від першого драфту до відправки замовнику? <a class="tk-ref" href="lecture-08.html">Session 8</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-13"><h3>Ticket 13</h3><ol class="tk-q"><li>Які інженерні ролі потрібні, щоб перейти від прототипу «на колінці» до серійного виробу? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Чому Engagement і Partnership можуть пропонувати різні бізнес-моделі в одному сценарії? Чим background IP відрізняється від foreground IP? <a class="tk-ref" href="lecture-11.html">Session 11</a> <span class="tk-pts">5</span></li><li>Як провести HARA, хто має в ньому брати участь і з яких полів складається таблиця? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Як свята замовника та відпустки команди впливають на ємність спринту? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Звідки береться notice billable-інженера? Чому виникає асиметрія notice і як її пояснити кандидатові? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Вимоги й верифікація.</strong> Stakeholder need: «Оператор хоче за 10 секунд дізнатися, що виріб на стенді несправний». Сформулюйте user story, 3 атомарні системні вимоги з методом верифікації і розкладіть їх на вимоги до HW, SW і Mech. <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-14"><h3>Ticket 14</h3><ol class="tk-q"><li>Чому дефект ПЗ у вбудованій системі може перетворитися на апаратну проблему або проблему безпеки? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Чому небезпечно, коли vendor мимоволі переходить у роль buyer? Коли відмовитися від угоди — теж результат? <a class="tk-ref" href="lecture-09.html">Session 9</a> <span class="tk-pts">5</span></li><li>Навіщо Proposal потрібен reference basis? Що таке ієрархія framework → standard → guideline? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Чому перший спринт не варто завантажувати на 100 % ємності? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Що таке bench і utilization? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Follow-up і запрошення на експертну зустріч.</strong> Напишіть перший follow-up-лист контакту з виставки і запрошення на експертну зустріч: слоти, інструмент зв’язку, agenda. Хто з вашої компанії йде на зустріч, яка роль кожного і хто відкриває зустріч? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-15"><h3>Ticket 15</h3><ol class="tk-q"><li>Коли bare-metal / HAL-підхід може бути кращим за стек на основі ОС? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Яким має бути перше follow-up-повідомлення і чому запрошення з конкретними слотами працює краще? <a class="tk-ref" href="lecture-10.html">Session 10</a> <span class="tk-pts">5</span></li><li>Які чотири види вибору перевіряє PoC і чому вибір того, що брати в PoC, роблять через HARA? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Якою має бути ціль спринту? Наведіть приклад для першого спринту. <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Як вакансія проходить шлях від менеджера до рекрутерів? Навіщо intake-зустріч і чому фристайл працює краще за анкету? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Відповідь на RFI.</strong> Замовник надіслав RFI з питаннями про досвід команди, стандарти, розмір компанії, підхід до PoC і орієнтовну ціну. Сформулюйте короткі несуперечливі відповіді, покажіть, де тут «подвійне дно», і що ви розкриєте лише в proposal. <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-16"><h3>Ticket 16</h3><ol class="tk-q"><li>Як оптимізують вартість виробу в масовому виробництві і де межа такої оптимізації? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Як проходить експертна зустріч із замовником: ролі, хто відкриває зустріч, хто першим ділиться екраном? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Як піти назустріч замовнику, який хоче Fixed Price на всі фази? Що таке комбінована модель за фазами? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Як із backlog отримати дату завершення проєкту? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Опишіть структуру співбесіди. Що робить нормальний інтерв’юер, коли кандидат не знає відповіді? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Від backlog до дати завершення.</strong> Backlog оцінено у 96 SP, ємність команди — 15 SP на 2-тижневий спринт, плануємо на 80 %. Перший спринт — 3 тижні, старт 11.01.2027. Скільки спринтів потрібно і яка орієнтовна дата завершення? Сформулюйте ціль першого спринту. <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-17"><h3>Ticket 17</h3><ol class="tk-q"><li>Що продає продуктова компанія, а що — сервісна? Які ризики має кожна модель? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Чим one-pager відрізняється від комерційного proposal? <a class="tk-ref" href="lecture-07.html">Session 7</a> <span class="tk-pts">5</span></li><li>Чому CE marking не треба називати просто «ISO certification»? Що дає гармонізований стандарт у ЄС? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Як обчислити ємність спринту? Наведіть розрахунок для 3 інженерів, спринту 2 тижні й 1 SP = 2 дні. <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Чим billable відрізняється від non-billable з погляду того, хто платить, і чому одне — тактика, а друге — стратегія? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Спринти й свята.</strong> Плануєте спринти на січень–лютий 2027 для команди з 3 інженерів (спринт 2 тижні, 1 SP = 2 дні). У замовника в цей період 2 вихідні свята, один інженер у відпустці тиждень. Порахуйте ємність кожного спринту і поясніть, як це врахувати в цілях спринтів і в комунікації із замовником. <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-18"><h3>Ticket 18</h3><ol class="tk-q"><li>Чому procurement і логістика можуть потрапити на критичний шлях проєкту? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Чому повернення з конференції має закінчуватися інженерним звітом, а не лише списком контактів? <a class="tk-ref" href="lecture-10.html">Session 10</a> <span class="tk-pts">5</span></li><li>Чим спрощена оцінка severity × probability відрізняється від класифікації S/E/C → ASIL за ISO 26262? Чим HARA відрізняється від TARA? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Чому середню оцінку команди округлюють угору і навіщо обговорювати крайні значення? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>У якому порядку менеджер переглядає пакет рекрутера? Назвіть чотири аномалії в CV і що про них запитати. <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Канбан-дошка й workflow.</strong> Намалюйте канонічну дошку з п’ятьма статусами й дозволеними переходами. Проведіть одну задачу вашого проєкту через усі статуси: які коментарі, оцінки й повернення з Review можливі? Чому не дозволяємо In Progress → Done з автоматичним merge? <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-19"><h3>Ticket 19</h3><ol class="tk-q"><li>Чому «ідея» ще не є технологією? Що потрібно, щоб з’явився шанс на технологію? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Що є KPI зустрічі на виставці і що відбувається в перші 30 секунд розмови? <a class="tk-ref" href="lecture-09.html">Session 9</a> <span class="tk-pts">5</span></li><li>Що таке gate, які три результати на ньому можливі і хто ухвалює рішення? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">5</span></li><li>Звідки взялася канбан-дошка? Які п’ять статусів має канонічна дошка і що означає кожен? <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">5</span></li><li>Чим LQR відрізняється від PID, що таке LQG і що поєднує комплементарний фільтр? (технічний розбір із симуляції) <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Модель ціноутворення за фазами.</strong> Для фаз вашого проєкту оберіть Fixed Price, T&amp;M або T&amp;M з верхньою межею й обґрунтуйте. Замовник наполягає на Fixed Price усюди — що ви запропонуєте? <a class="tk-ref" href="lecture-13.html">Session 13</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-20"><h3>Ticket 20</h3><ol class="tk-q"><li>Як закупівля компонентів і виробництво впливають на терміни embedded-проєкту? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Хто має прийти на першу зустріч після виставки і навіщо там представник delivery? <a class="tk-ref" href="lecture-10.html">Session 10</a> <span class="tk-pts">5</span></li><li>Чим системні вимоги відрізняються від вимог до SW, HW і Mech? Чому назва технології не завжди має бути вимогою? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Як співвідносяться system requirements і hardware requirements у Jira? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Чим відрізняються рекрутинг і ресурсна команда? Чому спершу шукають усередині компанії? <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Precondition backlog.</strong> Складіть backlog передумов для старту проєкту вашої компанії (8–10 задач): порядок, зв’язки blocked by, епік Precondition. Поясніть, чому архітектура йде до формування команди й вибору інструментів. <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-21"><h3>Ticket 21</h3><ol class="tk-q"><li>Чому в автомобільній галузі важлива функціональна безпека (ISO 26262) і що вона вимагає від процесу розробки? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Хто такий technical champion і чим він відрізняється від просто senior-інженера? <a class="tk-ref" href="lecture-03.html">Session 3</a> <span class="tk-pts">5</span></li><li>Чим stakeholder need, user story і system requirement відрізняються? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Чому без пріоритетів дошка не працює? Чим перепризначення задачі відрізняється від зміни її статусу? <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">5</span></li><li>Звідки беруться гроші на non-billable: чим бюджет юніту відрізняється від рішення strategic group? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Переговори про зарплату.</strong> Діапазон вакансії — 4–7 тис. €. Три кандидати на скринінгу: А — «зараз отримую 6»; Б — «хочу 8»; В — сильний інженер, який каже «хочу 2». Що ви робите з кожним, які офери надсилаєте і що зміниться, якщо наймаєте в країні ЄС? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-22"><h3>Ticket 22</h3><ol class="tk-q"><li>Де проходить межа між архітектом (system engineer) і менеджером? <a class="tk-ref" href="lecture-02.html">Session 2</a> <span class="tk-pts">5</span></li><li>Чим режим «замовник питає» відрізняється від режиму «замовник каже»? Навіщо команді другий екран і внутрішній чат? <a class="tk-ref" href="lecture-12.html">Session 12</a> <span class="tk-pts">5</span></li><li>Чому staffing lead time треба показати ще до старту контракту? Що робити, якщо scope після договору відрізняється від pre-sale? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Чим Kanban відрізняється від Scrum? Поясніть на прикладі заміни мишки й розробки плати. <a class="tk-ref" href="lecture-15.html">Session 15</a> <span class="tk-pts">5</span></li><li>Як конфігурують workflow кандидата? Як порядок «менеджер ↔ експерт» пов’язаний із часом і грошима? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Посібник інтерв’юера.</strong> Складіть посібник на 30 хвилин для firmware-інженера: 3 блоки з часом, по 2 питання в кожному з рядком «Очікуємо» і шкалою 0–5. Опишіть, як відкриєте й закриєте співбесіду. <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-23"><h3>Ticket 23</h3><ol class="tk-q"><li>Які обмеження NDA реально накладає на інженера — під час роботи й після неї? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Чим лід відрізняється від випадкового контакту і від підписаного замовлення? <a class="tk-ref" href="lecture-04.html">Session 4</a> <span class="tk-pts">5</span></li><li>Які три параметри лежать в основі automotive HARA / ASIL? <a class="tk-ref" href="lecture-05.html">Session 5</a> <span class="tk-pts">5</span></li><li>Навіщо конвертувати задачу в епік, а не створювати епік заново? Як задати залежність між епіками? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Поясніть метафору батарейки й акумулятора. Чому вага hard skills на billable-співбесіді вища? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Notice і workflow.</strong> У договорі з клієнтом: ми попереджаємо клієнта про заміну інженера за 6 тижнів, клієнт нас — за 4 тижні. (1) Які терміни notice ви впишете в договір з інженером і як поясните асиметрію кандидатові? (2) 12 кандидатів, інтерв’ю 1 год, година менеджера 40 €, експерта 60 €; після менеджера проходять 50 %, після експерта 40 %. Порівняйте порядок «спершу менеджер» і «спершу експерт» за грошима й часом менеджера. <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-24"><h3>Ticket 24</h3><ol class="tk-q"><li>Чим functional safety відрізняється від cybersecurity? Назвіть стандарти для кожної осі в automotive. <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Яка мета initial meeting і чому case studies треба підбирати під конкретного клієнта? <a class="tk-ref" href="lecture-04.html">Session 4</a> <span class="tk-pts">5</span></li><li>Що має показати перша архітектурна діаграма і як V-model пов’язує вимоги з доказами тестування? <a class="tk-ref" href="lecture-06.html">Session 6</a> <span class="tk-pts">5</span></li><li>Що входить у precondition проєкту робота-маніпулятора і чому саме в такому порядку? <a class="tk-ref" href="lecture-17.html">Session 17</a> <span class="tk-pts">5</span></li><li>Як визначають notice для non-billable позицій і чому компанія хоче короткий notice зі свого боку? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Маржа ролі.</strong> Ставка для клієнта — 42 €/год, 160 оплачуваних годин на місяць, вартість інженера для компанії — 3 200 €/міс, нижня межа маржі компанії — 4 000 €/міс. Чи проходить роль межу? Запропонуйте два шляхи, якщо ні, і скажіть, хто ухвалює рішення про відступ. <a class="tk-ref" href="lecture-18.html">Session 18</a> <span class="tk-pts">15</span></p></article><article class="ticket" id="ticket-25"><h3>Ticket 25</h3><ol class="tk-q"><li>Чим аутстафінг відрізняється від проєктної розробки як моделі ІТ-бізнесу? <a class="tk-ref" href="lecture-01.html">Session 1</a> <span class="tk-pts">5</span></li><li>Як зібраний на виставці контакт перетворюється на кваліфікований лід, а не просто рядок в Excel? <a class="tk-ref" href="lecture-07.html">Session 7</a> <span class="tk-pts">5</span></li><li>Як скласти детальний план першого епіку: де стоять gates G1–G4 і навіщо рев’ю hardware двічі? <a class="tk-ref" href="lecture-14.html">Session 14</a> <span class="tk-pts">5</span></li><li>Що таке 1 story point і як оцінюють решту задач? Чому story points не дорівнюють годинам? <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">5</span></li><li>Якого рівня має бути технічний інтерв’юер? Чому експертів не ставлять на один дзвінок, а менеджерів — можна? <a class="tk-ref" href="lecture-19.html">Session 19</a> <span class="tk-pts">5</span></li></ol><p class="tk-prac"><strong>Practical task: Ємність спринту.</strong> Команда — 4 інженери, спринт 2 тижні, 1 SP = 2 робочі дні одного інженера. На спринт припадає 1 державне свято замовника, один інженер бере 2 дні відпустки. Порахуйте ємність спринту в SP, план на 80 % і поясніть замовникові, чому не 100 %. <a class="tk-ref" href="lecture-16.html">Session 16</a> <span class="tk-pts">15</span></p></article></article></div></section></main><footer class="site-footer"><div class="container footer-grid">
+<div><b style="color:var(--text)">Væringjar II · Teaching</b><p style="margin-top:8px">Author teaching materials by Dmytro Humennyi.</p><a class="footer-about" href="../../about.html">About the author →</a></div>
+<div class="footer-links"><b>Course</b><a href="index.html">Course overview</a><a href="lecture-17.html">Session 17</a><a href="lecture-18.html">Session 18</a><a href="lecture-19.html">Session 19</a></div>
+<div class="footer-links"><b>Context</b><a href="https://ipze.kpi.ua/" rel="noopener" target="_blank">KPI · Software Engineering in Power Engineering</a><a href="index.html">All teaching materials</a></div>
+</div><a class="footer-privacy" href="../../privacy.html">Privacy</a></footer><script src="../../assets/js/site.js?v=20261014-theme-v710"></script><script src="../../assets/js/locale.js"></script><script defer src="../../assets/js/site-tree.js?v=20261028-nav3"></script><script defer src="../../assets/js/site-nav.js?v=20261219-mnav1"></script></body></html>
