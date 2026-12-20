@@ -73,14 +73,14 @@ def form_html(F, groups):
 <div id="ex-ticket" hidden></div>
 </div>'''
 
-def tickets_html(tickets, T, lecture_url, pts):
-    out = []
+def tickets_html(tickets, T, lecture_url, pts, c):
+    out = [f'<div class="btns tk-tools no-print"><button type="button" data-tk="open">{c["expand"]}</button><button type="button" data-tk="close">{c["collapse"]}</button><button type="button" data-tk="print">{c["print"]}</button></div>']
     for t in tickets:
         lis = ''.join(f'<li>{esc(q["t"])} <a class="tk-ref" href="{lecture_url.format(n=q["l"])}">{T["lec"]} {q["l"]}</a> <span class="tk-pts">{pts["theory_each"]}</span></li>' for q in t['q'])
         p = t['p']
-        out.append(f'<article class="ticket" id="ticket-{t["n"]}"><h3>{T["ticket"]} {t["n"]}</h3><ol class="tk-q">{lis}</ol>'
-                   f'<p class="tk-prac"><strong>{T["prac"]}: {esc(p["h"])}.</strong> {esc(p["t"])} <a class="tk-ref" href="{lecture_url.format(n=p["l"])}">{T["lec"]} {p["l"]}</a> <span class="tk-pts">{pts["practical"]}</span></p></article>')
-    return ''.join(out)
+        out.append(f'<details class="ticket" id="ticket-{t["n"]}"><summary><span class="tk-n">{T["ticket"]} {t["n"]}</span><span class="tk-sum">{T["prac"]}: {esc(p["h"])}</span></summary><ol class="tk-q">{lis}</ol>'
+                   f'<p class="tk-prac"><strong>{T["prac"]}: {esc(p["h"])}.</strong> {esc(p["t"])} <a class="tk-ref" href="{lecture_url.format(n=p["l"])}">{T["lec"]} {p["l"]}</a> <span class="tk-pts">{pts["practical"]}</span></p></details>')
+    return '<div class="tickets">' + ''.join(out) + '</div>'
 
 def subst(s, v):
     for k, x in v.items(): s = s.replace('{{' + k + '}}', str(x))
@@ -99,15 +99,22 @@ def render_pages(sess, bank, data):
         depth = len(pathlib.Path(prefix + pg['dir']).parts)
         up = '../' * depth
         md = subst((src / f'assess-{lang}.md').read_text(encoding='utf-8'), V)
-        body = markdown.markdown(md, extensions=['tables', 'attr_list'])
-        body = body.replace('<table>', '<div class="table-scroll"><table>').replace('</table>', '</table></div>')
-        for ph in ('TOOL', 'TICKETS'): body = body.replace(f'<p>&lt;!-- {ph} --&gt;</p>', f'<!-- {ph} -->')
+        panels = {}
+        for chunk in md.split('<!-- PANEL ')[1:]:
+            name, txt = chunk.split('-->', 1)
+            h = markdown.markdown(txt, extensions=['tables', 'attr_list'])
+            h = h.replace('<table>', '<div class="table-scroll"><table>').replace('</table>', '</table></div>')
+            panels[name.strip()] = h
         form = form_html(c['F'], sess.get('groups', [])).replace('__ID__', sess['id']).replace('__SRC__', f'{up}assets/data/exams/{sess["id"]}.json')
         i18n = json.dumps(c['F']['js'], ensure_ascii=False).replace('</', '<\\/')
         scripts = (f'<script type="application/json" id="exam-i18n">{i18n}</script>'
                    f'<script src="{up}assets/js/exam-config.js"></script><script defer src="{up}assets/js/exam-client.js?v={data["generated"]}"></script>')
-        body = body.replace('<!-- TOOL -->', form + scripts)
-        body = body.replace('<!-- TICKETS -->', tickets_html(data['tickets'], c['T'], bank.get('lecture_url', '{n}'), pts))
+        panels['exam'] = panels['exam'].replace('<!-- TOOL -->', form)
+        panels['tickets'] = panels['tickets'].replace('<!-- TICKETS -->', tickets_html(data['tickets'], c['T'], bank.get('lecture_url', '{n}'), pts, c))
+        order = [('take-exam', 'exam'), ('rules', 'rules'), ('tickets', 'tickets')]
+        tabs = ''.join(f'<a role="tab" class="ex-tab" href="#{a}" id="tab-{a}" aria-controls="panel-{a}">{esc(lbl)}</a>' for (a, _), lbl in zip(order, c['tabs']))
+        body = (f'<nav class="ex-tabs no-print" role="tablist">{tabs}</nav>' +
+                ''.join(f'<section class="ex-panel" role="tabpanel" id="panel-{a}" aria-labelledby="tab-{a}" data-anchor="{a}">{panels[k]}</section>' for a, k in order) + scripts)
         tpl = (d / pg['shell']).read_text(encoding='utf-8')
         head, rest = tpl.split('<main>', 1); _, foot = rest.split('</main>', 1)
         old_title = re.search(r'<title>(.*?) — Væringjar II</title>', head).group(1)
@@ -117,8 +124,7 @@ def render_pages(sess, bank, data):
         head = re.sub(r'<style id="exam-style">.*?</style>', '', head, flags=re.S).replace('</head>', f'<style id="exam-style">{CSS}</style></head>')
         badges = ''.join(f'<span>{esc(b)}</span>' for b in c['badges'])
         main = (f'<main><section class="page-hero reader-hero"><div class="container"><div class="eyebrow">{c["eyebrow"]}</div><h1>{esc(c["title"])}</h1>'
-                f'<p class="lead reader-lead">{esc(c["lead"])}</p><div class="reader-badges">{badges}</div><div class="hero-actions">'
-                f'<a class="btn btn-ghost" href="#rules">{c["b1"]}</a><a class="btn btn-ghost" href="#tickets">{c["b3"]}</a><a class="btn btn-primary" href="#take-exam">{c["b2"]}</a></div></div></section>'
+                f'<p class="lead reader-lead">{esc(c["lead"])}</p><div class="reader-badges">{badges}</div></div></section>'
                 f'<section class="course-context-v3"><div class="container course-context-inner"><div class="course-breadcrumb">{esc(bank["title"].get(lang, sess["course"]))} / {c["crumbtail"]} · {esc(sess["id"])}</div>'
                 f'<div class="course-context-nav"><a class="previous" href="index.html">{c["back"]}</a></div></div></section>'
                 f'<section class="full-lecture-notes"><div class="container lecture-notes-shell"><article class="lecture-article lecture-notes-content assess" lang="{lang}">{body}</article></div></section></main>')

@@ -37,3 +37,25 @@ html[lang=en] .assess .tk-pts::after{content:" pt"}html[lang=de] .assess .tk-pts
 .assess blockquote strong{font-weight:700}
 .draw .ex-q,.draw .ex-q>span{font-size:1rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.55}
 .draw label.chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:.95rem!important;text-transform:none!important;letter-spacing:normal!important;color:var(--text)!important;line-height:1.5}.draw label.chk input{width:auto;margin-top:4px;flex:0 0 auto}
+.ex-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:0 0 28px}
+.ex-tabs .ex-tab{padding:12px 18px;border:1px solid transparent;border-bottom:none;margin-bottom:-1px;text-decoration:none;color:inherit;opacity:.7;font-weight:600;letter-spacing:.02em}
+.ex-tabs .ex-tab[aria-selected=true]{opacity:1;border-color:var(--line);background:var(--bg,#000)}
+.ex-tabs .ex-tab:hover{opacity:1}
+.js-tabs .ex-panel{display:none}.js-tabs .ex-panel.on{display:block}
+.ex-panel>h2:first-child{margin-top:0}
+.assess details.ticket{padding:0}
+.assess details.ticket>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:14px 18px}
+.assess details.ticket>summary::-webkit-details-marker{display:none}
+.assess details.ticket>summary::before{content:"+";font-weight:700;width:1em}
+.assess details.ticket[open]>summary::before{content:"−"}
+.assess .tk-n{font-weight:700;white-space:nowrap}.assess .tk-sum{opacity:.75}
+.assess details.ticket>ol,.assess details.ticket>p{margin-left:18px;margin-right:18px}
+.assess details.ticket>p{margin-bottom:16px}
+.assess .tk-tools{margin:0 0 14px}
+.assess .tk-tools button{font:inherit;padding:7px 12px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+@media (max-width:640px){.ex-tabs .ex-tab{padding:10px 10px;font-size:.92em}.assess details.ticket>summary{flex-direction:column;gap:2px}}
+@media print{.js-tabs .ex-panel{display:none!important}.js-tabs #panel-tickets{display:block!important}.assess details.ticket>summary::before{content:""}}
+.ex-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ex-tabs .ex-tab{white-space:nowrap}
+.draw .ex-note{border:none;padding:0;margin:0;font-size:1.05rem}
+@media (max-width:640px){.assess details.ticket>summary{flex-direction:row;flex-wrap:wrap;gap:4px 10px}.assess .tk-sum{flex-basis:100%;padding-left:calc(1em + 10px)}}
+.ex-tabs .ex-tab{flex:0 0 auto}

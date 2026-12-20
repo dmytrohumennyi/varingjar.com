@@ -5,6 +5,35 @@
  * Guide: tools/exams/README.md
  */
 (function () {
+  var nav = document.querySelector('.ex-tabs');
+  if (nav) {
+    document.documentElement.classList.add('js-tabs');
+    var tabs = nav.querySelectorAll('.ex-tab'), panels = document.querySelectorAll('.ex-panel');
+    var show = function (a, scroll) {
+      var found = false;
+      Array.prototype.forEach.call(panels, function (p) { var on = p.dataset.anchor === a || !!p.querySelector('[id="' + a + '"]'); if (on && !found) { found = p.dataset.anchor; } });
+      if (!found) found = panels[0].dataset.anchor;
+      Array.prototype.forEach.call(panels, function (p) { p.classList.toggle('on', p.dataset.anchor === found); });
+      Array.prototype.forEach.call(tabs, function (t) { t.setAttribute('aria-selected', t.getAttribute('href') === '#' + found ? 'true' : 'false'); });
+      var el = a && a !== found ? document.getElementById(a) : null;
+      if (el && el.tagName === 'DETAILS') el.open = true;
+      if (scroll) (el || nav).scrollIntoView({ block: 'start' });
+    };
+    nav.addEventListener('click', function (e) { var t = e.target.closest('.ex-tab'); if (!t) return; e.preventDefault(); var a = t.getAttribute('href').slice(1); history.replaceState(null, '', '#' + a); show(a, true); });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+    document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('ex-tab')) return; var id = a.getAttribute('href').slice(1); if (id && document.getElementById(id) && !a.closest('.ex-panel.on [id="' + id + '"]')) { show(id, true); } });
+    show(location.hash.slice(1), !!location.hash);
+  }
+  var tools = document.querySelector('.tk-tools');
+  if (tools) tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var all = document.querySelectorAll('details.ticket');
+    if (b.dataset.tk === 'print') { Array.prototype.forEach.call(all, function (d) { d.open = true; }); window.print(); return; }
+    Array.prototype.forEach.call(all, function (d) { d.open = b.dataset.tk === 'open'; });
+  });
+  window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.ticket'), function (d) { d.open = true; }); });
+})();
+(function () {
   var root = document.getElementById('exam');
   if (!root) return;
   var T = JSON.parse(document.getElementById('exam-i18n').textContent);
@@ -19,7 +48,7 @@
     return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) }).then(function (r) { return r.json(); });
   }
   fetch(root.dataset.src, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { TK = d.tickets; PTS = d.points; }).catch(function () {});
-  if (!EP) { $('ex-closed').hidden = false; $('ex-go').disabled = true; }
+  if (!EP) { $('ex-closed').hidden = false; $('ex-start').hidden = true; }
 
   var who = null, st = null, timer = null, meta = null;
   function details() {

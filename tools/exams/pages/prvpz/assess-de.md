@@ -1,3 +1,5 @@
+<!-- PANEL rules -->
+
 ## 1. Bewertungssystem {#system}
 
 Die Endnote besteht aus zwei Teilen, die zusammen **nie mehr als 100 Punkte** ergeben.
@@ -91,7 +93,9 @@ Bewertet wird der **Inhalt**, nicht die Länge: Eine kurze, genaue Antwort ist b
 
 Diese Daten sind ein Hinweis, kein Urteil. Im Zweifel **kann der Dozent zu einer kurzen mündlichen Überprüfung** (5–10 Minuten) zu den Fragen Ihrer Karte einladen. Wird die Selbstständigkeit nicht bestätigt, gibt es 0 Punkte für die Karte.
 
-## 4. Wie man sich vorbereitet {#prepare}
+<!-- PANEL tickets -->
+
+## Wie man sich vorbereitet {#prepare}
 
 - **Bereiten Sie sich auf die ganze Liste vor.** Andere Fragen gibt es nicht, aber welche der {{TICKETS}} Karten Sie erhalten, entscheidet der Generator – Sie müssen also alle kennen. Die Prüfung findet auf Ukrainisch statt, daher sind die Karten in der Unterrichtssprache.
 - Jede Frage verlinkt auf die Einheit, in der das Thema behandelt wurde. Die Mitschriften aller 19 Einheiten stehen auf der [Kursseite](index.html).
@@ -108,10 +112,18 @@ Diese Daten sind ein Hinweis, kein Urteil. Im Zweifel **kann der Dozent zu einer
 - **Praktische Aufgaben** löst man am besten am Beispiel des **eigenen Unternehmens** aus der zweiten Überprüfung ([Einheit 17](lecture-17.html#assessment-2)) – so zeigen Sie Methode und Praxisbezug zugleich.
 - Selbsttest: Wenn Sie in 5–7 Minuten eine Antwort mit Beispiel schreiben können, sind Sie bereit für 4–5 Punkte. Für die ganze Karte gibt es {{TIME_LIMIT}} Minuten – üben Sie, knapp zu schreiben.
 
-## 5. Die Prüfung {#take-exam}
-
-<!-- TOOL -->
-
-## 6. Prüfungskarten {#tickets}
+## Prüfungskarten {#tickets-list}
 
 <!-- TICKETS -->
+
+<!-- PANEL exam -->
+
+## Ablauf der Prüfung
+
+1. **Daten und Code.** Name, Gruppe, Universitäts-E-Mail → ein Einmalcode per E-Mail.
+2. **Eine zufällige Karte.** Der Server wählt eine Karte und startet einen {{TIME_LIMIT}}-Minuten-Timer.
+3. **Antwort und Quittung.** {{BLOCKS}} Theoriefragen und eine praktische Aufgabe → „Absenden“ → Quittung per E-Mail.
+
+**Nur eine Antwort – die erste.** Eine Wiederholung ist erst in der nächsten Prüfungsphase möglich. Die vollständigen Regeln stehen im Reiter „Regeln“.
+
+<!-- TOOL -->

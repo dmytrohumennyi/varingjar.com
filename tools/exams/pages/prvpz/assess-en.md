@@ -1,3 +1,5 @@
+<!-- PANEL rules -->
+
 ## 1. Assessment system {#system}
 
 The final grade has two parts, and together they **never exceed 100 points**.
@@ -91,7 +93,9 @@ A ticket is worth **{{VALUE}} points**:
 
 These data are a signal, not a verdict. If in doubt, the lecturer **may invite you to a short oral check** (5–10 minutes) on your ticket's questions. Failing to confirm independent work means 0 points for the ticket.
 
-## 4. How to prepare {#prepare}
+<!-- PANEL tickets -->
+
+## How to prepare {#prepare}
 
 - **Prepare from the whole list.** There will be no other questions, but which of the {{TICKETS}} tickets you get is decided by the generator, so you need to know them all. The exam is held in Ukrainian, so the tickets are given in the language of instruction.
 - Each question links to the session where the topic was covered. Notes for all 19 sessions are on the [course page](index.html).
@@ -108,10 +112,18 @@ These data are a signal, not a verdict. If in doubt, the lecturer **may invite y
 - **Practical tasks** are best done on the example of **your own company** from the second assessment ([session 17](lecture-17.html#assessment-2)) — that shows both the method and the link to practice.
 - Self-check: if you can write an answer with an example in 5–7 minutes, you are ready for 4–5 points. The whole ticket has {{TIME_LIMIT}} minutes, so practise writing concisely.
 
-## 5. The exam {#take-exam}
-
-<!-- TOOL -->
-
-## 6. Tickets {#tickets}
+## Tickets {#tickets-list}
 
 <!-- TICKETS -->
+
+<!-- PANEL exam -->
+
+## How the exam works
+
+1. **Details and code.** Name, group, university email → a one-time code by email.
+2. **A random ticket.** The server picks a ticket and starts a {{TIME_LIMIT}}-minute timer.
+3. **Answer and receipt.** {{BLOCKS}} theory questions and a practical task → "Submit" → a receipt by email.
+
+**Only one answer — the first.** A resit is possible only at the next exam session. Full rules are on the "Rules" tab.
+
+<!-- TOOL -->

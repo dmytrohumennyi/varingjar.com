@@ -20,7 +20,7 @@
    "lec": "Session"
   },
   "F": {
-   "closed": "<strong>The form is not open yet.</strong> It will open on the exam day announced by the lecturer. Meanwhile, prepare from all tickets below.",
+   "closed": "<strong>The exam is not open yet.</strong> The form will appear here on the exam day announced by the lecturer. Meanwhile, prepare from the tickets on the \"Tickets\" tab.",
    "startIntro": "Enter your details and get a one-time code by email. After you enter the code, the server draws your ticket and starts the {{TIME_LIMIT}}-minute timer.",
    "name": "Full name",
    "namePh": "Surname First name Patronymic",
@@ -63,7 +63,15 @@
     "receipt": "Receipt code",
     "again": "Change details"
    }
-  }
+  },
+  "tabs": [
+   "The exam",
+   "Rules",
+   "Tickets · {{TICKETS}}"
+  ],
+  "expand": "Expand all",
+  "collapse": "Collapse all",
+  "print": "Print tickets"
  },
  "uk": {
   "title": "Оцінювання й білети до заліку",
@@ -86,7 +94,7 @@
    "lec": "заняття"
   },
   "F": {
-   "closed": "<strong>Форма ще не відкрита.</strong> Вона запрацює в день складання, який оголосить викладач. Поки що готуйтеся за всіма білетами нижче.",
+   "closed": "<strong>Складання ще не відкрито.</strong> Форма з’явиться тут у день складання, який оголосить викладач. Поки що готуйтеся за білетами на вкладці «Білети».",
    "startIntro": "Введіть свої дані й отримайте одноразовий код на email. Після введення коду сервер випадково обере ваш білет і запустить таймер на {{TIME_LIMIT}} хвилин.",
    "name": "ПІБ",
    "namePh": "Прізвище Ім’я По батькові",
@@ -129,7 +137,15 @@
     "receipt": "Код квитанції",
     "again": "Змінити дані"
    }
-  }
+  },
+  "tabs": [
+   "Складання",
+   "Правила",
+   "Білети · {{TICKETS}}"
+  ],
+  "expand": "Розгорнути всі",
+  "collapse": "Згорнути всі",
+  "print": "Друкувати білети"
  },
  "de": {
   "title": "Bewertung und Prüfungskarten",
@@ -152,7 +168,7 @@
    "lec": "Einheit"
   },
   "F": {
-   "closed": "<strong>Das Formular ist noch nicht geöffnet.</strong> Es öffnet sich am vom Dozenten angekündigten Prüfungstag. Bereiten Sie sich bis dahin mit allen Karten unten vor.",
+   "closed": "<strong>Die Prüfung ist noch nicht geöffnet.</strong> Das Formular erscheint hier am vom Dozenten angekündigten Prüfungstag. Bereiten Sie sich bis dahin mit den Karten im Reiter „Karten“ vor.",
    "startIntro": "Geben Sie Ihre Daten ein und erhalten Sie einen Einmalcode per E-Mail. Nach Eingabe des Codes zieht der Server Ihre Karte und startet den {{TIME_LIMIT}}-Minuten-Timer.",
    "name": "Vollständiger Name",
    "namePh": "Nachname Vorname Vatersname",
@@ -195,6 +211,14 @@
     "receipt": "Quittungscode",
     "again": "Daten ändern"
    }
-  }
+  },
+  "tabs": [
+   "Prüfung",
+   "Regeln",
+   "Karten · {{TICKETS}}"
+  ],
+  "expand": "Alle aufklappen",
+  "collapse": "Alle zuklappen",
+  "print": "Karten drucken"
  }
 }
