@@ -29,6 +29,7 @@ Sessions 01–06 are frozen after this reconstruction; sessions 07–19 were app
 | 17 | 17.11.2026 | [R17-2026-11-17.md](R17-2026-11-17.md) | [raw](../source-transcripts/2026-11-17.md) |
 | 18 | 01.12.2026 | [R18-2026-12-01.md](R18-2026-12-01.md) | [raw](../source-transcripts/2026-12-01.md) (student names redacted in the assessment-results passage) |
 | 19 | 08.12.2026 | [R19-2026-12-08.md](R19-2026-12-08.md) | [raw](../source-transcripts/2026-12-08.md) (volunteer’s name and home town redacted; a personal announcement about another student removed) |
+| FR | 12.12.2026 → | [FR-2026-12.md](FR-2026-12.md) — additional material: report from a business trip to a customer (audio diary, 7 recordings), published 2026-12-24 | — (raw transcript deliberately not published: NDA and private conversations) |
 
 ## Update protocol for every new upload
 
