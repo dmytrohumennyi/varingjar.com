@@ -1,4 +1,4 @@
-> **Dezember 2026 · Audiotagebuch · 7 Aufnahmen, ≈ 4 h 25 min.** Das Material beruht auf der automatischen Spracherkennung von Sprachnotizen, die der Dozent unterwegs aufgenommen hat: am Steuer, an Tankstellen, in Hotels. Der Ton ist stellenweise sehr verrauscht, daher wird nur wiedergegeben, was sich sicher rekonstruieren ließ. **NDA.** Kunde, Produkt, Personen, Preise und technische Details werden bewusst nicht genannt. Anders als bei den Einheiten wird das Rohtranskript nicht veröffentlicht. Redaktionelle Anmerkungen und Links sind gesondert gekennzeichnet.
+> **Dezember 2026 · Audiotagebuch.** Das Material beruht auf der automatischen Spracherkennung von Sprachnotizen, die der Dozent unterwegs aufgenommen hat: am Steuer, an Tankstellen, in Hotels. Der Ton ist stellenweise sehr verrauscht, daher wird nur wiedergegeben, was sich sicher rekonstruieren ließ. **NDA.** Kunde, Produkt, Personen, Preise und technische Details werden bewusst nicht genannt. Anders als bei den Einheiten wird das Rohtranskript nicht veröffentlicht. Redaktionelle Anmerkungen und Links sind gesondert gekennzeichnet.
 
 ## 0. Kurz gesagt {#tldr}
 

@@ -1,4 +1,4 @@
-> **December 2026 · audio diary · 7 recordings, ≈ 4 h 25 min.** This material was compiled from automatic speech recognition of voice notes the lecturer recorded on the road: at the wheel, at petrol stations, in hotels. The sound is very noisy in places, so only what could be reconstructed with confidence is retold here. **NDA.** The customer, the product, the people, prices and technical details are deliberately not named. Unlike the sessions, the raw transcript is not published. Editorial notes and links are marked separately.
+> **December 2026 · audio diary.** This material was compiled from automatic speech recognition of voice notes the lecturer recorded on the road: at the wheel, at petrol stations, in hotels. The sound is very noisy in places, so only what could be reconstructed with confidence is retold here. **NDA.** The customer, the product, the people, prices and technical details are deliberately not named. Unlike the sessions, the raw transcript is not published. Editorial notes and links are marked separately.
 
 ## 0. In short {#tldr}
 

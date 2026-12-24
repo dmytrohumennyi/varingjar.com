@@ -43,7 +43,7 @@ def route_map(t):
     for name, polys in geo.items():
         for ring in polys:
             pts = ' '.join(f'{x:.1f},{y:.1f}' for x, y in (P(lo, la) for lo, la in ring))
-            b.append(f'<polygon points="{pts}" class="ln dim" style="fill:#050607"/>')
+            b.append(f'<polygon points="{pts}" class="ln dim land"/>')
     b.append('</g>')
     for key, lon, lat in (('ua', 29.6, 48.6), ('pl', 19.2, 52.6), ('de', 10.0, 52.6), ('cz', 15.2, 49.75)):
         x, y = P(lon, lat)
@@ -61,70 +61,43 @@ def route_map(t):
                                           ('border', 23.16, 49.96, 0, -14, 'c'), ('krakow', 19.94, 50.06, -4, 24, 'c'),
                                           ('dresden', 13.74, 51.05, 0, 26, 'c')):
         x, y = P(lon, lat)
-        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="box" style="stroke:#fff;stroke-width:1.6"/>')
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="ln box" style="stroke-width:1.6"/>')
         b.append(T(x + dx, y + dy, t['cities'][key], f'tx sm {anchor}'))
     b.append(T(cx, cy + 52, t['cities']['west'], 'tx sm c ac-t'))
     # legend
     ly = MH - 18
+    b.append(f'<rect x="8" y="{ly-16}" width="370" height="30" class="land"/>')
     b.append(f'<line x1="18" y1="{ly}" x2="58" y2="{ly}" class="ln thick"/>' + T(66, ly + 5, t['own'], 'tx xs mt'))
     b.append(f'<line x1="230" y1="{ly}" x2="270" y2="{ly}" class="ac thick dash"/>' + T(278, ly + 5, t['rent'], 'tx xs mt'))
     return svg(MW, MH, t['map_label'], ''.join(b), 'sx-art fr-half')
 
 
-# ---------------------------------------------------------------- diary: speech vs road noise per recording
-DIARY = [  # (minutes, speech minutes) from the automatic transcription (VAD, threshold 0.5)
-    ('15', 42.8, 10.9), ('16', 48.0, 1.7), ('17', 39.4, 6.3), ('18', 15.1, 11.4),
-    ('19', 56.2, 48.9), ('20', 0.04, 0.0), ('21', 66.4, 44.5)]
-
-
-def diary(t):
-    W, row = 760, 46
-    H = 40 + row * len(DIARY) + 40
-    x0, x1 = 250, 690
-    k = (x1 - x0) / 70
-    b = []
-    for i, ((n, mins, sp), lab) in enumerate(zip(DIARY, t['diary_rows'])):
-        y = 40 + i * row
-        b.append(T(0, y + 14, f'#{n}', 'tx sm ac-t'))
-        b.append(T(40, y + 14, lab, 'tx sm'))
-        w = max(mins * k, 2)
-        b.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="20" class="barw"/>')
-        if sp > 0:
-            b.append(f'<rect x="{x0}" y="{y}" width="{sp * k:.1f}" height="20" class="acf"/>')
-        b.append(T(x0 + w + 8, y + 15, t['mins'](mins, sp), 'tx xs mt'))
-    yl = H - 16
-    b.append(f'<rect x="0" y="{yl-10}" width="14" height="10" class="acf"/>' + T(22, yl, t['voice'], 'tx xs mt'))
-    b.append(f'<rect x="200" y="{yl-10}" width="14" height="10" class="barw"/>' + T(222, yl, t['road'], 'tx xs mt'))
-    return svg(W, H, t['diary_label'], ''.join(b))
-
-
 # ---------------------------------------------------------------- plan vs fact (schematic)
 def slip(t):
-    W, H = 720, 330
+    """Plan vs actual as a schematic without a calendar: only the two known dates are marked."""
+    W, H = 720, 326
     x0, x1 = 40, 690
-    # days from 1 Oct to 20 Dec = 80 days
-    X = lambda d: x0 + (x1 - x0) * d / 80
+    X = lambda u: x0 + (x1 - x0) * u / 100
     b = []
-    for d, lab in ((0, t['oct']), (31, t['nov']), (61, t['dec'])):
-        b.append(f'<line x1="{X(d):.1f}" y1="40" x2="{X(d):.1f}" y2="270" class="ln grid"/>' + T(X(d) + 6, 36, lab, 'tx sm mt'))
     def lane(y, segs, title):
-        out = [T(x0, y - 12, title, 'tx up ac-t')]
+        out = [T(x0, y - 14, title, 'tx up ac-t')]
         for a, z, kind, lab in segs:
             cls = {'v': 'bar', 'i': 'barw', 'b': 'soft', 't': 'acf'}[kind]
-            out.append(f'<rect x="{X(a):.1f}" y="{y}" width="{X(z)-X(a):.1f}" height="30" class="{cls}"/>')
+            out.append(f'<rect x="{X(a):.1f}" y="{y}" width="{X(z)-X(a):.1f}" height="34" class="{cls}"/>')
             if kind == 'b':
-                out.append(f'<rect x="{X(a):.1f}" y="{y}" width="{X(z)-X(a):.1f}" height="30" class="ac dash" style="fill:none"/>')
+                out.append(f'<rect x="{X(a):.1f}" y="{y}" width="{X(z)-X(a):.1f}" height="34" class="ac dash" style="fill:none"/>')
             if lab:
-                out.append(T((X(a) + X(z)) / 2, y + 21, lab, 'tx sm c ink' if kind in ('v', 't') else 'tx sm c'))
+                out.append(T((X(a) + X(z)) / 2, y + 23, lab, 'tx sm c ink' if kind in ('v', 't') else 'tx sm c'))
         return ''.join(out)
-    b.append(lane(80, [(3, 31, 'v', t['vendors']), (31, 45, 'i', t['integ']), (45, 52, 'b', t['buffer']), (52, 55, 't', '')], t['plan']))
-    b.append(lane(170, [(3, 52, 'v', t['vendors']), (52, 69, 'i', t['integ']), (72, 75, 't', '')], t['fact']))
-    for d, y, lab in ((52, 80, t['d_plan']), (72, 170, t['d_fact'])):
-        b.append(f'<line x1="{X(d):.1f}" y1="{y-4}" x2="{X(d):.1f}" y2="{y+36}" class="ac"/>' + T(X(d), y + 52, lab, 'tx sm c ac-t'))
-    b.append(f'<path d="M{X(52):.1f},{250} L{X(72):.1f},{250}" class="ac" marker-end="url(#fr-arr)"/>')
-    b.append(T((X(52) + X(72)) / 2, 272, t['weeks3'], 'tx sm c'))
-    b.append(T(x0, 316, t['slip_note'], 'tx xs mt'))
-    defs = '<defs><marker id="fr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8cc49a"/></marker></defs>'
+    b.append(lane(60, [(0, 38, 'v', t['vendors']), (38, 58, 'i', t['integ']), (58, 70, 'b', t['buffer']), (70, 74, 't', '')], t['plan']))
+    b.append(lane(160, [(0, 62, 'v', t['vendors']), (62, 82, 'i', t['integ']), (96, 100, 't', '')], t['fact']))
+    for u, y, lab in ((70, 60, t['d_plan']), (96, 160, t['d_fact'])):
+        b.append(f'<line x1="{X(u):.1f}" y1="{y-6}" x2="{X(u):.1f}" y2="{y+40}" class="ac"/>' + T(X(u), y + 60, lab, 'tx c ac-t'))
+    b.append(f'<path d="M{X(70):.1f},244 L{X(96):.1f},244" class="ac" marker-end="url(#fr-arr)"/>')
+    b.append(T((X(70) + X(96)) / 2, 270, t['weeks3'], 'tx c'))
+    for k, line in enumerate(t['slip_note'].split('|')):
+        b.append(T(x0, 300 + k * 18, line, 'tx xs mt'))
+    defs = '<defs><marker id="fr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--vj-accent)"/></marker></defs>'
     return svg(W, H, t['slip_label'], defs + ''.join(b), 'sx-art fr-half')
 
 
@@ -141,7 +114,8 @@ def legs(t):
         b.append(f'<rect x="{x0}" y="{y}" width="{km*k:.1f}" height="22" class="{"acf" if rent else "bar"}"/>')
         b.append(T(x0 + km * k + 8, y + 16, f'≈ {km} km' if t['lang'] != 'uk' else f'≈ {km} км', 'tx sm mt'))
     b.append(f'<line x1="{x0}" y1="12" x2="{x0}" y2="{20 + 4*48}" class="ln"/>')
-    b.append(T(0, H - 12, t['legs_note'], 'tx xs mt'))
+    b.append(f'<rect x="0" y="{H-24}" width="16" height="12" class="bar"/>' + T(24, H - 13, t['own'], 'tx xs mt'))
+    b.append(f'<rect x="170" y="{H-24}" width="16" height="12" class="acf"/>' + T(194, H - 13, t['rent'], 'tx xs mt'))
     return svg(W, H, t['legs_label'], ''.join(b), 'sx-art fr-half')
 
 
@@ -213,7 +187,7 @@ def village(t):
     b.append('<path d="M240 300 v-80 h120 v80" class="ln"/><rect x="252" y="236" width="96" height="64" class="ln dim"/>'
              '<line x1="262" y1="256" x2="338" y2="256" class="ac"/><line x1="262" y1="276" x2="338" y2="276" class="ac"/><rect x="270" y="244" width="12" height="12" class="ln"/><rect x="300" y="264" width="20" height="12" class="ln"/>')
     # car in the yard
-    b.append('<path d="M392 290 v-18 q0 -8 8 -10 l24 -6 l18 -18 h44 l20 22 h14 q10 2 10 12 v18 z" class="ln"/><circle cx="420" cy="292" r="12" class="box" style="stroke:#fff;stroke-width:1.4"/><circle cx="496" cy="292" r="12" class="box" style="stroke:#fff;stroke-width:1.4"/>')
+    b.append('<path d="M392 290 v-18 q0 -8 8 -10 l24 -6 l18 -18 h44 l20 22 h14 q10 2 10 12 v18 z" class="ln"/><circle cx="420" cy="292" r="12" class="ln box"/><circle cx="496" cy="292" r="12" class="ln box"/>')
     # house 2 (smaller)
     b.append('<path d="M560 300 v-90 l60 -46 l60 46 v90" class="ln"/><rect x="584" y="222" width="28" height="28" class="ln"/><rect x="628" y="252" width="28" height="48" class="ln"/>')
     # tree
@@ -231,7 +205,7 @@ def village(t):
 # ---------------------------------------------------------------- tension curve at the customer's (illustrative)
 def tension(t):
     W, H = 760, 330
-    x0, x1, y0, y1 = 30, 740, 250, 40
+    x0, x1, y0, y1 = 64, 706, 250, 40
     pts = [(0, .25), (1, .55), (2, .45), (3, .5), (4, .85), (5, .97), (6, .55), (7, .35), (8, .15)]
     X = lambda i: x0 + (x1 - x0) * i / 8
     Y = lambda v: y0 - (y0 - y1) * v
@@ -262,8 +236,8 @@ def stages(t):
     b.append(T(xs[0] + bw / 2, 50, '✓', 'tx c ac-t') + T(xs[1] + bw / 2, 50, '✗', 'tx c'))
     b.append(f'<path d="M235 160 v-30" class="ac" marker-end="url(#fr-arr)"/>' + T(235, 184, t['shown_here'], 'tx xs c ac-t'))
     b.append(f'<path d="M485 160 v-30" class="ln" marker-end="url(#fr-arr2)"/>' + T(485, 184, t['should_here'], 'tx xs c'))
-    defs = ('<defs><marker id="fr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8cc49a"/></marker>'
-            '<marker id="fr-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>')
+    defs = ('<defs><marker id="fr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--vj-accent)"/></marker>'
+            '<marker id="fr-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sx-hi)"/></marker></defs>')
     return svg(W, H, t['stages_label'], defs + ''.join(b), 'sx-art fr-half')
 
 
@@ -293,5 +267,5 @@ def customs(t):
         b.append(f'<line x1="{xb}" y1="30" x2="{xb}" y2="140" class="ac dash"/>' + T(xb, 160, t['customs_border'], 'tx xs c ac-t'))
         b.append(f'<line x1="{xb-33}" y1="85" x2="{xb+31}" y2="85" class="ln" marker-end="url(#fr-arr2)"/>')
     b.append(T(360, 184, t['customs_note'], 'tx xs c mt'))
-    defs = '<defs><marker id="fr-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>'
+    defs = '<defs><marker id="fr-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sx-hi)"/></marker></defs>'
     return svg(W, H, t['customs_label'], defs + ''.join(b), 'sx-art fr-half')

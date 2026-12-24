@@ -64,7 +64,7 @@ FR_CSS = """
 .fr .sx-split .sx-copy p+p{margin-top:0!important}
 .fr-hero{padding:9vh 0 8vh!important}
 .fr-hero .sx-fig svg{width:100%}
-html:is(:root,#vj) body.sx-page .fr .fr-quote{font-family:var(--vj-display)!important;font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem)!important;line-height:1.15!important;color:#fff!important;max-width:22ch!important;text-transform:none!important}
+html:is(:root,#vj) body.sx-page .fr .fr-quote{font-family:var(--vj-display)!important;font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem)!important;line-height:1.15!important;color:var(--sx-hi)!important;max-width:22ch!important;text-transform:none!important}
 html:is(:root,#vj) body.sx-page .fr .fr-quote::before{content:"«";color:var(--vj-accent)}
 html:is(:root,#vj) body.sx-page .fr .fr-quote::after{content:"»";color:var(--vj-accent)}
 .fr details.fr-more{border-top:1px solid var(--vj-rule);padding-top:14px;max-width:52ch}
@@ -73,7 +73,7 @@ html:is(:root,#vj) body.sx-page .fr .fr-quote::after{content:"»";color:var(--vj
 .fr details.fr-more summary::before{content:"+ ";color:var(--vj-accent)}
 .fr details.fr-more[open] summary::before{content:"− "}
 html:is(:root,#vj) body.sx-page .fr details.fr-more p{margin-top:12px!important;font-size:.95rem!important}
-html:is(:root,#vj) body.sx-page .fr a:not(.sx-btn):not(.sx-card){color:#fff;text-decoration:none;border-bottom:1px solid var(--vj-accent)}
+html:is(:root,#vj) body.sx-page .fr a:not(.sx-btn):not(.sx-card){color:var(--sx-hi);text-decoration:none;border-bottom:1px solid var(--vj-accent)}
 html:is(:root,#vj) body.sx-page .fr .sx-news a{border-bottom:1px solid var(--vj-rule)}
 .fr .sx-steps p a{border-bottom-color:var(--vj-rule-strong)}
 .fr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -84,7 +84,7 @@ html:is(:root,#vj) body.sx-page .fr .sx-news a{border-bottom:1px solid var(--vj-
 html:is(:root,#vj) body.sx-page .fr .fr-rule h3{font-size:1rem!important;line-height:1.25!important}
 html:is(:root,#vj) body.sx-page .fr .fr-rule p{font-size:.92rem!important}
 .fr-big{border:1px solid var(--vj-accent);padding:22px;display:grid;gap:12px;align-content:center;background:var(--vj-accent-soft)}
-.fr-big b{font-family:var(--vj-display);font-weight:500;font-size:clamp(3.2rem,2rem + 4vw,5.6rem);line-height:1;color:#fff}
+.fr-big b{font-family:var(--vj-display);font-weight:500;font-size:clamp(3.2rem,2rem + 4vw,5.6rem);line-height:1;color:var(--sx-hi)}
 .fr-notes{margin-top:6vh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw}
 .fr-sub{font-family:var(--vj-sans);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--vj-muted);margin:0 0 14px}
 .fr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;margin-top:8vh}
@@ -94,19 +94,20 @@ html:is(:root,#vj) body.sx-page .fr .fr-rule p{font-size:.92rem!important}
 .fr-fig{margin:6vh 0 0}
 .fr-fig figcaption{margin-top:14px;font-family:var(--vj-sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--vj-muted);line-height:1.6}
 .fr-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--vj-rule-strong)}
-.fr-list li{padding:14px 0;border-bottom:1px solid var(--vj-rule);font-family:var(--vj-sans);color:#e6e7e9;line-height:1.5}
+.fr-list li{padding:14px 0;border-bottom:1px solid var(--vj-rule);font-family:var(--vj-sans);color:var(--sx-strong);line-height:1.5}
 .fr-list li::before{content:"→ ";color:var(--vj-accent)}
 .fr-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:6vh}
 .fr-check fieldset{border:1px solid var(--vj-rule);margin:0;padding:18px 20px 12px;background:var(--vj-surface)}
 .fr-check legend{font-family:var(--vj-mono);font-size:.8rem;color:var(--vj-accent);padding:0 6px}
-.fr-check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--vj-rule);font-family:var(--vj-sans);font-size:.95rem;color:#e6e7e9;line-height:1.45;cursor:pointer}
+.fr-check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--vj-rule);font-family:var(--vj-sans);font-size:.95rem;color:var(--sx-strong);line-height:1.45;cursor:pointer}
 .fr-check label:last-child{border-bottom:0}
-.fr-check input{margin-top:3px;accent-color:#8cc49a;width:16px;height:16px;flex:none}
+.fr-check input{margin-top:3px;accent-color:var(--vj-accent);width:16px;height:16px;flex:none}
 .fr-check input:checked+span{color:var(--vj-muted);text-decoration:line-through}
 .fr-progress{font-family:var(--vj-mono);color:var(--vj-accent);font-size:.9rem}
 .fr-form{margin-top:5vh;max-width:980px}
 .fr-form .draw{background:var(--vj-surface)}
 .fr-src{margin-top:26px}
+.fr .sx-art .land{fill:var(--vj-surface)}
 .fr-gap{margin-top:8vh}
 .fr .fr-half .tx{font-size:19px}.fr .fr-half .tx.sm{font-size:17px}.fr .fr-half .tx.xs{font-size:15px}.fr .fr-half .tx.up{font-size:14px}
 @media (min-width:901px){.fr-hero .sx-wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)!important}}
@@ -153,8 +154,6 @@ def page(c, up):
              f'<a class="sx-btn" href="#checklist">{tx(c["btn_check"])}</a></div><p class="sx-note">{tx(c["nda"])}</p></div>'
              f'<figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.route_map(a)}</div><figcaption>{tx(c["map_cap"])}</figcaption></figure></div></section>')
     h.append(stats(c['stats1']))
-    # diary chart
-    h.append(f'<section class="sx-wide"><div class="sx-wrap sx-reveal"><div class="sx-head"><h2>{tx(c["diary_h"])}</h2><p>{tx(c["diary_p"])}</p></div><div class="fr-scroll">{art.diary(a)}</div></div></section>')
     # 01 vendors
     h.append(f'<section class="sx-split" id="delay"><div class="sx-wrap"><figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.slip(a)}</div></figure>'
              f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["s1_eye"])}</span><h2>{tx(c["s1_h"])}</h2>{ps(c["s1_p"])}'
@@ -237,7 +236,7 @@ for lang in ('uk', 'en', 'de'):
     old_desc = re.search(r'<meta content="([^"]*)" name="description"/>', head).group(1)
     head = head.replace(old_title, tx(c['title'])).replace(old_desc, esc(c['desc'])).replace(SHELL, FILE)
     m = re.search(r'<link href="([^"]*?)vj-theme\.css[^"]*" rel="stylesheet"/>', head)
-    head = head.replace(m.group(0), m.group(0) + f'<link href="{m.group(1)}vj-sx.css?v=20261219-sx1" rel="stylesheet"/>')
+    head = head.replace(m.group(0), m.group(0) + f'<link href="{m.group(1)}vj-sx.css?v=20261225-sx2" rel="stylesheet"/>')
     head = re.sub(r'<body class="[^"]*">', '<body class="sx-page site-page teaching-page strict-template-v1 strict-template-v2">', head)
     head = head.replace('</head>', f'<style id="exam-style">{CSS}{EXTRA}</style><style id="fr-style">{FR_CSS}</style></head>')
     (d / FILE).write_text(head + page(c, up) + foot, encoding='utf-8')
