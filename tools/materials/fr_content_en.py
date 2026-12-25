@@ -155,3 +155,65 @@ C = dict(
    customs_boxes=['Components|US and EU', 'Assembly & test|Ukraine', 'Customer|EU'], customs_border='customs border',
    customs_note='Two borders in one hardware project: duties, paperwork, time', customs_label='Two customs borders in a hardware project'),
 )
+
+
+# ---------------- voice from the road and simple tips (first person, from the voice notes)
+PRE = '../../research/preprint-hot-standby.html'
+RS = 'https://www.researchsquare.com/article/rs-11901558/v1'
+GR = 'https://granica.gov.pl/'
+FTC = 'https://www.cisa.gov/news-events/alerts/2016/08/30/ftc-releases-alert-securing-personal-information-when-using-rental'
+V = dict(
+ voice_eye='Voice from the road', voice_h='How it really was',
+ voice_p='I dictated this guide on the road: at the wheel, at petrol stations, in hotels. Besides the advice, the recordings kept how it actually felt: where I was nervous, where I felt good, where I got angry. I am leaving that in, because you will feel the same. Next to each moment I wrote what I did about it.',
+ moments=[
+ ('Kyiv, the morning I left', 'finally|off', 6, 'Finally on my way. I wanted to go with someone, but it didn’t work out, so I’m going alone.',
+  'Travelling alone is fine. Just make sure your trip documents are signed before you leave, because you can’t sort that out from the road.'),
+ ('Zhytomyr highway', 'coffee|on the road', 7, 'An Americano, black, please. And a McMuffin.',
+  'I always take my own coffee, tea and cup, I can’t go without them. Take whatever you can’t do without, too. The rest of what’s in my boot is <a href="#pack">further down</a>.'),
+ ('Before the border', 'queues', 3, 'I can see how long the queues are. There’s a chance I won’t make it across in time.',
+  f'Check the queue in advance: the <a href="{GR}">Polish Border Guard</a> publishes it online. And leave with time to spare, it saves your nerves.'),
+ ('Border behind me', 'thanks', 6, 'By the way, thanks to my colleagues for getting everything signed on time.',
+  'Thank the people who collected and signed the papers for you.'),
+ ('Evening at the hotel', 'paper|in the room', 8, 'I like sitting down to a paper in quiet places like this.',
+  f'In the evening a hotel room has no chores, so it’s a good place to work. This time I was working on the paper <a href="{PRE}">“Predictive hot standby for time-critical reconfiguration”</a>; its preprint came out on 14 December on <a href="{RS}">Research Square</a>.'),
+ ('A German village', 'the real|Germany', 9, 'This is where you see the real face of Germany: quiet, calm, small winding streets.',
+  'If you want to see the country and not just the customer’s office, stay in a village near a big city. My hotel notes are <a href="#notes">further down</a>.'),
+ ('Chain hotel', '“not butter”', 4, 'If you want butter, give me butter. Here you taste it and realise it isn’t butter.',
+  'A chain hotel is convenient and predictable, but you’ll only feel Germany once you step outside.'),
+ ('At the test bench', '“go on,|switch on”', 3, 'It had never been switched on, and straight away: “Go on, start it.” No. Don’t rush.',
+  'Do the first power-on in small steps: analyse the schematic and the board, inspect, then power each node at low current. Even if the customer is pushing. The whole ladder is <a href="#site">here</a>.'),
+ ('A function fails', 'panic', 1, 'The customer panicked, and a thousand unproductive conversations began.',
+  'Don’t argue. I suggested a short retrospective: what happened, why, and what we change. It was quick, and we had a plan. We covered retrospectives in <a href="lecture-17.html">lecture 17</a>.'),
+ ('System assembled', '“Olé!”', 9, 'Olé! The whole system is assembled and running.',
+  'While it’s fresh, write down every remark. I wrote a long list, and it is now turning into the <a href="#gain">next phase</a>.'),
+ ('The last day', 'pressure', 5, 'The pressure was huge, it was even scary. I closed everything I could myself and taught what I had time to teach.',
+  'Before you leave, close everything you can yourself and show the customer’s people what they will need. They have to take it to their own clients.'),
+ ('90 km from Kyiv', 'heading|home', 8, 'Heading home.',
+  'At home I have a separate conversation with management. I want to rebuild <a href="#team">both the team and the process</a>.'),
+ ],
+ simple_eye='In short', simple_h='Sixteen simple tips',
+ simple_p='No theory. What I said into the recorder in a sentence or two. You can print it and keep it in the glovebox.',
+ print_btn='Print the tips',
+ tips=[
+ ('Food', 'Eat properly and balanced. Take at least an apple for the road.'),
+ ('Food', 'Take your own things you can’t do without. I don’t travel without coffee, tea and my own cup.'),
+ ('Food', 'Take reusable bottles and fill them with water at the hotel.'),
+ ('Road', 'You can drive 1,000 km in a day, but doing it two or three days in a row isn’t worth it, you get very tired.'),
+ ('Road', f'Sign the trip documents before you leave, and check the <a href="{GR}">border queue</a> in advance.'),
+ ('Car', 'Bring your own phone charger and holder, the rental car won’t have them.'),
+ ('Car', 'Don’t photograph everything, there’s no need. But do photograph dents and scratches.'),
+ ('Car', f'Better not to pair your phone with a rental car. If you did, delete it before returning the car. I found 15 other people’s phones there. The FTC, by the way, <a href="{FTC}">says the same</a>.'),
+ ('Car', 'Tell the rental company you’re going abroad, and return the car where you picked it up. Otherwise there’s a fine. All seven rules are <a href="#road">here</a>.'),
+ ('Hotel', 'If you want to see the real Germany, stay in a <a href="#notes">village near a big city</a>.'),
+ ('Hotel', 'The tourist tax is often not included in the prepayment, you pay it on site.'),
+ ('Hotel', 'Check-in can happen without a reception: they send you a room number and a code. Don’t lose that email.'),
+ ('Customer', 'Don’t rush the first power-on. <a href="#site">Small steps</a>.'),
+ ('Customer', 'The customer may not have the tools and fasteners you need. Find a hardware store nearby.'),
+ ('Customer', 'Write down <a href="#gain">every remark</a>.'),
+ ('Leaving', 'A notebook is a really good thing. Check your tools against it before you leave, and nothing stays behind at the customer’s. The rest is in the <a href="#checklist">checklist</a>.'),
+ ],
+)
+A = dict(mood_axis='mood', mood_hi='higher = easier', mood_note='An illustration based on the voice notes, not a measurement.', mood_label='Mood during the trip, from departure to return')
+
+C.update(V)
+C["art"].update(A)

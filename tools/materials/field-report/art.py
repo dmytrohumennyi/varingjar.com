@@ -300,3 +300,24 @@ def balance(t):
     b.append(stack(lx, 300 - n_c * (bh + gap), t['bal_costs'], 'ln box', t['bal_cost'], ly))
     b.append(stack(rx, 340 - n_g * (bh + gap), t['bal_gains'], 'ac soft', t['bal_gain'], ry))
     return svg(W, H, t['bal_label'], ''.join(b), 'sx-art fr-half')
+
+
+# ---------------------------------------------------------------- mood along the trip (voice section)
+def mood(t, moments):
+    W, H = 1200, 400
+    x0, x1, base, top = 50, 1150, 300, 46
+    n = len(moments)
+    X = lambda i: x0 + (x1 - x0) * i / (n - 1)
+    Y = lambda v: base - (base - top) * v / 10
+    b = [f'<line x1="{x0}" y1="{base}" x2="{x1}" y2="{base}" class="ln dim"/>',
+         f'<line x1="{x0}" y1="{Y(5):.1f}" x2="{x1}" y2="{Y(5):.1f}" class="ln dim dash"/>',
+         T(x0, 22, t['mood_axis'], 'tx up'), T(x1, 22, t['mood_hi'], 'tx xs r mt')]
+    d = 'M' + ' '.join(f'{X(i):.1f},{Y(m[2]):.1f}' for i, m in enumerate(moments))
+    b.append(f'<path d="{d}" class="ac thick" style="stroke-linejoin:round"/>')
+    for i, m in enumerate(moments):
+        b.append(f'<circle cx="{X(i):.1f}" cy="{Y(m[2]):.1f}" r="13" class="ln box" style="stroke:var(--vj-accent)"/>'
+                 + T(X(i), Y(m[2]) + 5, str(i + 1), 'tx xs c ac-t'))
+        for j, ln in enumerate(m[1].split('|')):
+            b.append(T(X(i), base + 26 + j * 17, ln, 'tx xs c'))
+    b.append(T(x0, H - 8, t['mood_note'], 'tx xs mt'))
+    return svg(W, H, t['mood_label'], ''.join(b))

@@ -155,3 +155,65 @@ C = dict(
    customs_boxes=['Bauteile|USA und EU', 'Montage und Test|Ukraine', 'Kunde|EU'], customs_border='Zollgrenze',
    customs_note='Zwei Grenzen in einem Hardware-Projekt: Zoll, Papiere, Zeit', customs_label='Zwei Zollgrenzen in einem Hardware-Projekt'),
 )
+
+
+# ---------------- voice from the road and simple tips (first person, from the voice notes)
+PRE = '../../research/preprint-hot-standby.html'
+RS = 'https://www.researchsquare.com/article/rs-11901558/v1'
+GR = 'https://granica.gov.pl/'
+FTC = 'https://www.cisa.gov/news-events/alerts/2016/08/30/ftc-releases-alert-securing-personal-information-when-using-rental'
+V = dict(
+ voice_eye='Stimme von unterwegs', voice_h='Wie es wirklich war',
+ voice_p='Diesen Ratgeber habe ich unterwegs diktiert: am Steuer, an Tankstellen, in Hotels. Außer den Tipps steckt in den Aufnahmen, wie es sich angefühlt hat: wo ich nervös war, wo es mir gut ging, wo ich mich geärgert habe. Das lasse ich drin, denn Sie werden dasselbe erleben. Neben jeden Moment habe ich geschrieben, was ich damit gemacht habe.',
+ moments=[
+ ('Kyjiw, Morgen der Abfahrt', 'endlich|los', 6, 'Endlich losgefahren. Ich wollte nicht allein fahren, aber es hat nicht geklappt, also fahre ich allein.',
+  'Allein zu fahren ist in Ordnung. Sorgen Sie nur dafür, dass die Reiseunterlagen vor der Abfahrt unterschrieben sind, von unterwegs geht das nicht mehr.'),
+ ('Schytomyr-Fernstraße', 'Kaffee|unterwegs', 7, 'Einen Americano, schwarz, bitte. Und einen McMuffin.',
+  'Ich habe immer meinen eigenen Kaffee, Tee und meine Tasse dabei, ohne geht es nicht. Nehmen Sie auch mit, worauf Sie nicht verzichten können. Was sonst im Kofferraum liegt, steht <a href="#pack">weiter unten</a>.'),
+ ('Vor der Grenze', 'Schlangen', 3, 'Ich sehe, wie lang die Schlangen sind. Es kann sein, dass ich es nicht rechtzeitig über die Grenze schaffe.',
+  f'Schauen Sie sich die Wartezeit vorher an, der <a href="{GR}">polnische Grenzschutz</a> veröffentlicht sie online. Und fahren Sie mit Puffer los, das schont die Nerven.'),
+ ('Grenze geschafft', 'Dank', 6, 'Übrigens, danke an die Kollegen, dass sie alles rechtzeitig unterschrieben haben.',
+  'Bedanken Sie sich bei denen, die die Papiere für Sie gesammelt und unterschrieben haben.'),
+ ('Abend im Hotel', 'Artikel|im Zimmer', 8, 'An so ruhigen Orten setze ich mich gern an einen Artikel.',
+  f'Abends im Hotel gibt es keinen Haushalt, deshalb arbeitet es sich dort gut. Diesmal saß ich am Artikel <a href="{PRE}">„Predictive hot standby for time-critical reconfiguration“</a>, der Preprint ist am 14. Dezember auf <a href="{RS}">Research Square</a> erschienen.'),
+ ('Ein deutsches Dorf', 'das echte|Deutschland', 9, 'Hier sieht man das echte Gesicht Deutschlands: ruhig, still, kleine verwinkelte Gassen.',
+  'Wenn Sie das Land sehen wollen und nicht nur das Büro des Kunden, übernachten Sie in einem Dorf bei einer Großstadt. Meine Hotelnotizen stehen <a href="#notes">weiter unten</a>.'),
+ ('Kettenhotel', '„keine Butter“', 4, 'Wenn du Butter willst, dann gib mir Butter. Hier probierst du und merkst: Das ist keine Butter.',
+  'Im Kettenhotel ist es bequem und berechenbar, aber Deutschland spüren Sie erst, wenn Sie vor die Tür gehen.'),
+ ('Am Prüfstand', '„na los,|schalt ein“', 3, 'Nie eingeschaltet, und sofort: „Na los, starte es.“ Nein. Nicht hetzen.',
+  'Schalten Sie beim ersten Mal in kleinen Schritten ein: Schaltplan und Platine analysieren, Sichtprüfung, dann jede Baugruppe mit kleinem Strom. Auch wenn der Kunde drängt. Die ganze Leiter steht <a href="#site">hier</a>.'),
+ ('Funktion läuft nicht', 'Panik', 1, 'Der Kunde geriet in Panik, und es begannen tausend unproduktive Gespräche.',
+  'Streiten Sie nicht. Ich habe eine kurze Retrospektive vorgeschlagen: was passiert ist, warum und was wir ändern. Sie ging schnell, und wir hatten einen Plan. Retrospektiven hatten wir in <a href="lecture-17.html">Lektion 17</a>.'),
+ ('System aufgebaut', '„Olé!“', 9, 'Olé! Das ganze System ist aufgebaut und läuft.',
+  'Solange alles frisch ist, schreiben Sie jeden Mangel auf. Ich habe eine lange Liste geschrieben, und daraus wird jetzt die <a href="#gain">nächste Phase</a>.'),
+ ('Der letzte Tag', 'Druck', 5, 'Der Druck war groß, es war sogar beängstigend. Ich habe selbst alles erledigt, was ging, und beigebracht, was die Zeit erlaubte.',
+  'Erledigen Sie vor der Abreise selbst alles, was Sie können, und zeigen Sie den Leuten des Kunden, was sie brauchen werden. Sie müssen damit zu ihren eigenen Kunden.'),
+ ('90 km vor Kyjiw', 'nach|Hause', 8, 'Ich fahre nach Hause.',
+  'Zu Hause steht ein eigenes Gespräch mit der Leitung an. Ich will <a href="#team">das Team und den Prozess</a> umbauen.'),
+ ],
+ simple_eye='Kurz gesagt', simple_h='Sechzehn einfache Tipps',
+ simple_p='Ohne Theorie. Was ich in ein, zwei Sätzen ins Diktiergerät gesagt habe. Zum Ausdrucken und fürs Handschuhfach.',
+ print_btn='Tipps drucken',
+ tips=[
+ ('Essen', 'Essen Sie ordentlich und ausgewogen. Für unterwegs wenigstens einen Apfel.'),
+ ('Essen', 'Nehmen Sie mit, worauf Sie nicht verzichten können. Ich fahre nie ohne Kaffee, Tee und meine Tasse.'),
+ ('Essen', 'Nehmen Sie Mehrwegflaschen mit und füllen Sie sie schon im Hotel mit Wasser.'),
+ ('Fahrt', '1\u00a0000 km am Tag schafft man, aber zwei, drei Tage hintereinander lohnt sich das nicht, man wird sehr müde.'),
+ ('Fahrt', f'Unterschreiben Sie die Reiseunterlagen vor der Abfahrt und prüfen Sie die <a href="{GR}">Wartezeit an der Grenze</a> vorher.'),
+ ('Auto', 'Ladekabel und Handyhalterung selbst mitbringen, im Mietwagen gibt es keine.'),
+ ('Auto', 'Nicht alles fotografieren, das ist unnötig. Dellen und Kratzer aber auf jeden Fall.'),
+ ('Auto', f'Das Handy lieber nicht mit dem Mietwagen koppeln. Wenn doch, vor der Rückgabe löschen. Ich habe dort 15 fremde gefunden. Die FTC <a href="{FTC}">rät übrigens dasselbe</a>.'),
+ ('Auto', 'Sagen Sie der Vermietung, dass Sie ins Ausland fahren, und geben Sie das Auto dort zurück, wo Sie es abgeholt haben. Sonst gibt es eine Strafe. Alle sieben Regeln stehen <a href="#road">hier</a>.'),
+ ('Hotel', 'Wenn Sie das echte Deutschland sehen wollen, übernachten Sie in einem <a href="#notes">Dorf bei einer Großstadt</a>.'),
+ ('Hotel', 'Die Kurtaxe ist oft nicht in der Vorauszahlung enthalten, sie wird vor Ort bezahlt.'),
+ ('Hotel', 'Check-in geht manchmal ohne Rezeption: Sie bekommen Zimmernummer und Code geschickt. Verlieren Sie diese E-Mail nicht.'),
+ ('Kunde', 'Beim ersten Einschalten nicht hetzen. <a href="#site">Kleine Schritte</a>.'),
+ ('Kunde', 'Beim Kunden fehlen vielleicht Werkzeug und Befestigungsteile. Suchen Sie einen Baumarkt in der Nähe.'),
+ ('Kunde', 'Schreiben Sie <a href="#gain">jeden Mangel</a> auf.'),
+ ('Abreise', 'Ein Notizbuch ist eine sehr gute Sache. Gleichen Sie vor der Abreise das Werkzeug damit ab, dann bleibt beim Kunden nichts liegen. Der Rest steht in der <a href="#checklist">Checkliste</a>.'),
+ ],
+)
+A = dict(mood_axis='Stimmung', mood_hi='höher = leichter', mood_note='Eine Illustration nach den Sprachnotizen, keine Messung.', mood_label='Stimmung während der Reise, von der Abfahrt bis zur Rückkehr')
+
+C.update(V)
+C["art"].update(A)

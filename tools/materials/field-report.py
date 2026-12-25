@@ -111,6 +111,28 @@ html:is(:root,#vj) body.sx-page .fr .fr-rule p{font-size:.92rem!important}
 .fr-gap{margin-top:8vh}
 .fr .sx-stats b{white-space:nowrap}
 .fr-tight{padding-top:0!important}
+.fr-vcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:7vh}
+.fr-vcard{border:1px solid var(--vj-rule);background:var(--vj-surface);padding:24px;display:grid;gap:14px;align-content:start}
+.fr-vcard .n{font-family:var(--vj-mono);font-size:.78rem;color:var(--vj-accent)}
+.fr-vcard .w{font-family:var(--vj-sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--vj-muted)}
+html:is(:root,#vj) body.sx-page .fr .fr-vcard q{display:block;font-family:var(--vj-display);font-size:1.22rem;line-height:1.25;color:var(--sx-hi);quotes:"\\00AB" "\\00BB"}
+.fr-vcard q::before,.fr-vcard q::after{color:var(--vj-accent)}
+html:is(:root,#vj):lang(en) body.sx-page .fr .fr-vcard q{quotes:"\\201C" "\\201D"}
+html:is(:root,#vj):lang(de) body.sx-page .fr .fr-vcard q{quotes:"\\201E" "\\201C"}
+html:is(:root,#vj) body.sx-page .fr .fr-vcard p{font-size:.92rem!important;border-top:1px solid var(--vj-rule);padding-top:12px;margin:0!important}
+.fr-vcard p b{color:var(--vj-accent);font-weight:500;margin-right:6px}
+.fr-tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw;border-top:1px solid var(--vj-rule-strong)}
+.fr-tipr{display:grid;grid-template-columns:44px 104px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--vj-rule);align-items:baseline}
+.fr-tipr .n{font-family:var(--vj-mono);font-size:.8rem;color:var(--vj-accent)}
+.fr-tipr .k{font-family:var(--vj-sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vj-muted)}
+.fr-tipr .t{font-family:var(--vj-sans);font-size:1.02rem;line-height:1.45;color:var(--sx-strong)}
+.fr-print{margin-top:22px}
+@media (max-width:1100px){.fr-vcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.fr-vcards,.fr-tips{grid-template-columns:1fr}.fr-tipr{grid-template-columns:36px minmax(0,1fr)}.fr-tipr .k,.fr-tipr .t{grid-column:2}}
+@media print{body.fr-print-tips>*:not(main),body.fr-print-tips main.fr>section:not(#simple),body.fr-print-tips main.fr>script,body.fr-print-tips .fr-print{display:none!important}
+body.fr-print-tips,body.fr-print-tips main.fr,body.fr-print-tips #simple{background:#fff!important}
+body.fr-print-tips #simple *{color:#000!important;border-color:#999!important;opacity:1!important;transform:none!important}}
+
 .fr-leaks{border-top:1px solid var(--vj-rule-strong)}
 .fr-leak{display:grid;grid-template-columns:90px minmax(0,1.1fr) minmax(0,1fr);gap:4vw;padding:34px 0;border-bottom:1px solid var(--vj-rule);align-items:start}
 .fr-leak-i{display:grid;gap:10px;justify-items:start}
@@ -138,6 +160,8 @@ html:is(:root,#vj) body.sx-page .fr .fr-check label{text-transform:none!importan
 REVEAL = ('<script>(function(){var els=document.querySelectorAll(".sx-reveal");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("sx-in")});return;}'
           'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("sx-in");io.unobserve(e.target);}})},{rootMargin:"0px 0px -10% 0px"});'
           'els.forEach(function(e){io.observe(e)});})();</script>')
+PRINT_JS = ('<script>(function(){var b=document.querySelector("[data-print-tips]");if(!b)return;b.addEventListener("click",function(e){e.preventDefault();'
+            'document.body.classList.add("fr-print-tips");window.print();});window.addEventListener("afterprint",function(){document.body.classList.remove("fr-print-tips")});})();</script>')
 CHECK_JS = ('<script>(function(){var K="vj-fr-checklist-v2",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}'
             'var bx=document.querySelectorAll(".fr-check input"),out=document.getElementById("fr-progress");'
             'function upd(){var n=0;bx.forEach(function(b){if(b.checked)n++});if(out)out.textContent=n+" / "+bx.length;}'
@@ -170,6 +194,14 @@ def page(c, up):
              f'<h1>{tx(c["h1"])}</h1><p>{tx(c["lead"])}</p><div class="sx-actions">{nav}</div><p class="sx-note">{tx(c["nda"])}</p></div>'
              f'<figure class="sx-fig">{art.balance(a)}<figcaption>{tx(c["hero_cap"])}</figcaption></figure></div></section>')
     h.append(stats(c['stats']))
+    # voice from the road + simple tips
+    cards = ''.join(f'<div class="fr-vcard"><span class="n">{i+1:02d}</span><span class="w">{tx(m[0])}</span><q>{tx(m[3])}</q><p><b>→</b>{m[4]}</p></div>'
+                    for i, m in enumerate(c['moments']))
+    h.append(f'<section class="sx-wide" id="voice"><div class="sx-wrap">{shead(c["voice_eye"], c["voice_h"], tx(c["voice_p"]))}'
+             f'<figure class="fr-fig sx-reveal"><div class="fr-scroll">{art.mood(a, c["moments"])}</div></figure><div class="fr-vcards">{cards}</div></div></section>')
+    tips = ''.join(f'<div class="fr-tipr"><span class="n">{i+1:02d}</span><span class="k">{tx(k)}</span><span class="t">{t}</span></div>' for i, (k, t) in enumerate(c['tips']))
+    h.append(f'<section class="sx-wide" id="simple"><div class="sx-wrap">{shead(c["simple_eye"], c["simple_h"], tx(c["simple_p"]))}'
+             f'<div class="fr-tips">{tips}</div><div class="sx-actions fr-print"><a class="sx-btn" href="#simple" data-print-tips>{tx(c["print_btn"])}</a></div></div></section>')
     # 01 where money is lost
     h.append(f'<section class="sx-split" id="loss"><div class="sx-wrap"><figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.slip(a)}</div></figure>'
              f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["loss_eye"])}</span><h2>{tx(c["loss_h"])}</h2><p>{tx(c["loss_p"])}</p></div></div></section>')
@@ -242,7 +274,7 @@ def page(c, up):
     btns = ''.join(f'<a class="sx-btn{" sx-primary" if i == 0 else ""}" href="{href}">{tx(t)}</a>' for i, (t, href) in enumerate(c['close_btns']))
     h.append(f'<section class="sx-close"><div class="sx-wrap sx-copy sx-reveal"><h2>{tx(c["close_h"])}</h2><div class="sx-actions">{btns}</div>'
              f'<p class="sx-note fr-src"><a href="{up}{COURSE_DIR}/{SOURCE_NOTE}">{tx(c["md"])}</a></p></div></section>')
-    return '<main class="sx fr">' + ''.join(h) + REVEAL + CHECK_JS + '</main>'
+    return '<main class="sx fr">' + ''.join(h) + REVEAL + CHECK_JS + PRINT_JS + '</main>'
 
 
 for lang in (sys.argv[1:] or ['uk', 'en', 'de']):
