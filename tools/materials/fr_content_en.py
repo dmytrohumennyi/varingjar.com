@@ -175,7 +175,7 @@ V = dict(
  ('Border behind me', 'thanks', 6, 'By the way, thanks to my colleagues for getting everything signed on time.',
   'Thank the people who collected and signed the papers for you.'),
  ('Evening at the hotel', 'paper|in the room', 8, 'I like sitting down to a paper in quiet places like this.',
-  f'In the evening a hotel room has no chores, so it’s a good place to work. This time I was working on the paper <a href="{PRE}">“Predictive hot standby for time-critical reconfiguration”</a>; its preprint came out on 14 December on <a href="{RS}">Research Square</a>.'),
+  f'In the evening a hotel room has no chores, so it’s a good place to work. This time I was working on the paper “Cold, warm and hot standby of ROS 2 managed nodes: a timing model, its validation on an embedded platform, and a design method”.'),
  ('A German village', 'the real|Germany', 9, 'This is where you see the real face of Germany: quiet, calm, small winding streets.',
   'If you want to see the country and not just the customer’s office, stay in a village near a big city. My hotel notes are <a href="#notes">further down</a>.'),
  ('Chain hotel', '“not butter”', 4, 'If you want butter, give me butter. Here you taste it and realise it isn’t butter.',
