@@ -18,7 +18,7 @@ COURSE_DIR = 'teaching/embedded-software-engineering'
 FILE = 'field-report.html'
 SHELL = 'lecture-19.html'
 COURSE = 'ПРВПЗ'
-MATERIAL = 'Звіт із бізнес-поїздки до замовника'
+MATERIAL = 'Порадник: відрядження до замовника'
 SOURCE_NOTE = 'source-notes/FR-2026-12.md'
 CSS = (ROOT / 'tools/exams/assets/exam.css').read_text(encoding='utf-8')
 TOPICS = ['Загальне враження', 'Зміст', 'Корисність для практики', 'Подача й оформлення', 'Що хочу побачити в матеріалі', 'Інше']
@@ -109,6 +109,17 @@ html:is(:root,#vj) body.sx-page .fr .fr-rule p{font-size:.92rem!important}
 .fr-src{margin-top:26px}
 .fr .sx-art .land{fill:var(--vj-surface)}
 .fr-gap{margin-top:8vh}
+.fr .sx-stats b{white-space:nowrap}
+.fr-tight{padding-top:0!important}
+.fr-leaks{border-top:1px solid var(--vj-rule-strong)}
+.fr-leak{display:grid;grid-template-columns:90px minmax(0,1.1fr) minmax(0,1fr);gap:4vw;padding:34px 0;border-bottom:1px solid var(--vj-rule);align-items:start}
+.fr-leak-i{display:grid;gap:10px;justify-items:start}
+.fr-leak-i .fr-ico{width:52px;height:52px}
+.fr-leak-i .n{font-family:var(--vj-mono);font-size:.78rem;color:var(--vj-accent)}
+html:is(:root,#vj) body.sx-page .fr .fr-leak h3{font-size:clamp(1.15rem,.9rem + .7vw,1.5rem)!important;line-height:1.2!important;margin:0 0 12px!important}
+.fr-tip{border-left:2px solid var(--vj-accent);padding-left:22px}
+html:is(:root,#vj) body.sx-page .fr .fr-tip p{color:var(--sx-strong)!important}
+@media (max-width:900px){.fr-leak{grid-template-columns:1fr;gap:16px}.fr-leak-i{grid-auto-flow:column;align-items:center;justify-content:start}}
 .fr .fr-half .tx{font-size:19px}.fr .fr-half .tx.sm{font-size:17px}.fr .fr-half .tx.xs{font-size:15px}.fr .fr-half .tx.up{font-size:14px}
 @media (min-width:901px){.fr-hero .sx-wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)!important}}
 .fr-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -127,7 +138,7 @@ html:is(:root,#vj) body.sx-page .fr .fr-check label{text-transform:none!importan
 REVEAL = ('<script>(function(){var els=document.querySelectorAll(".sx-reveal");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("sx-in")});return;}'
           'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("sx-in");io.unobserve(e.target);}})},{rootMargin:"0px 0px -10% 0px"});'
           'els.forEach(function(e){io.observe(e)});})();</script>')
-CHECK_JS = ('<script>(function(){var K="vj-fr-checklist-v1",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}'
+CHECK_JS = ('<script>(function(){var K="vj-fr-checklist-v2",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}'
             'var bx=document.querySelectorAll(".fr-check input"),out=document.getElementById("fr-progress");'
             'function upd(){var n=0;bx.forEach(function(b){if(b.checked)n++});if(out)out.textContent=n+" / "+bx.length;}'
             'bx.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener("change",function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}upd();});});upd();})();</script>')
@@ -145,71 +156,79 @@ def more(title, body):
     return f'<details class="fr-more"><summary>{tx(title)}</summary><p>{body}</p></details>'
 
 
+def shead(eye, h2, p):
+    e = f'<span class="sx-eyebrow">{tx(eye)}</span>' if eye else ''
+    return f'<div class="sx-head sx-reveal"><div class="sx-copy">{e}<h2>{tx(h2)}</h2></div><p>{p}</p></div>'
+
+
 def page(c, up):
     a = c['art']
     h = []
-    # hero with the route map
+    # hero: the balance of the trip
+    nav = ''.join(f'<a class="sx-btn{" sx-primary" if i == 0 else ""}" href="{href}">{tx(t)}</a>' for i, (href, t) in enumerate(c['nav']))
     h.append(f'<section class="sx-split fr-hero"><div class="sx-wrap"><div class="sx-copy"><span class="sx-eyebrow"><b>+</b>{tx(c["eyebrow"])}</span>'
-             f'<h1>{tx(c["h1"])}</h1><p>{tx(c["lead"])}</p><div class="sx-actions"><a class="sx-btn sx-primary" href="#delay">{tx(c["btn_read"])}</a>'
-             f'<a class="sx-btn" href="#checklist">{tx(c["btn_check"])}</a></div><p class="sx-note">{tx(c["nda"])}</p></div>'
-             f'<figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.route_map(a)}</div><figcaption>{tx(c["map_cap"])}</figcaption></figure></div></section>')
-    h.append(stats(c['stats1']))
-    # 01 vendors
-    h.append(f'<section class="sx-split" id="delay"><div class="sx-wrap"><figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.slip(a)}</div></figure>'
-             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["s1_eye"])}</span><h2>{tx(c["s1_h"])}</h2>{ps(c["s1_p"])}'
-             f'<p class="fr-quote">{tx(c["s1_quote"])}</p><p class="sx-note">{tx(c["s1_quote_note"])}</p>{more(c["s1_more_t"], c["s1_more"])}</div></div></section>')
-    # 02 road
-    stops = ''.join(f'<div><i>{tx(p)}</i><b>{tx(t)}</b><p>{d}</p></div>' for p, t, d in c['stops'])
-    h.append(f'<section class="sx-wide" id="route"><div class="sx-wrap"><div class="sx-head sx-reveal"><div class="sx-copy"><span class="sx-eyebrow">{tx(c["s2_eye"])}</span><h2>{tx(c["s2_h"])}</h2></div><p>{tx(c["s2_p"])}</p></div>'
-             f'<div class="sx-steps sx-reveal" style="--n:5">{stops}</div>'
-             f'<div class="fr-two sx-reveal"><figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.legs(a)}</div><figcaption>{tx(c["legs_note"])}</figcaption></figure>'
-             f'<div class="fr-blk"><h3>{tx(c["why_h"])}</h3><p>{tx(c["why_p"])}</p><h3>{tx(c["pace_h"])}</h3><p>{tx(c["pace_p"])}</p><h3>{tx(c["border_h"])}</h3><p>{c["border_p"]}</p></div></div></div></section>')
-    # 03 rental
+             f'<h1>{tx(c["h1"])}</h1><p>{tx(c["lead"])}</p><div class="sx-actions">{nav}</div><p class="sx-note">{tx(c["nda"])}</p></div>'
+             f'<figure class="sx-fig">{art.balance(a)}<figcaption>{tx(c["hero_cap"])}</figcaption></figure></div></section>')
+    h.append(stats(c['stats']))
+    # 01 where money is lost
+    h.append(f'<section class="sx-split" id="loss"><div class="sx-wrap"><figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.slip(a)}</div></figure>'
+             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["loss_eye"])}</span><h2>{tx(c["loss_h"])}</h2><p>{tx(c["loss_p"])}</p></div></div></section>')
+    leaks = ''.join(f'<div class="fr-leak"><div class="fr-leak-i">{art.icon(ic)}<span class="n">{i+1:02d}</span></div>'
+                    f'<div><h3>{tx(t)}</h3><p>{tx(story)}</p></div><div class="fr-tip"><p>{tip}</p></div></div>'
+                    for i, (ic, t, story, tip) in enumerate(c['leaks']))
+    h.append(f'<section class="sx-wide fr-tight"><div class="sx-wrap"><div class="fr-leaks sx-reveal">{leaks}</div></div></section>')
+    h.append(f'<section class="sx-split" id="lesson"><div class="sx-wrap"><div class="sx-copy sx-reveal"><h2>{tx(c["lesson_h"])}</h2><p>{c["lesson_p"]}</p></div>'
+             f'<figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.stages(a)}</div></figure></div></section>')
+    h.append(f'<section class="sx-wide"><div class="sx-wrap">{shead("", c["tension_h"], tx(c["tension_p"]))}'
+             f'<figure class="fr-fig sx-reveal"><div class="fr-scroll">{art.tension(a)}</div></figure></div></section>')
+    # 02 where money appears
+    gains = ''.join(f'<div class="fr-rule"><span class="n">{i+1:02d}</span><h3>{tx(t)}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(c['gains']))
+    h.append(f'<section class="sx-wide" id="gain"><div class="sx-wrap">{shead(c["gain_eye"], c["gain_h"], tx(c["gain_p"]))}'
+             f'<div class="fr-grid fr-grid3 sx-reveal">{gains}</div>'
+             f'<div class="fr-two sx-reveal"><div class="fr-blk"><h3>{tx(c["biz_h"])}</h3><p>{tx(c["biz_p"])}</p></div>'
+             f'<figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.customs(a)}</div></figure></div></div></section>')
+    # 03 road and rental
+    tips = ''.join(f'<div class="fr-rule"><h3>{tx(t)}</h3><p>{d}</p></div>' for t, d in c['road_tips'])
+    h.append(f'<section class="sx-split" id="road"><div class="sx-wrap"><figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.route_map(a)}</div><figcaption>{tx(c["map_cap"])}</figcaption></figure>'
+             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["road_eye"])}</span><h2>{tx(c["road_h"])}</h2><p>{tx(c["road_p"])}</p></div></div></section>')
     rules = ''.join(f'<div class="fr-rule">{art.icon(ic)}<span class="n">{i+1:02d}</span><h3>{tx(t)}</h3><p>{tx(d)}</p></div>' for i, (ic, t, d) in enumerate(c['rules']))
-    rules += f'<div class="fr-big"><b>{tx(c["s3_big"])}</b><p>{tx(c["s3_big_t"])}</p></div>'
-    notes = ''.join(f'<p class="sx-note">{n}</p>' for n in c['s3_notes'])
-    h.append(f'<section class="sx-wide" id="car"><div class="sx-wrap"><div class="sx-head sx-reveal"><div class="sx-copy"><span class="sx-eyebrow">{tx(c["s3_eye"])}</span><h2>{tx(c["s3_h"])}</h2></div><p>{tx(c["s3_p"])}</p></div>'
-             f'<div class="fr-grid sx-reveal">{rules}</div><div class="fr-notes sx-reveal"><div><p class="fr-sub">{tx(c["notes_t"])}</p>{notes}</div></div></div></section>')
-    # 04 boot
+    rules += f'<div class="fr-big"><b>{tx(c["big"])}</b><p>{tx(c["big_t"])}</p></div>'
+    notes = ''.join(f'<p class="sx-note">{n}</p>' for n in c['rent_notes'])
+    h.append(f'<section class="sx-wide fr-tight"><div class="sx-wrap"><div class="fr-grid fr-grid3 sx-reveal">{tips}</div>'
+             f'<div class="fr-gap"><p class="fr-sub">{tx(c["rent_h"])}</p></div><div class="fr-grid sx-reveal">{rules}</div>'
+             f'<div class="fr-notes sx-reveal">{notes}</div></div></section>')
     items = ''.join(f'<div class="r"><div class="k">{tx(k)}</div><div class="v">{tx(v)}</div></div>' for k, v in c['items'])
     h.append(f'<section class="sx-split rev" id="pack"><div class="sx-wrap"><figure class="sx-fig sx-reveal">{art.boot(a)}</figure>'
-             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["s4_eye"])}</span><h2>{tx(c["s4_h"])}</h2><p>{tx(c["s4_p"])}</p>'
-             f'<div class="sx-spec fr-spec-left">{items}</div>{more(c["s4_more_t"], c["s4_more"])}</div></div></section>')
-    # 05 Germany
+             f'<div class="sx-copy sx-reveal"><h2>{tx(c["boot_h"])}</h2><p>{tx(c["boot_p"])}</p>'
+             f'<div class="sx-spec fr-spec-left">{items}</div>{more(c["boot_more_t"], c["boot_more"])}</div></div></section>')
+    # 04 on site
+    ladder = ''.join(f'<div><i>{i+1:02d}</i><b>{tx(t)}</b><p>{tx(d)}</p></div>' for i, (t, d) in enumerate(c['ladder']))
+    stips = ''.join(f'<div class="fr-blk"><h3><span>→</span>{tx(t)}</h3><p>{tx(d)}</p></div>' for t, d in c['site_tips'])
+    h.append(f'<section class="sx-wide" id="site"><div class="sx-wrap">{shead(c["site_eye"], c["site_h"], tx(c["site_p"]))}'
+             f'<div class="sx-steps sx-reveal" style="--n:6">{ladder}</div><p class="sx-note" style="margin-top:18px!important">{tx(c["ladder_note"])}</p>'
+             f'<div class="fr-three sx-reveal">{stips}</div></div></section>')
+    # 05 team
+    team = ''.join(f'<li>{tx(t)}</li>' for t in c['team'])
+    h.append(f'<section class="sx-wide" id="team"><div class="sx-wrap"><div class="sx-head sx-reveal"><div class="sx-copy"><span class="sx-eyebrow">{tx(c["team_eye"])}</span><h2>{tx(c["team_h"])}</h2><p>{tx(c["team_p"])}</p></div><ul class="fr-list">{team}</ul></div>'
+             f'<div class="fr-two sx-reveal"><div class="fr-blk"><h3>{tx(c["mgmt_h"])}</h3><p>{c["mgmt_p"]}</p><h3 style="margin-top:20px!important">{tx(c["hr_h"])}</h3><p>{tx(c["hr_p"])}</p></div>'
+             f'<figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.mix(a)}</div></figure></div></div></section>')
+    # 06 notebook
     hotels = ''.join(f'<div class="sx-card fr-hotel"><div class="t"><span class="n">{i+1:02d}</span><h3>{tx(n)}</h3><div class="sx-spec">'
                      + ''.join(f'<div class="r"><div class="k">{tx(k)}</div><div class="v">{tx(v)}</div></div>' for k, v in rows)
                      + '</div></div></div>' for i, (n, rows) in enumerate(c['hotels']))
     smalls = ''.join(f'<div class="fr-rule"><h3>{tx(t)}</h3><p>{tx(d)}</p></div>' for t, d in c['smalls'])
     trio = ''.join(f'<div class="fr-blk"><h3><span>→</span>{tx(t)}</h3><p>{tx(d)}</p></div>' for t, d in c['trio'])
-    h.append(f'<section class="sx-split" id="hotels"><div class="sx-wrap"><figure class="sx-fig sx-reveal">{art.village(a)}</figure>'
-             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["s5_eye"])}</span><h2>{tx(c["s5_h"])}</h2><p>{tx(c["s5_p"])}</p></div></div></section>'
-             f'<section class="sx-wide"><div class="sx-wrap"><div class="sx-cards sx-reveal" style="--n:3">{hotels}</div>'
-             f'<div class="fr-gap"><p class="fr-sub">{tx(c["smalls_h"])}</p></div><div class="fr-grid fr-grid3 sx-reveal">{smalls}</div>'
-             f'<div class="fr-three sx-reveal">{trio}</div></div></section>')
-    # 06 at the customer's
-    ladder = ''.join(f'<div><i>{i+1:02d}</i><b>{tx(t)}</b><p>{tx(d)}</p></div>' for i, (t, d) in enumerate(c['ladder']))
-    fix = ''.join(f'<div class="fr-blk"><h3><span>{"↯" if i == 0 else "⚙"}</span>{tx(t)}</h3><p>{tx(d)}</p></div>' for i, (t, d) in enumerate(c['fix']))
-    h.append(f'<section class="sx-wide" id="site"><div class="sx-wrap"><div class="sx-head sx-reveal"><div class="sx-copy"><span class="sx-eyebrow">{tx(c["s6_eye"])}</span><h2>{tx(c["s6_h"])}</h2></div><p>{tx(c["s6_p"])}</p></div></div></section>')
-    h.append(stats(c['stats2']))
-    h.append(f'<section class="sx-wide"><div class="sx-wrap"><p class="fr-sub sx-reveal">{tx(c["ladder_h"])}</p><div class="sx-steps sx-reveal" style="--n:6">{ladder}</div>'
-             f'<p class="sx-note" style="margin-top:18px!important">{tx(c["ladder_note"])}</p>'
-             f'<div class="fr-two sx-reveal">{fix}</div>'
-             f'<figure class="fr-fig sx-reveal"><div class="fr-scroll">{art.tension(a)}</div></figure>'
-             f'<div class="fr-two sx-reveal"><div class="fr-blk"><h3>{tx(c["panic_h"])}</h3><p>{tx(c["panic_p"])}</p></div><div class="fr-blk"><h3>{tx(c["result_h"])}</h3><p>{tx(c["result_p"])}</p></div></div></div></section>')
-    h.append(f'<section class="sx-split" id="lesson"><div class="sx-wrap"><div class="sx-copy sx-reveal"><h2>{tx(c["lesson_h"])}</h2>{ps(c["lesson_p"])}</div>'
-             f'<figure class="sx-fig sx-reveal"><div class="fr-scroll fr-narrow">{art.stages(a)}</div></figure></div></section>')
-    # 07 conclusions
-    team = ''.join(f'<li>{tx(t)}</li>' for t in c['team'])
-    h.append(f'<section class="sx-wide" id="after"><div class="sx-wrap"><div class="sx-head sx-reveal"><div class="sx-copy"><span class="sx-eyebrow">{tx(c["s7_eye"])}</span><h2>{tx(c["s7_h"])}</h2></div><ul class="fr-list">{team}</ul></div>'
-             f'<div class="fr-two sx-reveal"><div class="fr-blk"><h3>{tx(c["mgmt_h"])}</h3><p>{c["mgmt_p"]}</p></div><figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.mix(a)}</div></figure></div>'
-             f'<div class="fr-two sx-reveal"><div class="fr-blk"><h3>{tx(c["biz_h"])}</h3><p>{tx(c["biz_p"])}</p><h3 style="margin-top:20px!important">{tx(c["hr_h"])}</h3><p>{tx(c["hr_p"])}</p></div><figure class="sx-fig"><div class="fr-scroll fr-narrow">{art.customs(a)}</div></figure></div></div></section>')
+    h.append(f'<section class="sx-split" id="notes"><div class="sx-wrap"><figure class="sx-fig sx-reveal">{art.village(a)}</figure>'
+             f'<div class="sx-copy sx-reveal"><span class="sx-eyebrow">{tx(c["obs_eye"])}</span><h2>{tx(c["obs_h"])}</h2><p>{tx(c["obs_p"])}</p></div></div></section>'
+             f'<section class="sx-wide fr-tight"><div class="sx-wrap"><div class="sx-cards sx-reveal" style="--n:3">{hotels}</div>'
+             f'<div class="fr-grid fr-grid3 fr-gap sx-reveal">{smalls}</div><div class="fr-three sx-reveal">{trio}</div></div></section>')
     # checklist
     k = 0; groups = []
     for when, items_ in c['chk']:
         rows = []
         for it in items_:
             k += 1
-            rows.append(f'<label><input type="checkbox" data-k="c{k}"/><span>{tx(it)}</span></label>')
+            rows.append(f'<label><input type="checkbox" data-k="g{k}"/><span>{tx(it)}</span></label>')
         groups.append(f'<fieldset><legend>{tx(when)}</legend>{"".join(rows)}</fieldset>')
     h.append(f'<section class="sx-wide" id="checklist"><div class="sx-wrap"><div class="sx-head sx-reveal"><h2>{tx(c["chk_h"])}</h2><div class="sx-copy"><p>{tx(c["chk_p"])}</p><span class="fr-progress" id="fr-progress"></span></div></div>'
              f'<div class="fr-check">{"".join(groups)}</div></div></section>')
@@ -226,7 +245,7 @@ def page(c, up):
     return '<main class="sx fr">' + ''.join(h) + REVEAL + CHECK_JS + '</main>'
 
 
-for lang in ('uk', 'en', 'de'):
+for lang in (sys.argv[1:] or ['uk', 'en', 'de']):
     c = importlib.import_module(f'fr_content_{lang}').C
     d = ROOT / c['prefix'] / COURSE_DIR
     up = '../' * len(pathlib.Path(c['prefix'] + COURSE_DIR).parts)
@@ -244,5 +263,5 @@ for lang in ('uk', 'en', 'de'):
 
 md = (ROOT / 'tools/materials/field-report/uk.md').read_text(encoding='utf-8')
 md = re.sub(r'@@FIG (.*?) \| (.*?) \| (.*?)@@', lambda m: f'![{m.group(2).strip()}](../../../assets/img/{COURSE_DIR}/{m.group(1).strip()}-uk.svg)\n\n*{m.group(3).strip()}*', md, flags=re.S)
-(ROOT / COURSE_DIR / SOURCE_NOTE).write_text('# ' + MATERIAL + '\n\n' + md, encoding='utf-8')
+(ROOT / COURSE_DIR / SOURCE_NOTE).write_text('# Відрядження до замовника: як це було\n\n' + md, encoding='utf-8')
 print('note', SOURCE_NOTE)

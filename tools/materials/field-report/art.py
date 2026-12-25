@@ -121,6 +121,12 @@ def legs(t):
 
 # ---------------------------------------------------------------- icons (48×48)
 ICONS = {
+    'vendor': '<rect x="3" y="12" width="10" height="10" class="ln"/><path d="M13 17 h5" class="ln"/><rect x="18" y="12" width="10" height="10" class="ln"/><path d="M28 17 h5" class="ln"/><rect x="33" y="12" width="10" height="10" class="ln dash"/><path d="M5 34 h36 M37 30 l4 4 l-4 4" class="ac"/>',
+    'site': '<rect x="6" y="12" width="36" height="24" rx="2" class="ln"/><path d="M12 36 v6 M20 36 v6 M28 36 v6 M36 36 v6" class="ln"/><path d="M26 16 l-6 9 h7 l-6 9" class="ac"/>',
+    'washer': '<circle cx="24" cy="24" r="16" class="ln"/><circle cx="24" cy="24" r="6" class="ln"/><path d="M10 38 L38 10" class="ac"/>',
+    'talk': '<path d="M6 10 h24 v14 h-14 l-6 6 v-6 h-4 z" class="ln"/><path d="M20 28 h22 v12 h-4 v6 l-6 -6 h-12 z" class="ac"/>',
+    'fine': '<rect x="10" y="6" width="28" height="36" rx="2" class="ln"/><path d="M30 17 a8 8 0 1 0 0 14 M16 22 h11 M16 26 h11" class="ac"/>',
+
     'park': '<rect x="8" y="6" width="32" height="36" rx="4" class="ln"/><path d="M19 34 V14 h8 a6 6 0 0 1 0 12 h-8" class="ln"/>',
     'card': '<rect x="5" y="12" width="38" height="25" rx="3" class="ln"/><line x1="5" y1="19" x2="43" y2="19" class="ln"/><line x1="10" y1="30" x2="22" y2="30" class="ac"/>',
     'pass': '<rect x="11" y="5" width="26" height="38" rx="2" class="ln"/><circle cx="24" cy="20" r="7" class="ln"/><line x1="16" y1="34" x2="32" y2="34" class="ln"/>',
@@ -269,3 +275,28 @@ def customs(t):
     b.append(T(360, 184, t['customs_note'], 'tx xs c mt'))
     defs = '<defs><marker id="fr-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sx-hi)"/></marker></defs>'
     return svg(W, H, t['customs_label'], defs + ''.join(b), 'sx-art fr-half')
+
+
+# ---------------------------------------------------------------- balance of the trip (hero)
+def balance(t):
+    W, H = 620, 420
+    b = []
+    px, py = 310, 70
+    lx, ly, rx, ry = 115, 52, 505, 88
+    b.append(f'<line x1="{px}" y1="{py}" x2="{px}" y2="372" class="ln"/><line x1="260" y1="372" x2="360" y2="372" class="ln thick"/>')
+    b.append(f'<path d="M{px-14},{py+10} L{px},{py-8} L{px+14},{py+10} z" class="ln box"/>')
+    b.append(f'<line x1="{lx}" y1="{ly}" x2="{rx}" y2="{ry}" class="ln thick"/>')
+    bw, bh, gap = 210, 34, 7
+    def stack(cx, top_y, items, cls, title, beam_y):
+        out = [f'<line x1="{cx}" y1="{beam_y}" x2="{cx}" y2="{top_y}" class="ln"/>']
+        y = top_y
+        for it in items:
+            out.append(f'<rect x="{cx-bw/2:.1f}" y="{y}" width="{bw}" height="{bh}" class="{cls}"/>' + T(cx, y + 22, it, 'tx sm c'))
+            y += bh + gap
+        out.append(f'<line x1="{cx-bw/2-10:.1f}" y1="{y+2}" x2="{cx+bw/2+10:.1f}" y2="{y+2}" class="ln thick"/>')
+        out.append(T(cx, y + 30, title, 'tx up c' + (' ac-t' if 'ac' in cls else '')))
+        return ''.join(out)
+    n_c, n_g = len(t['bal_costs']), len(t['bal_gains'])
+    b.append(stack(lx, 300 - n_c * (bh + gap), t['bal_costs'], 'ln box', t['bal_cost'], ly))
+    b.append(stack(rx, 340 - n_g * (bh + gap), t['bal_gains'], 'ac soft', t['bal_gain'], ry))
+    return svg(W, H, t['bal_label'], ''.join(b), 'sx-art fr-half')
